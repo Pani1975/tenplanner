@@ -3146,7 +3146,8 @@
       "guiaRapida": "Guía rápida",
       "guiaCompleta": "Guía completa",
       "monitores": "Monitores",
-      "clubes": "Clubes"
+      "clubes": "Clubes",
+      "jugadores": "Jugadores"
     },
     "s_app_mediauploader": {
       "noSePudieronCargar": "No se pudieron cargar tus dibujos.",

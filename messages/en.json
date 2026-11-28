@@ -3145,7 +3145,8 @@
       "guiaRapida": "Quick guide",
       "guiaCompleta": "Full guide",
       "monitores": "Coaches",
-      "clubes": "Clubs"
+      "clubes": "Clubs",
+      "jugadores": "Players"
     },
     "s_app_mediauploader": {
       "noSePudieronCargar": "Your drawings could not be loaded.",
