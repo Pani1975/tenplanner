@@ -13,6 +13,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { getBooleanSetting } from "@/lib/app-settings";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const adoptTemplateSchema = z.object({
   scheduledAt: z
@@ -49,6 +50,7 @@ export async function POST(
   }
 
   const { id: templateId } = await params;
+  if (!isUuid(templateId)) return notFoundJson();
 
   const [template] = await db
     .select()

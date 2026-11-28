@@ -11,6 +11,7 @@ import {
 } from "@/lib/tournaments/server";
 import { TournamentManager } from "./tournament-manager";
 import { managerData } from "./manager-data";
+import { isUuid } from "@/lib/ids";
 
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -19,6 +20,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function TorneoPage({ params }: Props) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   if (!UUID.test(id)) notFound();
   const supabase = await createClient();
   const {

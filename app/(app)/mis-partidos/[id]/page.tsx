@@ -8,6 +8,7 @@ import { getMatch } from "@/lib/matches/server";
 import { MATCH_TYPE_LABELS, rivalName } from "@/lib/matches/validation";
 import { formatMatchDate } from "@/lib/matches/format";
 import { roundLabel } from "@/lib/matches/rounds";
+import { isUuid } from "@/lib/ids";
 
 export const metadata = { title: "Partido" };
 
@@ -36,6 +37,7 @@ export default async function PartidoPage({
   if (!user) redirect("/login");
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const match = await getMatch(user.id, id);
   if (!match) notFound();
 

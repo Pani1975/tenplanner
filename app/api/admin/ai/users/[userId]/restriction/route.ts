@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { aiUserRestrictions, users } from "@/db/schema";
 import { isKnownAiModel } from "@/lib/ai/model-options";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ userId: string }> };
 
@@ -39,6 +40,7 @@ export async function PATCH(request: Request, context: Context) {
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { userId } = await context.params;
+  if (!isUuid(userId)) return notFoundJson();
   const userIdResult = z.string().uuid().safeParse(userId);
   if (!userIdResult.success) {
     return NextResponse.json({ error: "Usuario inválido" }, { status: 400 });

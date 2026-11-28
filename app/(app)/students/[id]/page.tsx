@@ -55,6 +55,7 @@ import {
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { getTerm } from "@/lib/i18n-terms";
+import { isUuid } from "@/lib/ids";
 
 type Gender = "male" | "female" | "other";
 type DominantHand = "left" | "right";
@@ -130,6 +131,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
   const tImage = await getTranslations("tournaments.imageConsent");
   const intlLocale = (await getLocale()) === "en" ? "en-GB" : "es-ES";
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
   const supabase = await createClient();
   const {

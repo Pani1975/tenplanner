@@ -9,6 +9,7 @@ import {
   sessions,
 } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 export async function POST(
   request: Request,
@@ -24,6 +25,7 @@ export async function POST(
   }
 
   const { id: sessionId } = await params;
+  if (!isUuid(sessionId)) return notFoundJson();
 
   const [session] = await db
     .select()

@@ -6,6 +6,7 @@ import {
   withOrganizer,
 } from "@/lib/tournaments/api";
 import { createNews, listNews } from "@/lib/tournaments/media";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -18,6 +19,7 @@ const createSchema = z.object({
 // Noticias del torneo (todas, también borradores) para el organizador.
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     return json(await listNews(o, id));
@@ -26,6 +28,7 @@ export async function GET(_request: Request, ctx: Ctx) {
 
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const input = await parseBody(request, createSchema);

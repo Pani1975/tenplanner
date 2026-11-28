@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { sessions, sessionExercises } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { editableSessionCondition } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const schema = z.object({
   dates: z
@@ -24,6 +25,7 @@ export async function POST(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {

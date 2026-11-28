@@ -10,6 +10,7 @@ import {
   normalizeCourts,
   normalizeWebsite,
 } from "@/lib/club-identity";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -24,6 +25,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   if (!z.string().uuid().safeParse(id).success)
     return NextResponse.json({ error: "Invalid club id" }, { status: 400 });
 

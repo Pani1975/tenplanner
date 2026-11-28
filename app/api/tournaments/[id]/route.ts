@@ -17,12 +17,14 @@ import {
   updateTournament,
 } from "@/lib/tournaments/server";
 import { clearGuestCookie } from "@/lib/tournaments/guest-server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 // Detalle para el organizador (con contactos solo si puede verlos).
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     return json(await getTournamentDetail(o, id));
@@ -33,6 +35,7 @@ export async function GET(_request: Request, ctx: Ctx) {
 // un borrador se avisa a las familias con consentimientos pendientes.
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const input = await parseBody(request, updateTournamentSchema);
@@ -65,6 +68,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
 // en particular y, en club, el administrador o quien lo creó.
 export async function DELETE(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     await deleteTournament(o, id);

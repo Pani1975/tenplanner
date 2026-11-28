@@ -5,6 +5,7 @@ import { exerciseLists, exerciseListItems } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getExerciseListInActiveSpace } from "@/lib/exercises/lists";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ listId: string }> };
 
@@ -17,6 +18,7 @@ export async function PATCH(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
 
   const list = await getExerciseListInActiveSpace(listId, user.id);
 
@@ -57,6 +59,7 @@ export async function DELETE(_request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
 
   const list = await getExerciseListInActiveSpace(listId, user.id);
 

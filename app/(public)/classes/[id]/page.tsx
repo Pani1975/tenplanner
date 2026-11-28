@@ -55,6 +55,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
 import { getTerm } from "@/lib/i18n-terms";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -169,6 +170,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   return classMetadata(id);
 }
 
@@ -180,6 +182,7 @@ export default async function ClassDetailPage({
   const intlLocale = (await getLocale()) === "en" ? "en-GB" : "es-ES";
   const tx = await getTranslations("ui.s_id_page");
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const navParams = await searchParams;
   const supabase = await createClient();
   const {

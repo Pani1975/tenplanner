@@ -12,6 +12,8 @@ import { getTournamentDetail, TournamentError } from "@/lib/tournaments/server";
 import { TournamentManager } from "@/app/(app)/torneos/[id]/tournament-manager";
 import { managerData } from "@/app/(app)/torneos/[id]/manager-data";
 import { GuestBanner, GuestEditLink } from "../guest-client";
+import { isUuid } from "@/lib/ids";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -21,6 +23,7 @@ type Props = {
 // navegador (lo deja el propio alta o el enlace del correo).
 export default async function TorneoPruebaPage({ params }: Props) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const tg = await getTranslations("tournaments.guest");
   const o = await guestOrganizer();
   const detail = o.guest?.tournamentIds.includes(id)

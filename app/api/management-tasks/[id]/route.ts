@@ -11,6 +11,7 @@ import {
   taskOwnedBy,
   taskValues,
 } from "@/lib/management-tasks";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -31,6 +32,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
   if ("error" in auth)
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -101,6 +103,7 @@ export async function DELETE(_req: Request, ctx: Ctx) {
   if ("error" in auth)
     return NextResponse.json({ error: auth.error }, { status: auth.status });
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [deleted] = await db
     .delete(managementTasks)

@@ -4,6 +4,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { sessionListItems, sessionLists, sessions } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ listId: string }> };
 
@@ -46,6 +47,7 @@ async function readBody(request: Request): Promise<unknown> {
 
 export async function POST(request: Request, context: Context) {
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   const result = await authorize(listId, await readBody(request));
   if ("error" in result)
     return NextResponse.json(
@@ -62,6 +64,7 @@ export async function POST(request: Request, context: Context) {
 
 export async function DELETE(request: Request, context: Context) {
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   const result = await authorize(listId, await readBody(request));
   if ("error" in result)
     return NextResponse.json(

@@ -6,6 +6,7 @@ import { canTagWithClub, getClubAccountClubId } from "@/lib/clubs";
 import { isDrawingUrl } from "@/lib/court-board";
 import { copyDrawingFiles } from "@/lib/drawing-storage";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -19,6 +20,7 @@ export async function POST(_req: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const [source] = await db
     .select()
     .from(resources)

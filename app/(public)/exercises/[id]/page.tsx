@@ -15,6 +15,7 @@ import {
   exerciseNavQueryString,
   getFilteredExerciseIds,
 } from "@/lib/nav/exercise-nav";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -27,6 +28,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   return exerciseMetadata(id);
 }
 
@@ -35,6 +37,7 @@ export default async function ExercisePage({
   searchParams,
 }: PageProps) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const navParams = await searchParams;
 
   const supabase = await createClient();

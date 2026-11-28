@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { familyRespond } from "@/lib/tournaments/family";
 import { TournamentError } from "@/lib/tournaments/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ entryId: string }> };
 
@@ -19,6 +20,7 @@ const bodySchema = z.object({
 // participa. Solo un tutor activo del alumno de ese lado.
 export async function POST(request: Request, ctx: Ctx) {
   const { entryId } = await ctx.params;
+  if (!isUuid(entryId)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

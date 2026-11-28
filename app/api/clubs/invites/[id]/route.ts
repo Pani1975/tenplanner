@@ -4,12 +4,14 @@ import { db } from "@/db";
 import { clubInvites } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getOwnedClub } from "@/lib/clubs";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 export async function DELETE(
   _request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

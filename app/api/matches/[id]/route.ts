@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { deleteMatch, getMatch, updateMatch } from "@/lib/matches/server";
 import { todayInSpain, validateMatch } from "@/lib/matches/validation";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -18,6 +19,7 @@ export async function GET(_request: Request, ctx: Ctx) {
   const userId = await currentUserId();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const row = await getMatch(userId, id);
   if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ match: row });
@@ -27,6 +29,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
   const userId = await currentUserId();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -47,6 +50,7 @@ export async function DELETE(_request: Request, ctx: Ctx) {
   const userId = await currentUserId();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const deleted = await deleteMatch(userId, id);
   if (!deleted) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ ok: true });

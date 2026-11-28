@@ -22,6 +22,7 @@ import { AUTORIA_VALUES } from "@/lib/exercise-taxonomy";
 import { getActiveWorkClubId } from "@/lib/clubs";
 import { CLASS_STATUSES, canSeeClassDraft } from "@/lib/classes/visibility";
 import { exerciseOwnOrClubCondition } from "@/lib/exercise-access";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -122,6 +123,7 @@ function normalizeMultiValue(
 
 export async function GET(_req: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const supabase = await createClient();
   const {
@@ -200,6 +202,7 @@ export async function GET(_req: Request, ctx: Ctx) {
 
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },
@@ -399,6 +402,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
 
 export async function DELETE(_req: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

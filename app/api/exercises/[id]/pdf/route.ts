@@ -8,6 +8,7 @@ import { exercises } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getExerciseDiagram } from "@/lib/exercise-diagrams";
 import { ExerciseListPdf, type PdfExercise } from "@/lib/exercises/pdf";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -35,6 +36,7 @@ async function streamToBuffer(stream: NodeJS.ReadableStream): Promise<Buffer> {
 // (app/(public)/exercises/[id]/page.tsx): global, sin dueño, o propio.
 export async function GET(_request: Request, context: RouteContext) {
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const supabase = await createClient();
   const {

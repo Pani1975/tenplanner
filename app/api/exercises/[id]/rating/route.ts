@@ -5,6 +5,7 @@ import { exerciseRatings } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getAccessibleExerciseDurationMap } from "@/lib/exercise-access";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -17,6 +18,7 @@ export async function POST(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -69,6 +71,7 @@ export async function DELETE(_request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   await db
     .delete(exerciseRatings)

@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { students } from "@/db/schema";
 import { getManageableStudent } from "@/lib/guardians";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -26,6 +27,7 @@ const bodySchema = z.object({
 // Solo quien puede gestionar al alumno en su modo de trabajo.
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

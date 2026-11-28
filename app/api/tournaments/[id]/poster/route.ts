@@ -7,12 +7,14 @@ import { checkIds, withOrganizer } from "@/lib/tournaments/api";
 import { buildPoster } from "@/lib/tournaments/poster";
 import { PosterPdf } from "@/lib/tournaments/poster-pdf";
 import { slugBase } from "@/lib/tournaments/slug";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 // Cartel en PDF (A4) con la plantilla guardada y el QR del torneo.
 export async function GET(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const [tr, locale] = await Promise.all([

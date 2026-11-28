@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { courtBookings } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -17,6 +18,7 @@ export async function DELETE(_request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   if (!/^[0-9a-f-]{36}$/i.test(id))
     return NextResponse.json({ error: "Not found" }, { status: 404 });
 

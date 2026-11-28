@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getActiveWorkClubId, getOwnedClub } from "@/lib/clubs";
 import { groupIsInSpace } from "@/lib/calendar/holidays-server";
 import { holidaySchema } from "@/lib/calendar/holiday-schema";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -34,6 +35,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -82,6 +84,7 @@ export async function DELETE(_req: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const existing = await loadEditable(id, user.id);
   if (!existing)

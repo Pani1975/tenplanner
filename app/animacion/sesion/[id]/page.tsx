@@ -5,6 +5,7 @@ import { ClassAnimationPlayer } from "@/components/app/class-animation-player";
 import { hasSessionAnimation } from "@/lib/classes/animation";
 import { loadSessionAnimationData } from "@/lib/sessions/animation-data";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 // Enlace público para compartir la animación de una sesión. Solo existe para
 // las sesiones con animación activada y muestra únicamente la animación.
@@ -17,6 +18,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   if (!hasSessionAnimation(id)) return { title: "Animación · TenPlanner" };
   const data = await loadSessionAnimationData(id);
   return {
@@ -30,6 +32,7 @@ export default async function SharedSessionAnimationPage({
 }: PageProps) {
   const tx = await getTranslations("ui.s_id_page");
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   if (!hasSessionAnimation(id)) notFound();
   const data = await loadSessionAnimationData(id);
   if (!data) notFound();

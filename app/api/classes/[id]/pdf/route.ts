@@ -15,11 +15,13 @@ import {
 } from "@/lib/classes/pdf-data";
 import { getActiveWorkClubId } from "@/lib/clubs";
 import { canSeeClassDraft } from "@/lib/classes/visibility";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const supabase = await createClient();
   const {

@@ -8,6 +8,7 @@ import {
   canEditSession,
   editableSessionCondition,
 } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const executionItemSchema = z.object({
   exerciseId: z.string().uuid(),
@@ -36,6 +37,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const { id: sessionId } = await context.params;
+  if (!isUuid(sessionId)) return notFoundJson();
 
   let body: unknown;
   try {

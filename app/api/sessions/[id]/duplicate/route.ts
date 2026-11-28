@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getBooleanSetting } from "@/lib/app-settings";
 import { getActiveClubIds } from "@/lib/clubs";
 import { editableSessionCondition } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const schema = z.object({
   scheduledAt: z.string().datetime(),
@@ -41,6 +42,7 @@ export async function POST(request: Request, ctx: Ctx) {
     );
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {

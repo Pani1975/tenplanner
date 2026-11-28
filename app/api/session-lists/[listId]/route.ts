@@ -4,6 +4,7 @@ import { z } from "zod";
 import { db } from "@/db";
 import { sessionLists } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ listId: string }> };
 
@@ -24,6 +25,7 @@ async function getUserAndList(listId: string) {
 
 export async function PATCH(request: Request, context: Context) {
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   const found = await getUserAndList(listId);
   if ("error" in found)
     return NextResponse.json({ error: found.error }, { status: found.status });
@@ -53,6 +55,7 @@ export async function PATCH(request: Request, context: Context) {
 
 export async function DELETE(_request: Request, context: Context) {
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   const found = await getUserAndList(listId);
   if ("error" in found)
     return NextResponse.json({ error: found.error }, { status: found.status });

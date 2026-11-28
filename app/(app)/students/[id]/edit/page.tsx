@@ -9,6 +9,7 @@ import { students, studentVideos } from "@/db/schema";
 import { StudentForm } from "@/components/app/student-form";
 import type { HowFound, LeftReason } from "@/lib/students/membership";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 type Gender = "male" | "female" | "other";
 type DominantHand = "left" | "right";
@@ -34,6 +35,7 @@ interface PageProps {
 export default async function EditStudentPage({ params }: PageProps) {
   const tx = await getTranslations("ui.s_edit_page");
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
   const supabase = await createClient();
   const {

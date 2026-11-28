@@ -6,6 +6,7 @@ import { db } from "@/db";
 import { exercises } from "@/db/schema";
 import { isPlatformAdmin } from "@/lib/exercise-access";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -26,6 +27,7 @@ export async function PATCH(request: Request, { params }: Context) {
   }
 
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   if (!z.string().uuid().safeParse(id).success) {
     return NextResponse.json({ error: "Id no válido" }, { status: 400 });
   }

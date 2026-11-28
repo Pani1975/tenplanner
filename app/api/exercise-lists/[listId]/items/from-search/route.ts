@@ -11,6 +11,7 @@ import {
   MAX_SAVE_SEARCH_RESULTS,
   queryStringToParams,
 } from "@/lib/nav/query-to-params";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ listId: string }> };
 
@@ -28,6 +29,7 @@ export async function POST(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   if (!(await getExerciseListInActiveSpace(listId, user.id)))
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 

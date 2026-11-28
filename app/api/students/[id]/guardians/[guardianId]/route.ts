@@ -8,6 +8,7 @@ import {
   regenerateGuardianInvite,
   revokeGuardian,
 } from "@/lib/guardians";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ id: string; guardianId: string }> };
 
@@ -22,6 +23,7 @@ export async function PATCH(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id, guardianId } = await context.params;
+  if (!isUuid(id) || !isUuid(guardianId)) return notFoundJson();
   const uuid = z.string().uuid();
   if (!uuid.safeParse(id).success || !uuid.safeParse(guardianId).success) {
     return NextResponse.json({ error: "Datos no válidos" }, { status: 400 });

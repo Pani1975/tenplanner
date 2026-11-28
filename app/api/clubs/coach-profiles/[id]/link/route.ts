@@ -12,6 +12,7 @@ import { COACH_PROFILE_LINK_EXPIRY_DAYS } from "@/lib/coach-profile";
 import { buildCoachProfileEmail } from "@/lib/coach-profile-email";
 import { getSiteUrl, sendEmail } from "@/lib/email";
 import { rateLimit, tooManyRequestsResponse } from "@/lib/rate-limit";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 /**
  * Genera un enlace nuevo (el anterior deja de valer) y se lo envía por email
@@ -22,6 +23,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const auth = await requireClubOwner();
   if (!auth.ok) return auth.response;
   const { user, club } = auth;

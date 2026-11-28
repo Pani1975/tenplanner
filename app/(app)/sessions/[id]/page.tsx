@@ -39,6 +39,7 @@ import {
 } from "@/lib/nav/session-nav";
 import { canEditSession } from "@/lib/sessions/permissions";
 import { getClubMonitorSpaceClubs } from "@/lib/work-mode";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -55,6 +56,7 @@ export default async function SessionPage({ params, searchParams }: PageProps) {
   if (!user) redirect("/login");
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const navParams = await searchParams;
 
   const [

@@ -6,6 +6,7 @@ import {
   withOrganizer,
 } from "@/lib/tournaments/api";
 import { deleteNews, updateNews } from "@/lib/tournaments/media";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string; newsId: string }> };
 
@@ -17,6 +18,7 @@ const updateSchema = z.object({
 
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id, newsId } = await ctx.params;
+  if (!isUuid(id) || !isUuid(newsId)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id, newsId);
     const input = await parseBody(request, updateSchema);
@@ -26,6 +28,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
 
 export async function DELETE(_request: Request, ctx: Ctx) {
   const { id, newsId } = await ctx.params;
+  if (!isUuid(id) || !isUuid(newsId)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id, newsId);
     await deleteNews(o, id, newsId);

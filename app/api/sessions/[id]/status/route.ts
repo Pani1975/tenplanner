@@ -8,6 +8,7 @@ import {
   canEditSession,
   editableSessionCondition,
 } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const patchSchema = z.object({
   status: z.enum(["scheduled", "completed", "cancelled"]),
@@ -25,6 +26,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   let body: unknown;

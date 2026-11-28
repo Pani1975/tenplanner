@@ -15,6 +15,7 @@ import { PublishTemplateActions } from "@/components/app/session-templates/publi
 import { FeatureLocked } from "@/components/app/feature-locked";
 import { getBooleanSetting } from "@/lib/app-settings";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -57,6 +58,7 @@ export default async function SessionTemplatePage({ params }: PageProps) {
   }
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
   const [template] = await db
     .select({

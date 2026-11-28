@@ -5,6 +5,7 @@ import { clubMembers } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getOwnedClub } from "@/lib/clubs";
 import { clearCoachAssignments } from "@/lib/club-coaches";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 /**
  * El dueño del club desvincula a un monitor (marca la vinculación como
@@ -17,6 +18,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

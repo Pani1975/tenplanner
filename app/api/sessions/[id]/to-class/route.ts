@@ -17,6 +17,7 @@ import { normalizeTags } from "@/lib/tags";
 import { DEFAULT_BLOCK_ITEM_DURATION } from "@/lib/block-items";
 import { hasSessionAnimation } from "@/lib/classes/animation";
 import { editableSessionCondition } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -33,6 +34,7 @@ export async function POST(_request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const [session] = await db
     .select()
     .from(sessions)

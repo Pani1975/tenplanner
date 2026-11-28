@@ -9,6 +9,7 @@ import {
 } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const updateTemplateSchema = z
   .object({
@@ -42,6 +43,7 @@ export async function GET(
   }
 
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [template] = await db
     .select({
@@ -111,6 +113,7 @@ export async function PATCH(
   }
 
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [existing] = await db
     .select({ authorId: sessionTemplates.authorId })
@@ -180,6 +183,7 @@ export async function DELETE(
   }
 
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [existing] = await db
     .select({ authorId: sessionTemplates.authorId })

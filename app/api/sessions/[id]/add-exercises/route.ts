@@ -19,6 +19,7 @@ import {
   phaseFromBlockOrder,
 } from "@/lib/sessions/plan";
 import { canEditSession } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 // Añade ejercicios de la biblioteca al final de un bloque de una sesión ya
 // creada, sin tocar lo que la sesión ya tenía.
@@ -39,6 +40,7 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   const { id: sessionId } = await context.params;
+  if (!isUuid(sessionId)) return notFoundJson();
   if (!z.string().uuid().safeParse(sessionId).success) {
     return NextResponse.json({ error: "Sesión no válida" }, { status: 400 });
   }

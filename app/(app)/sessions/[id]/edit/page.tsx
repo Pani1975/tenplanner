@@ -26,6 +26,7 @@ import { planItemsToWizard } from "@/components/app/session-wizard/timeline";
 import { canEditSession } from "@/lib/sessions/permissions";
 import { getClubMembersDirectory } from "@/lib/clubs";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -65,6 +66,7 @@ export default async function EditSessionPage({
       step: stepParam,
     },
   ] = await Promise.all([params, searchParams]);
+  if (!isUuid(id)) notFound();
 
   const [sessionRow] = await db
     .select()

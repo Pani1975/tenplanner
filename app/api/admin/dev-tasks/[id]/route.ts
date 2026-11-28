@@ -9,6 +9,7 @@ import {
   DEV_TASK_STATUSES,
   isDevTaskUser,
 } from "@/lib/dev-tasks";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -37,6 +38,7 @@ export async function PATCH(request: Request, context: Context) {
     return NextResponse.json({ error: "No autorizado" }, { status: 403 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -80,6 +82,7 @@ export async function DELETE(_request: Request, context: Context) {
     return NextResponse.json({ error: "No autorizado" }, { status: 403 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [row] = await db
     .delete(devTasks)

@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { loadClubObjectives } from "@/lib/objectives";
 import { ClubObjectivesManager } from "./club-objectives-manager";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ clubId: string }>;
@@ -17,6 +18,7 @@ interface PageProps {
 export default async function ClubObjectivesPage({ params }: PageProps) {
   const tx = await getTranslations("ui.s_objetivos_page");
   const { clubId } = await params;
+  if (!isUuid(clubId)) notFound();
 
   const supabase = await createClient();
   const {

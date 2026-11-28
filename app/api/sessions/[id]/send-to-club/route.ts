@@ -17,6 +17,7 @@ import {
   sendPrivateExercisesToClub,
   stationExerciseIds,
 } from "@/lib/club-transfer";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const schema = z.object({ clubId: z.string().uuid() });
 
@@ -41,6 +42,7 @@ export async function POST(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   if (!z.string().uuid().safeParse(id).success)
     return NextResponse.json({ error: "Not found" }, { status: 404 });
 

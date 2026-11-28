@@ -12,6 +12,7 @@ import {
   toCoachProfileView,
 } from "@/lib/club-coach-profiles";
 import { coachProfileSchema } from "@/lib/coach-profile";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -20,6 +21,7 @@ const bodySchema = z.object({ profile: coachProfileSchema });
 /** El gestor rellena o corrige la ficha directamente. */
 export async function PATCH(request: Request, { params }: Ctx) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const auth = await requireClubOwner();
   if (!auth.ok) return auth.response;
   const { club } = auth;
@@ -85,6 +87,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
 
 export async function DELETE(_request: Request, { params }: Ctx) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const auth = await requireClubOwner();
   if (!auth.ok) return auth.response;
 

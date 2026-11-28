@@ -9,6 +9,7 @@ import {
   saveSchedule,
   setSchedulePublished,
 } from "@/lib/tournaments/schedule-server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -27,6 +28,7 @@ const putSchema = z.object({
 // Guarda el orden de juego (día y hora, pista) de varios partidos.
 export async function PUT(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const { items } = await parseBody(request, putSchema);
@@ -38,6 +40,7 @@ export async function PUT(request: Request, ctx: Ctx) {
 // Publicar o retirar el orden de juego.
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const { published } = await parseBody(

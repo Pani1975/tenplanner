@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getExerciseListInActiveSpace } from "@/lib/exercises/lists";
 import { getAccessibleExerciseDurationMap } from "@/lib/exercise-access";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ listId: string }> };
 
@@ -24,6 +25,7 @@ export async function POST(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   if (!(await assertOwner(user.id, listId)))
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
@@ -62,6 +64,7 @@ export async function DELETE(request: Request, context: Context) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { listId } = await context.params;
+  if (!isUuid(listId)) return notFoundJson();
   if (!(await assertOwner(user.id, listId)))
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 

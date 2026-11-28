@@ -7,6 +7,7 @@ import { loadSessionPlan } from "@/lib/sessions/plan";
 import { getExerciseDiagrams } from "@/lib/exercise-diagrams";
 import { ExecuteSessionClient } from "./execute-client";
 import { canEditSession } from "@/lib/sessions/permissions";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -21,6 +22,7 @@ export default async function ExecuteSessionPage({ params }: PageProps) {
   if (!user) redirect("/login");
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
   const [sessionRow] = await db
     .select()

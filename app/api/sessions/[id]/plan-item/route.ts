@@ -14,6 +14,7 @@ import { exerciseVisibleToUserCondition } from "@/lib/exercise-access";
 import { getActiveSport } from "@/lib/sports";
 import { phaseFromBlockOrder, blockOrderFromIndex } from "@/lib/sessions/plan";
 import { canEditSession } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -42,6 +43,7 @@ async function ownSession(sessionId: string) {
 /** Buscar ejercicios para sustituir uno durante la clase. */
 export async function GET(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   const own = await ownSession(id);
   if ("error" in own)
     return NextResponse.json({ error: "No disponible" }, { status: own.error });
@@ -85,6 +87,7 @@ const patchSchema = z.discriminatedUnion("action", [
  */
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id: sessionId } = await ctx.params;
+  if (!isUuid(sessionId)) return notFoundJson();
   const own = await ownSession(sessionId);
   if ("error" in own)
     return NextResponse.json({ error: "No disponible" }, { status: own.error });

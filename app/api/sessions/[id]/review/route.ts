@@ -9,6 +9,7 @@ import {
   canEditSession,
   editableSessionCondition,
 } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 // Cierre de la clase: valoración de 1 a 5 estrellas y comentario opcional, y
 // si se dio tal y como estaba planificada (con el motivo si cambió). Si la
@@ -38,6 +39,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await context.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {

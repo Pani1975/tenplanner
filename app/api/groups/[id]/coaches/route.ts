@@ -6,6 +6,7 @@ import { groups } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { getOwnedClub } from "@/lib/clubs";
 import { setGroupCoaches } from "@/lib/club-coaches";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const bodySchema = z.object({
   coachIds: z.array(z.string().uuid()).max(100),
@@ -20,6 +21,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

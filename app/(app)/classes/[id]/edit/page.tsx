@@ -22,6 +22,7 @@ import {
   isPlatformAdmin,
 } from "@/lib/exercise-access";
 import { getTranslations } from "next-intl/server";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -30,6 +31,7 @@ interface PageProps {
 export default async function EditClassPage({ params }: PageProps) {
   const tx = await getTranslations("ui.s_edit_page");
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const supabase = await createClient();
   const {
     data: { user },

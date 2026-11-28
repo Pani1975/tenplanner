@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { drPlannerChats, drPlannerMessages } from "@/db/schema";
 import { and, asc, eq } from "drizzle-orm";
 import { isDrPlannerEnabled } from "@/lib/app-settings";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 interface Ctx {
   params: Promise<{ id: string }>;
@@ -20,6 +21,7 @@ async function getAuthedChat(id: string, userId: string) {
 
 export async function GET(_req: Request, { params }: Ctx) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },
@@ -56,6 +58,7 @@ export async function GET(_req: Request, { params }: Ctx) {
 
 export async function PATCH(req: Request, { params }: Ctx) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },
@@ -135,6 +138,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
 
 export async function DELETE(_req: Request, { params }: Ctx) {
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
   const supabase = await createClient();
   const {
     data: { user },

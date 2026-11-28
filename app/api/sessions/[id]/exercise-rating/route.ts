@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { sessions, sessionExercises } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { canEditSession } from "@/lib/sessions/permissions";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 const patchSchema = z.object({
   exerciseId: z.string().uuid(),
@@ -22,6 +23,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id: sessionId } = await context.params;
+  if (!isUuid(sessionId)) return notFoundJson();
 
   let body: unknown;
   try {

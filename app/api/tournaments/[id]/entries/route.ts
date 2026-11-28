@@ -8,6 +8,7 @@ import {
 import { notifyGuardiansConsentNeeded } from "@/lib/tournaments/family-notify";
 import { addEntriesSchema } from "@/lib/tournaments/schemas";
 import { addManualEntry, addSchoolEntries } from "@/lib/tournaments/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -16,6 +17,7 @@ type Ctx = { params: Promise<{ id: string }> };
 // con cuenta, que pueden darlo desde su menú Torneos.
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const input = await parseBody(request, addEntriesSchema);

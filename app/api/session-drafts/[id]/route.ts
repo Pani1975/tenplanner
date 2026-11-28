@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/db";
 import { sessionDrafts } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 export async function DELETE(
   _request: Request,
@@ -18,6 +19,7 @@ export async function DELETE(
   }
 
   const { id } = await params;
+  if (!isUuid(id)) return notFoundJson();
 
   await db
     .delete(sessionDrafts)

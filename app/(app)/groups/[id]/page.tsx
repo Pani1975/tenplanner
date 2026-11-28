@@ -43,6 +43,7 @@ import { getAssignableCoaches, listGroupCoaches } from "@/lib/club-coaches";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { useLocale } from "next-intl";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -158,6 +159,7 @@ export default async function GroupDetailPage({ params }: PageProps) {
   }
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
 
   const activeClubId = await getActiveWorkClubId(user.id);
 

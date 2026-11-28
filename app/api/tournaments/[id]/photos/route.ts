@@ -1,6 +1,7 @@
 import { checkIds, json, withOrganizer } from "@/lib/tournaments/api";
 import { listPhotos, uploadPhoto } from "@/lib/tournaments/media";
 import { TournamentError } from "@/lib/tournaments/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -8,6 +9,7 @@ type Ctx = { params: Promise<{ id: string }> };
 // etiquetables, para el organizador.
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     return json(await listPhotos(o, id));
@@ -18,6 +20,7 @@ export async function GET(_request: Request, ctx: Ctx) {
 // "caption", "width" y "height".
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     let form: FormData;

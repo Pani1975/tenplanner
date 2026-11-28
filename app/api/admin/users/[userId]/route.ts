@@ -5,6 +5,7 @@ import { users } from "@/db/schema";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { z } from "zod";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Context = { params: Promise<{ userId: string }> };
 
@@ -27,6 +28,7 @@ export async function PATCH(request: Request, context: Context) {
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { userId } = await context.params;
+  if (!isUuid(userId)) return notFoundJson();
   let body: unknown;
   try {
     body = await request.json();
@@ -82,6 +84,7 @@ export async function DELETE(_request: Request, context: Context) {
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { userId } = await context.params;
+  if (!isUuid(userId)) return notFoundJson();
 
   // Prevent self-delete
   if (userId === admin.id) {

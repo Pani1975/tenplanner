@@ -6,6 +6,7 @@ import {
   withOrganizer,
 } from "@/lib/tournaments/api";
 import { updateCircuitPoints } from "@/lib/tournaments/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -29,6 +30,7 @@ const pointsSchema = z.object({
 // modo prueba, para el circuito de sus torneos).
 export async function PATCH(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     const { points } = await parseBody(request, pointsSchema);

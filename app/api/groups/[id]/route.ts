@@ -16,6 +16,7 @@ import { sortSchedule } from "@/lib/groups/schedule";
 import { scheduleEntrySchema } from "@/lib/groups/schedule-schema";
 import { isLevelOfSport } from "@/lib/skill-levels";
 import { loadSkillLevels } from "@/lib/skill-levels-repo";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 async function ensureGroupsEnabled() {
   const groupsEnabled = await getBooleanSetting("feature.groups_enabled");
@@ -52,6 +53,7 @@ export async function GET(_req: Request, ctx: Ctx) {
   if (locked) return locked;
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const activeClubId = await getActiveWorkClubId(user.id);
   const [group] = await db
@@ -97,6 +99,7 @@ export async function PATCH(request: Request, ctx: Ctx) {
   if (locked) return locked;
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   let body: unknown;
   try {
@@ -229,6 +232,7 @@ export async function DELETE(_req: Request, ctx: Ctx) {
   if (locked) return locked;
 
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
 
   const [existing] = await db
     .select({ coachId: groups.coachId })

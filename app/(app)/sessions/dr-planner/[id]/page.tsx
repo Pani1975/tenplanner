@@ -6,6 +6,7 @@ import { and, asc, eq } from "drizzle-orm";
 import { DrPlannerChat } from "./chat-client";
 import { isDrPlannerEnabled } from "@/lib/app-settings";
 import { DrPlannerLocked } from "@/components/app/dr-planner/dr-planner-locked";
+import { isUuid } from "@/lib/ids";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -13,6 +14,7 @@ interface PageProps {
 
 export default async function DrPlannerChatPage({ params }: PageProps) {
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const supabase = await createClient();
   const {
     data: { session },

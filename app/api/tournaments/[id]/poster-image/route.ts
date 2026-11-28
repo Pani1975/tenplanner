@@ -5,12 +5,14 @@ import {
   setPosterImage,
 } from "@/lib/tournaments/poster";
 import { TournamentError } from "@/lib/tournaments/server";
+import { isUuid, notFoundJson } from "@/lib/ids";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 // URL firmada de la imagen del cartel (o null).
 export async function GET(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     return json({ url: await posterImageUrl(o, id) });
@@ -21,6 +23,7 @@ export async function GET(_request: Request, ctx: Ctx) {
 // plantilla a «Con tu imagen».
 export async function POST(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     let file: FormDataEntryValue | null;
@@ -41,6 +44,7 @@ export async function POST(request: Request, ctx: Ctx) {
 
 export async function DELETE(_request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
+  if (!isUuid(id)) return notFoundJson();
   return withOrganizer(async (o) => {
     checkIds(id);
     await removePosterImage(o, id);

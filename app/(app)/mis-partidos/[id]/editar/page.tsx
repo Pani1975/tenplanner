@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { FamilyHeader } from "@/components/family/family-header";
 import { MatchForm } from "@/components/matches/match-form";
 import { getMatch } from "@/lib/matches/server";
+import { isUuid } from "@/lib/ids";
 
 export const metadata = { title: "Editar partido" };
 
@@ -20,6 +21,7 @@ export default async function EditarPartidoPage({
   if (!user) redirect("/login");
 
   const { id } = await params;
+  if (!isUuid(id)) notFound();
   const match = await getMatch(user.id, id);
   if (!match) notFound();
 
