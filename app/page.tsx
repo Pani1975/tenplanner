@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import { and, desc, eq, isNull, or } from "drizzle-orm";
 import { TenPlannerLanding } from "@/components/landing/tenplanner-landing";
 import { db } from "@/db";
@@ -72,44 +73,59 @@ const buildStructuredData = (lang: string, description: string) => ({
   ],
 });
 
+
+// Cifras y tarjetas de la portada: iguales para todos los visitantes, así que
+// se guardan una hora (o hasta que se edita la portada: etiqueta "landing") en
+// vez de consultar la base en cada visita (informe de Solincan, 4.6).
+const getLandingData = unstable_cache(
+  async () => {
+    const [stats, exerciseCards, classCards] = await Promise.all([
+      getLandingStats(),
+      db
+        .select({
+          id: exercises.id,
+          name: exercises.name,
+          durationMinutes: exercises.durationMinutes,
+          nivel: exercises.nivel,
+          aspectoJuego: exercises.aspectoJuego,
+        })
+        .from(exercises)
+        .where(
+          and(
+            or(eq(exercises.isGlobal, true), isNull(exercises.createdBy)),
+            eq(exercises.isPublished, true)
+          )
+        )
+        .orderBy(desc(exercises.createdAt))
+        .limit(3),
+      db
+        .select({
+          id: classes.id,
+          name: classes.name,
+          duracionMinutes: classes.duracionMinutes,
+          nivel: classes.nivel,
+          objetivos: classes.objetivos,
+          numAlumnos: classes.numAlumnos,
+        })
+        .from(classes)
+        .where(and(eq(classes.isLibrary, true), eq(classes.status, "published")))
+        .orderBy(desc(classes.createdAt))
+        .limit(3),
+    ]);
+    return { stats, exerciseCards, classCards };
+  },
+  ["landing-data-v1"],
+  { tags: ["landing"], revalidate: 3600 }
+);
+
 export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
   const locale = await getLocale();
   const softwareDescription = (await getTranslations("meta"))("softwareDescription");
-  const [content, stats, exerciseCards, classCards] = await Promise.all([
+  const [content, { stats, exerciseCards, classCards }] = await Promise.all([
     getLocalizedContent(),
-    getLandingStats(),
-    db
-      .select({
-        id: exercises.id,
-        name: exercises.name,
-        durationMinutes: exercises.durationMinutes,
-        nivel: exercises.nivel,
-        aspectoJuego: exercises.aspectoJuego,
-      })
-      .from(exercises)
-      .where(
-        and(
-          or(eq(exercises.isGlobal, true), isNull(exercises.createdBy)),
-          eq(exercises.isPublished, true)
-        )
-      )
-      .orderBy(desc(exercises.createdAt))
-      .limit(3),
-    db
-      .select({
-        id: classes.id,
-        name: classes.name,
-        duracionMinutes: classes.duracionMinutes,
-        nivel: classes.nivel,
-        objetivos: classes.objetivos,
-        numAlumnos: classes.numAlumnos,
-      })
-      .from(classes)
-      .where(and(eq(classes.isLibrary, true), eq(classes.status, "published")))
-      .orderBy(desc(classes.createdAt))
-      .limit(3),
+    getLandingData(),
   ]);
 
   return (

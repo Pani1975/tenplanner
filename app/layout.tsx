@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { pickMessages, ROOT_CLIENT_NAMESPACES } from "@/lib/intl-messages";
 import { CookieBanner } from "@/components/app/cookie-banner";
 import { ServiceWorkerRegister } from "@/components/app/sw-register";
 import { Toaster } from "@/components/ui/sonner";
@@ -143,7 +144,9 @@ export default async function RootLayout({
         `,
           }}
         />
-        <NextIntlClientProvider>
+        <NextIntlClientProvider
+          messages={pickMessages(await getMessages(), ROOT_CLIENT_NAMESPACES)}
+        >
           {children}
           <CookieBanner />
           <Toaster />

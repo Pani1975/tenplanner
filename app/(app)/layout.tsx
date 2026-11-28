@@ -18,6 +18,7 @@ import { isPlayerView } from "@/lib/players/view";
 import { getPlayerLinks } from "@/lib/players/club";
 import { NO_PLAYER_LINKS } from "@/lib/players/links";
 import { countUnreadMessages } from "@/lib/messages";
+import { FullIntlProvider } from "@/components/full-intl-provider";
 
 const APP_LAYOUT_SETTING_KEYS = [
   "feature.dr_planner_enabled",
@@ -120,41 +121,43 @@ export default async function AppLayout({
   const appName = stringSetting(appSettings, "brand.app_name", "TenPlanner");
 
   return (
-    <AppShell
-      user={user}
-      avatarUrl={avatarUrl}
-      isAdmin={isAdmin}
-      drPlannerEnabled={drPlannerEnabled}
-      features={{
-        sessionTemplates: booleanSetting(
-          appSettings,
-          "feature.session_templates_enabled",
-          true
-        ),
-        exerciseCreation: booleanSetting(
-          appSettings,
-          "feature.exercise_creation_enabled",
-          true
-        ),
-        groups: booleanSetting(appSettings, "feature.groups_enabled", true),
-        calendar: booleanSetting(appSettings, "feature.calendar_enabled", true),
-      }}
-      maintenanceBanner={maintenanceBanner}
-      appName={appName}
-      workModeClubs={workModeClubs}
-      activeWorkClubId={activeWorkClubId}
-      tenPlannerMode={!!row?.isPlatformAccount || (isAdmin && !!row?.adminMode)}
-      platformAccount={!!row?.isPlatformAccount}
-      clubAccountClubId={clubAccountClubId}
-      managementMode={!!clubAccountClubId && !!row?.managementMode}
-      activeSport={activeSport}
-      familyOnly={familyOnly || playerView}
-      playerAccount={playerView}
-      playerLinks={playerLinks}
-      pendingInvites={pendingInvites}
-      unreadMessages={unreadMessages}
-    >
-      {children}
-    </AppShell>
+    <FullIntlProvider>
+      <AppShell
+        user={user}
+        avatarUrl={avatarUrl}
+        isAdmin={isAdmin}
+        drPlannerEnabled={drPlannerEnabled}
+        features={{
+          sessionTemplates: booleanSetting(
+            appSettings,
+            "feature.session_templates_enabled",
+            true
+          ),
+          exerciseCreation: booleanSetting(
+            appSettings,
+            "feature.exercise_creation_enabled",
+            true
+          ),
+          groups: booleanSetting(appSettings, "feature.groups_enabled", true),
+          calendar: booleanSetting(appSettings, "feature.calendar_enabled", true),
+        }}
+        maintenanceBanner={maintenanceBanner}
+        appName={appName}
+        workModeClubs={workModeClubs}
+        activeWorkClubId={activeWorkClubId}
+        tenPlannerMode={!!row?.isPlatformAccount || (isAdmin && !!row?.adminMode)}
+        platformAccount={!!row?.isPlatformAccount}
+        clubAccountClubId={clubAccountClubId}
+        managementMode={!!clubAccountClubId && !!row?.managementMode}
+        activeSport={activeSport}
+        familyOnly={familyOnly || playerView}
+        playerAccount={playerView}
+        playerLinks={playerLinks}
+        pendingInvites={pendingInvites}
+        unreadMessages={unreadMessages}
+      >
+        {children}
+      </AppShell>
+    </FullIntlProvider>
   );
 }

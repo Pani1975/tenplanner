@@ -11,6 +11,7 @@ import {
 } from "@/lib/clubs";
 import { getActiveSport } from "@/lib/sports";
 import { getFamilyNavState } from "@/lib/players/view";
+import { FullIntlProvider } from "@/components/full-intl-provider";
 
 export default async function PublicLayout({
   children,
@@ -78,24 +79,26 @@ export default async function PublicLayout({
     appSettings.get("feature.dr_planner_enabled") === true;
 
   return (
-    <AppShell
-      user={user}
-      avatarUrl={avatarUrl}
-      isAdmin={isAdmin}
-      drPlannerEnabled={drPlannerEnabled}
-      maintenanceBanner={maintenanceBanner}
-      workModeClubs={workModeClubs}
-      activeWorkClubId={activeWorkClubId}
-      activeSport={activeSport}
-      tenPlannerMode={!!row?.isPlatformAccount || (isAdmin && !!row?.adminMode)}
-      platformAccount={!!row?.isPlatformAccount}
-      clubAccountClubId={clubAccountClubId}
-      managementMode={!!clubAccountClubId && !!row?.managementMode}
-      familyOnly={navState.familyOnly}
-      playerAccount={navState.playerView}
-      playerLinks={navState.playerLinks}
-    >
-      {children}
-    </AppShell>
+    <FullIntlProvider>
+      <AppShell
+        user={user}
+        avatarUrl={avatarUrl}
+        isAdmin={isAdmin}
+        drPlannerEnabled={drPlannerEnabled}
+        maintenanceBanner={maintenanceBanner}
+        workModeClubs={workModeClubs}
+        activeWorkClubId={activeWorkClubId}
+        activeSport={activeSport}
+        tenPlannerMode={!!row?.isPlatformAccount || (isAdmin && !!row?.adminMode)}
+        platformAccount={!!row?.isPlatformAccount}
+        clubAccountClubId={clubAccountClubId}
+        managementMode={!!clubAccountClubId && !!row?.managementMode}
+        familyOnly={navState.familyOnly}
+        playerAccount={navState.playerView}
+        playerLinks={navState.playerLinks}
+      >
+        {children}
+      </AppShell>
+    </FullIntlProvider>
   );
 }
