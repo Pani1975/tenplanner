@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, Eye, EyeOff, Loader2, Mail } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { authAction } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -74,15 +74,13 @@ function LoginForm() {
     const email = values.email.trim().toLowerCase();
     setLastLoginEmail(email);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error } = await authAction("sign-in", {
       email,
       password: values.password,
     });
 
     if (error) {
-      const message = error.message.toLowerCase();
-      if (message.includes("email not confirmed")) {
+      if (error === "email_not_confirmed") {
         setNeedsConfirmation(true);
       } else {
         setServerError(t("errGeneric"));
@@ -109,14 +107,7 @@ function LoginForm() {
     setResendSent(false);
     setResendError(null);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.resend({
-      type: "signup",
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
+    const { error } = await authAction("resend", { email });
 
     if (error) {
       setResendError(t("errResend"));
@@ -127,11 +118,9 @@ function LoginForm() {
   }
 
   async function signInWithGoogle() {
-    const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
-    });
+    const { data } = await authAction<{ url: string }>("oauth", {});
+    if (data?.url) window.location.href = data.url;
+    else setServerError(t("errGeneric"));
   }
 
   return (

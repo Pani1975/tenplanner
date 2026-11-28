@@ -8,6 +8,7 @@ import {
   isLibraryPath,
   viewKey,
 } from "./lib/free-views";
+import { AUTH_COOKIE_OPTIONS } from "./lib/supabase/cookie-options";
 
 const PUBLIC_PREFIXES = [
   "/login",
@@ -16,6 +17,9 @@ const PUBLIC_PREFIXES = [
   "/reset-password",
   "/auth/callback",
   "/auth/confirm",
+  // Entrar, registrarse, contraseña y cerrar sesión (cada ruta comprueba lo
+  // que necesita).
+  "/api/auth/",
   "/ayuda",
   "/classes",
   "/exercises",
@@ -185,6 +189,7 @@ export async function proxy(request: NextRequest) {
     );
 
   let supabaseResponse = createResponse();
+  let cookiesRefreshed = false;
   let shouldClearAuthCookies = false;
 
   const { pathname } = request.nextUrl;
@@ -213,17 +218,22 @@ export async function proxy(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: AUTH_COOKIE_OPTIONS,
       cookies: {
         getAll() {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
+          cookiesRefreshed = true;
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
           supabaseResponse = createResponse();
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
+            supabaseResponse.cookies.set(name, value, {
+              ...options,
+              ...AUTH_COOKIE_OPTIONS,
+            })
           );
         },
       },
@@ -347,6 +357,24 @@ export async function proxy(request: NextRequest) {
         sameSite: "lax",
         httpOnly: true,
         secure: isProd,
+      });
+    }
+  }
+
+  // Sesiones abiertas antes de pasar a cookies httpOnly: al navegar, se
+  // vuelven a escribir las cookies de sesión como httpOnly (el navegador
+  // sustituye la antigua, que el JavaScript de la página sí podía leer).
+  if (
+    user &&
+    !cookiesRefreshed &&
+    request.method === "GET" &&
+    request.headers.get("sec-fetch-dest") === "document"
+  ) {
+    for (const c of request.cookies.getAll()) {
+      if (!c.name.startsWith("sb-")) continue;
+      supabaseResponse.cookies.set(c.name, c.value, {
+        ...AUTH_COOKIE_OPTIONS,
+        maxAge: 400 * 24 * 60 * 60,
       });
     }
   }

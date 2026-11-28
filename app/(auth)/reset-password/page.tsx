@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/client";
+import { authAction } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -81,21 +81,23 @@ export default function ResetPasswordPage() {
   useEffect(() => {
     // Supabase recovery flow sets a temporary session when the user clicks the
     // email link. Confirm we have one before showing the form.
-    const supabase = createClient();
-    supabase.auth.getSession().then(({ data }) => {
-      setSessionReady(data.session ? "ok" : "missing");
-    });
+    // La sesión vive en cookies httpOnly: se pregunta al servidor.
+    fetch("/api/auth/session")
+      .then((r) => r.json())
+      .then((j: { data?: { signedIn?: boolean } }) =>
+        setSessionReady(j.data?.signedIn ? "ok" : "missing")
+      )
+      .catch(() => setSessionReady("missing"));
   }, []);
 
   async function onSubmit(values: Values) {
     setLoading(true);
     setServerError(null);
-    const supabase = createClient();
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await authAction("update-user", {
       password: values.password,
     });
     if (error) {
-      setServerError(error.message);
+      setServerError(error);
       setLoading(false);
       return;
     }

@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- Dynamic upload/blob previews cannot be optimized reliably by next/image. */
 
 import { useState, useRef, useEffect, DragEvent, KeyboardEvent } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { uploadFile as uploadToStorage } from "@/lib/supabase/client";
 import {
   Upload,
   Search,
@@ -40,7 +40,7 @@ export interface MediaUploaderProps {
   onChange: (url: string | null) => void;
   /** Path inside the bucket, without extension. E.g. "exercises/uuid/image" */
   storagePath: string;
-  bucket?: string;
+  bucket?: "avatars" | "resources" | "exercise-media";
   label?: string;
   /** Pre-fill stock search box */
   searchSuggestion?: string;
@@ -119,19 +119,17 @@ export function MediaUploader({
     setUploadError(null);
     const ext = file.name.split(".").pop() ?? "jpg";
     const path = `${storagePath}.${ext}`;
-    const supabase = createClient();
-    const { error } = await supabase.storage.from(bucket).upload(path, file, {
-      upsert: true,
-      contentType: file.type,
-    });
-    if (error) {
-      setUploadError(error.message);
+    let publicUrl: string;
+    try {
+      publicUrl = await uploadToStorage(bucket, path, file, {
+        upsert: true,
+        contentType: file.type,
+      });
+    } catch (e) {
+      setUploadError(e instanceof Error ? e.message : String(e));
       setUploading(false);
       return;
     }
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from(bucket).getPublicUrl(path);
     onChange(publicUrl);
     setOpen(false);
     setUploading(false);
