@@ -11,6 +11,7 @@ import {
 } from "@/lib/groups/schedule";
 import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 const MONTH_FORMAT = (loc: string) => new Intl.DateTimeFormat(loc, {
   month: "long",
@@ -54,6 +55,7 @@ export function ClassDatesCalendar({
 }) {
   const intlLocale = useLocale() === "en" ? "en-GB" : "es-ES";
   const tx = useTranslations("ui.s_app_classdatescalendar");
+  const term = useTerm();
   const today = startOfToday();
   const [viewMonth, setViewMonth] = useState(
     () => new Date(today.getFullYear(), today.getMonth(), 1)
@@ -198,9 +200,9 @@ export function ClassDatesCalendar({
       {schedule.length > 0 && (
         <p className="text-[11px] text-foreground/45">
           <span className="mr-1 inline-block size-1.5 rounded-full bg-brand" />
-          Días habituales de este grupo:{" "}
+          {term("Días habituales de este grupo:")}{" "}
           {sortSchedule(schedule)
-            .map((e) => `${WEEKDAY_LABELS[e.weekday]} ${formatScheduleTimes(e)}`)
+            .map((e) => `${term(WEEKDAY_LABELS[e.weekday])} ${formatScheduleTimes(e)}`)
             .join(" · ")}
         </p>
       )}

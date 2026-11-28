@@ -719,16 +719,16 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
   });
 
   const FORMATO_LABEL: Record<string, string> = {
-    individual: "Individual",
-    parejas: "Parejas",
-    grupal: "Grupal",
-    multigrupo: "Multigrupo",
+    individual: term("Individual"),
+    parejas: term("Parejas"),
+    grupal: term("Grupal"),
+    multigrupo: term("Multigrupo"),
   };
 
   function getTipoActividadLabel(value: string) {
-    return (
+    return term(
       TIPO_ACTIVIDAD_LABELS[value as keyof typeof TIPO_ACTIVIDAD_LABELS] ??
-      value.replace(/_/g, " ")
+        value.replace(/_/g, " ")
     );
   }
 
@@ -1143,7 +1143,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                             q: searchTerm || undefined,
                             tab: activeTab,
                           })}
-                          title={n.edad ?? undefined}
+                          title={n.edad ? n.edad.replace("años", term("años")) : undefined}
                           className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-sans font-semibold transition-colors ${
                             isActive
                               ? "border-[#050505] bg-[#050505] text-white dark:border-white dark:bg-white dark:text-[#050505]"
@@ -1218,7 +1218,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           key={`nivel-${value}`}
                           className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-sans tracking-[0.08em] bg-brand/8 border border-brand/20 text-brand rounded"
                         >
-                          {tx("nivelV1", { v1: nivelLabel(value) })}
+                          {tx("nivelV1", { v1: term(nivelLabel(value)) })}
                         </span>
                       ))}
                       {activeAspectoJuego.map((value) => (
@@ -1298,7 +1298,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           key={`fase-${value}`}
                           className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-sans tracking-[0.08em] bg-brand/8 border border-brand/20 text-brand rounded"
                         >
-                          {tx("faseV1", { v1: FASES.find((f) => f.id === value)?.label ?? "" })}
+                          {tx("faseV1", { v1: term(FASES.find((f) => f.id === value)?.label ?? "") })}
                         </span>
                       ))}
                       {activeCaracter.map((value) => (
@@ -1330,7 +1330,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           key={`autoria-${value}`}
                           className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-sans tracking-[0.08em] bg-brand/8 border border-brand/20 text-brand rounded"
                         >
-                          {tx("autoriaV1", { v1: autoriaLabel(value) })}
+                          {tx("autoriaV1", { v1: term(autoriaLabel(value)) })}
                         </span>
                       ))}
                       <Link

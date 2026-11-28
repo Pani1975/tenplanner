@@ -1,5 +1,6 @@
 import { nivelBallColor, nivelLabel } from "@/lib/exercise-taxonomy";
 import { cn } from "@/lib/utils";
+import { useTerm } from "@/lib/i18n-terms";
 
 // Pelotas del color de cada nivel (roja, naranja, verde, amarilla) para la
 // cabecera oscura de las fichas de ejercicio y de clase. Si varios niveles
@@ -17,12 +18,13 @@ export function LevelBalls({
   size?: "sm" | "md";
   className?: string;
 }) {
+  const term = useTerm();
   if (sport === "padel") return null;
   const balls = new Map<string, string[]>();
   for (const id of niveles) {
     const color = nivelBallColor(id);
     if (!color) continue;
-    balls.set(color, [...(balls.get(color) ?? []), nivelLabel(id)]);
+    balls.set(color, [...(balls.get(color) ?? []), term(nivelLabel(id))]);
   }
   if (balls.size === 0) return null;
 
@@ -33,6 +35,7 @@ export function LevelBalls({
           key={color}
           color={color}
           title={labels.join(", ")}
+          ariaPrefix={term("Pelota de")}
           small={size === "sm"}
         />
       ))}
@@ -84,10 +87,12 @@ export function LevelBallDot({
 function TennisBall({
   color,
   title,
+  ariaPrefix,
   small,
 }: {
   color: string;
   title: string;
+  ariaPrefix: string;
   small?: boolean;
 }) {
   return (
@@ -98,7 +103,7 @@ function TennisBall({
         small ? "size-6" : "size-8"
       )}
       role="img"
-      aria-label={`Pelota de ${title}`}
+      aria-label={`${ariaPrefix} ${title}`}
     >
       <title>{title}</title>
       <circle

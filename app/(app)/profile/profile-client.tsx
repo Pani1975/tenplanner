@@ -343,7 +343,7 @@ export function ProfileClient({ user, stats }: ProfileClientProps) {
               </p>
               <div className="flex flex-wrap gap-2 mt-2.5">
                 <span className="inline-flex items-center rounded-full border border-foreground/15 px-2.5 py-1 text-[11px] font-bold capitalize text-foreground/80">
-                  {user.provider === "google" ? "Google" : "Correo"}
+                  {user.provider === "google" ? "Google" : term("Correo")}
                 </span>
               </div>
               {avatarError && (
@@ -407,7 +407,7 @@ export function ProfileClient({ user, stats }: ProfileClientProps) {
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
-              {label}
+              {term(label)}
             </button>
           );
         })}

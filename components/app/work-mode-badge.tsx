@@ -17,11 +17,13 @@ import type { ClubOption } from "@/components/app/club-context-select";
 import { goAfterModeChange } from "@/lib/work-mode-navigation";
 import {
   activeWorkModeKey,
+  MODE_PARTICULAR,
   workModeOptions,
   workModeRequestBody,
   type WorkModeKind,
 } from "@/lib/work-mode-options";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 const MODE_ICONS: Record<WorkModeKind, React.ElementType> = {
   admin: Globe2,
@@ -60,6 +62,8 @@ export function WorkModeBadge({
   className?: string;
 }) {
   const tx = useTranslations("ui.s_app_workmodebadge");
+  const term = useTerm();
+  const locale = useLocale();
   const router = useRouter();
   const options = workModeOptions({
     clubs,
@@ -81,7 +85,7 @@ export function WorkModeBadge({
   // sin clubes (para saber que está en su entorno particular).
   const monitorAccount = !clubAccountClubId && !canUseTenPlanner;
   if (options.length < 2 && !monitorAccount) return null;
-  const heading = monitorAccount ? "Entorno" : tx("modoDeTrabajo");
+  const heading = monitorAccount ? term("Entorno") : tx("modoDeTrabajo");
 
   async function selectMode(key: string) {
     if (key === activeKey || saving !== null) return;
@@ -135,8 +139,12 @@ export function WorkModeBadge({
               )}
               <span className="min-w-0 flex-1 truncate">
                 {monitorAccount
-                  ? `Entorno ${option.name}`
-                  : capitalize(option.name)}
+                  ? option.key === MODE_PARTICULAR
+                    ? term("Entorno particular")
+                    : locale === "en"
+                      ? `${option.name} workspace`
+                      : `Entorno ${option.name}`
+                  : term(capitalize(option.name))}
               </span>
               {active && saving === null && (
                 <Check className="size-3.5 shrink-0 text-brand" />
@@ -151,12 +159,12 @@ export function WorkModeBadge({
           className="flex items-center gap-1.5 px-0.5 pt-0.5 text-[11px] font-bold text-sidebar-foreground/70 hover:text-sidebar-foreground"
         >
           <Send className="size-3" strokeWidth={2} />
-          Pasar al club
+          {term("Pasar al club")}
         </Link>
       )}
       {monitorAccount && options.length < 2 && (
         <p className="px-0.5 text-[11px] leading-4 text-sidebar-foreground/55">
-          No estás vinculado a ningún club.
+          {term("No estás vinculado a ningún club.")}
         </p>
       )}
       {error && <p className="text-[11px] text-destructive">{error}</p>}

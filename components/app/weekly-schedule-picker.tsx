@@ -7,6 +7,7 @@ import {
   type GroupScheduleEntry,
 } from "@/lib/groups/schedule";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 // Lunes primero en el selector (más natural aquí), aunque weekday sigue
 // siendo 0=domingo..6=sábado por debajo (igual que el resto de la app).
@@ -68,6 +69,7 @@ export function WeeklySchedulePicker({
   onChange: (next: Map<number, ScheduleSlot>) => void;
 }) {
   const tx = useTranslations("ui.s_app_weeklyschedulepicker");
+  const term = useTerm();
   function toggleDay(weekday: number) {
     const next = new Map(value);
     if (next.has(weekday)) next.delete(weekday);
@@ -102,7 +104,7 @@ export function WeeklySchedulePicker({
   return (
     <div className="space-y-2">
       {DISPLAY_ORDER.map((weekday) => {
-        const label = WEEKDAY_LABELS[weekday];
+        const label = term(WEEKDAY_LABELS[weekday]);
         const slot = value.get(weekday);
         const invalid = !!slot && !(slot.endTime > slot.time);
         return (

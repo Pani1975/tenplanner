@@ -301,7 +301,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
           <section className="tp-panel space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="pl-1 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
-                Monitores
+                {term("Monitores")}
               </p>
               <Link
                 href={buildHrefWithMonitor()}
@@ -432,7 +432,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                   const info = groupsByStudent.get(student.id);
                   const days = [...(info?.days ?? [])]
                     .sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7))
-                    .map((d) => WEEKDAY_LABELS[d])
+                    .map((d) => term(WEEKDAY_LABELS[d]))
                     .join(", ");
                   return (
                     <li

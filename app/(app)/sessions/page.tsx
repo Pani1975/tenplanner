@@ -89,10 +89,15 @@ function formatTime(date: Date, loc: string = "es-ES") {
     minute: "2-digit",
   }).format(date);
 }
-function humanDate(date: Date) {
+function humanDate(date: Date, loc: string = "es-ES") {
   const now = new Date();
   const diff = date.getTime() - now.getTime();
   const days = Math.round(diff / (1000 * 60 * 60 * 24));
+  if (!loc.startsWith("es")) {
+    return Math.abs(days) < 7
+      ? new Intl.RelativeTimeFormat(loc, { numeric: "auto" }).format(days, "day")
+      : null;
+  }
   if (days === 0) return "hoy";
   if (days === 1) return "mañana";
   if (days === -1) return "ayer";
@@ -613,7 +618,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                             : isPast
                               ? "bg-foreground/5 text-foreground/55 border-border"
                               : "bg-blue-500/10 text-blue-500 border-blue-500/20",
-                      relative: humanDate(date) || null,
+                      relative: humanDate(date, intlLocale) || null,
                       durationMinutes: session.durationMinutes,
                       exerciseCount: exerciseCountMap.get(session.id) ?? 0,
                       favorited: favoritedIds.has(session.id),

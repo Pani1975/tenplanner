@@ -70,12 +70,17 @@ function tabLabelsFor(inClub: boolean): Record<Tab, string> {
   };
 }
 
-function nivelFiltersForSport(sport?: string | null) {
+function nivelFiltersForSport(
+  sport: string | null | undefined,
+  term: (es: string) => string
+) {
   return [
-    { id: "", label: "Todos" },
+    { id: "", label: term("Todos") },
     ...nivelesForSport(sport).map((n) => ({
       id: n.id,
-      label: n.edad ? `${n.label} (${n.edad.replace(" años", "")})` : n.label,
+      label: n.edad
+        ? `${term(n.label)} (${n.edad.replace(" años", "")})`
+        : term(n.label),
     })),
   ];
 }
@@ -615,13 +620,13 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                   <summary className="flex h-11 w-full min-w-[12rem] cursor-pointer list-none items-center justify-between gap-2 rounded-full border border-[#050505]/12 bg-[#F4F4F1] px-4 text-sm text-foreground focus:border-[#D6FF38] focus:outline-none focus:ring-2 focus:ring-[#D6FF38]/40 dark:border-white/10 dark:bg-[#050505]">
                     <span className="flex items-center gap-2">
                       {nivel && <LevelBallDot nivel={nivel} />}
-                      {nivelFiltersForSport(sport).find((n) => n.id === nivel)
+                      {nivelFiltersForSport(sport, term).find((n) => n.id === nivel)
                         ?.label ?? term("Todos")}
                     </span>
                     <ChevronDown className="size-4 text-muted-foreground" />
                   </summary>
                   <div className="absolute z-10 mt-2 w-64 space-y-1 rounded-lg border border-[#050505]/12 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0a0a]">
-                    {nivelFiltersForSport(sport).map((n) => (
+                    {nivelFiltersForSport(sport, term).map((n) => (
                       <label
                         key={n.id || "todos"}
                         className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground hover:bg-[#D6FF38]/10 has-[:checked]:bg-[#D6FF38]/20 has-[:checked]:font-semibold"
@@ -637,7 +642,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                         ) : (
                           <span className="size-4 shrink-0" />
                         )}
-                        {term(n.label)}
+                        {n.label}
                       </label>
                     ))}
                   </div>
@@ -678,7 +683,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                         )
                           .map((a) => a.label)
                           .join(", ")
-                      : "Cualquiera"}
+                      : term("Cualquiera")}
                   </summary>
                   <div className="absolute z-10 mt-2 w-56 space-y-1 rounded-lg border border-[#050505]/12 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0a0a]">
                     {ASPECTO_FILTERS.map((a) => (
@@ -720,7 +725,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                       ? GOLPES_FILTERS.filter((g) => golpeList.includes(g.id))
                           .map((g) => g.label)
                           .join(", ")
-                      : "Cualquiera"}
+                      : term("Cualquiera")}
                   </summary>
                   <div className="absolute z-10 mt-2 w-56 space-y-1 rounded-lg border border-[#050505]/12 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0a0a]">
                     {GOLPES_FILTERS.map((g) => (
@@ -762,7 +767,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                       ? AUTORIAS.filter((g) => autoriaList.includes(g.id))
                           .map((g) => g.label)
                           .join(", ")
-                      : "Cualquiera"}
+                      : term("Cualquiera")}
                   </summary>
                   <div className="absolute z-10 mt-2 w-64 space-y-1 rounded-lg border border-[#050505]/12 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0a0a]">
                     {AUTORIAS.map((g) => (

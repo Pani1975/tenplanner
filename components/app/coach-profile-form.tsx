@@ -278,7 +278,7 @@ export function CoachProfileForm({
             onClick={() => setAvailability(toggleAll(availability))}
             className="rounded-full border border-border px-3 py-1 text-xs font-bold text-foreground transition-colors hover:bg-muted"
           >
-            {isAllSelected(availability) ? "Quitar todos" : "Todos"}
+            {term(isAllSelected(availability) ? "Quitar todos" : "Todos")}
           </button>
         </div>
         <div className="grid grid-cols-[5.5rem_repeat(3,minmax(0,1fr))_3.5rem] items-center gap-1.5 sm:gap-2">
@@ -295,7 +295,7 @@ export function CoachProfileForm({
           {WEEKDAYS.map((day) => (
             <DayRow
               key={day.id}
-              label={day.label}
+              label={term(day.label)}
               blocks={availability[day.id] ?? []}
               full={isDayFull(availability, day.id)}
               onToggleBlock={(block) =>
@@ -480,6 +480,7 @@ function DayRow({
   onToggleBlock: (block: (typeof DAY_BLOCKS)[number]["id"]) => void;
   onToggleDay: () => void;
 }) {
+  const term = useTerm();
   return (
     <>
       <span className="text-sm font-semibold text-foreground">{label}</span>
@@ -491,7 +492,7 @@ function DayRow({
             type="button"
             role="checkbox"
             aria-checked={checked}
-            aria-label={`${label}, ${block.label.toLowerCase()}`}
+            aria-label={`${label}, ${term(block.label).toLowerCase()}`}
             onClick={() => onToggleBlock(block.id)}
             className={cn(
               "flex h-9 items-center justify-center rounded-lg border transition-colors",
@@ -509,7 +510,7 @@ function DayRow({
         onClick={onToggleDay}
         className="h-9 rounded-lg text-[11px] font-black uppercase text-foreground/55 transition-colors hover:bg-muted hover:text-foreground"
       >
-        {full ? "Quitar" : "Todos"}
+        {term(full ? "Quitar" : "Todos")}
       </button>
     </>
   );

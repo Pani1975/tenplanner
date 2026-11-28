@@ -14,6 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 import { minutesLabel } from "@/lib/bookings/availability";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 import { useLocale } from "next-intl";
 
 export type BookingPlace = {
@@ -68,6 +69,7 @@ export function BookingsPanel({
 }) {
   const intlLocale = useLocale() === "en" ? "en-GB" : "es-ES";
   const tx = useTranslations("ui.s_places_bookingspanel");
+  const term = useTerm();
   const router = useRouter();
   const [places, setPlaces] = useState(initialPlaces);
   const [path, setPath] = useState(initialPath);
@@ -227,7 +229,7 @@ export function BookingsPanel({
                 )}
               >
                 <select
-                  aria-label={`Abre ${p.name}`}
+                  aria-label={`${term("Abre")} ${p.name}`}
                   value={p.bookingOpenMinute}
                   disabled={!p.bookingEnabled}
                   onChange={(e) =>
@@ -245,7 +247,7 @@ export function BookingsPanel({
                 </select>
                 a
                 <select
-                  aria-label={`Cierra ${p.name}`}
+                  aria-label={`${term("Cierra")} ${p.name}`}
                   value={p.bookingCloseMinute}
                   disabled={!p.bookingEnabled}
                   onChange={(e) =>

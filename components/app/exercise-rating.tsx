@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface ExerciseRatingProps {
   exerciseId: string;
@@ -21,6 +21,7 @@ export function ExerciseRating({
   readonly = false,
 }: ExerciseRatingProps) {
   const tx = useTranslations("ui.s_app_exerciserating");
+  const locale = useLocale();
   const [userRating, setUserRating] = useState<number | null>(initialRating);
   const [hovered, setHovered] = useState<number | null>(null);
   const [avg, setAvg] = useState(initialAvg);
@@ -78,7 +79,11 @@ export function ExerciseRating({
               !readonly && !loading && "hover:scale-110 cursor-pointer",
               (readonly || loading) && "cursor-default"
             )}
-            aria-label={`Valorar ${n} estrella${n > 1 ? "s" : ""}`}
+            aria-label={
+              locale === "en"
+                ? `Rate ${n} star${n > 1 ? "s" : ""}`
+                : `Valorar ${n} estrella${n > 1 ? "s" : ""}`
+            }
           >
             <Star
               className={cn(

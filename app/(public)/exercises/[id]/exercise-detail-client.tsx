@@ -640,8 +640,8 @@ export function ExerciseDetailClient({
                 >
                   <BookMarked className="size-4 text-brand" strokeWidth={1.6} />
                   {savedInLists.length > 0
-                    ? `En ${savedInLists.length} lista${savedInLists.length !== 1 ? "s" : ""}`
-                    : "Guardar"}
+                    ? `${term("En")} ${savedInLists.length} ${term(savedInLists.length !== 1 ? "listas" : "lista")}`
+                    : term("Guardar")}
                 </button>
                 <AddToSessionButton
                   exerciseIds={[exercise.id]}
@@ -741,11 +741,13 @@ export function ExerciseDetailClient({
                   key={tipo}
                   className="rounded-full bg-[#050505]/6 px-2.5 py-1 text-xs font-semibold text-foreground dark:bg-white/10"
                 >
-                  {TIPO_ACTIVIDAD_LABELS[
-                    tipo as keyof typeof TIPO_ACTIVIDAD_LABELS
-                  ] ??
-                    LEGACY_TIPO_ACTIVIDAD_LABELS[tipo as TipoActividad] ??
-                    tipo.replace(/_/g, " ")}
+                  {term(
+                    TIPO_ACTIVIDAD_LABELS[
+                      tipo as keyof typeof TIPO_ACTIVIDAD_LABELS
+                    ] ??
+                      LEGACY_TIPO_ACTIVIDAD_LABELS[tipo as TipoActividad] ??
+                      tipo.replace(/_/g, " ")
+                  )}
                 </span>
               ))}
               {niveles.map((nivel) => (
@@ -753,7 +755,7 @@ export function ExerciseDetailClient({
                   key={nivel}
                   className="rounded-full bg-[#050505]/6 px-2.5 py-1 text-xs font-semibold text-foreground dark:bg-white/10"
                 >
-                  {tx("nivelV1", { v1: nivelLabel(nivel) })}
+                  {tx("nivelV1", { v1: term(nivelLabel(nivel)) })}
                 </span>
               ))}
               {aspectosJuego.map((aspecto) => (
@@ -761,9 +763,11 @@ export function ExerciseDetailClient({
                   key={aspecto}
                   className="rounded-full bg-[#050505]/6 px-2.5 py-1 text-xs font-semibold text-foreground dark:bg-white/10"
                 >
-                  {ASPECTO_JUEGO_LABELS[
-                    aspecto as keyof typeof ASPECTO_JUEGO_LABELS
-                  ] ?? aspecto.replace(/_/g, " ")}
+                  {term(
+                    ASPECTO_JUEGO_LABELS[
+                      aspecto as keyof typeof ASPECTO_JUEGO_LABELS
+                    ] ?? aspecto.replace(/_/g, " ")
+                  )}
                 </span>
               ))}
               {parametros.map((parametro) => (
@@ -796,7 +800,7 @@ export function ExerciseDetailClient({
                   key={`situacion-${sj}`}
                   className="rounded-full bg-[#050505]/6 px-2.5 py-1 text-xs font-semibold text-foreground dark:bg-white/10"
                 >
-                  {tx("situacionV1", { v1: situacionJuegoLabel(sj) })}
+                  {tx("situacionV1", { v1: term(situacionJuegoLabel(sj)) })}
                 </span>
               ))}
               {exercise.tipoCompeticion?.map((tc) => (
@@ -804,7 +808,7 @@ export function ExerciseDetailClient({
                   key={`competicion-${tc}`}
                   className="rounded-full bg-[#050505]/6 px-2.5 py-1 text-xs font-semibold text-foreground dark:bg-white/10"
                 >
-                  {tx("competicionV1", { v1: tipoCompeticionLabel(tc) })}
+                  {tx("competicionV1", { v1: term(tipoCompeticionLabel(tc)) })}
                 </span>
               ))}
               {exercise.golpes &&

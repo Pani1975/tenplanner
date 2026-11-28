@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
+import { useTerm } from "@/lib/i18n-terms";
 
 interface ShareButtonProps {
   title: string;
@@ -20,6 +21,7 @@ export function ShareButton({
   iconOnly = false,
 }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
+  const term = useTerm();
 
   async function handleShare() {
     const url = path
@@ -44,7 +46,7 @@ export function ShareButton({
     }
   }
 
-  const label = copied ? "Enlace copiado" : "Compartir";
+  const label = term(copied ? "Enlace copiado" : "Compartir");
 
   return (
     <button

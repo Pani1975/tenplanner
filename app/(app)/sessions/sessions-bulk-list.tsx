@@ -17,6 +17,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";
 import { AddToPendingSessionButton } from "@/components/app/pending-session-target";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 export interface SessionListItem {
   id: string;
@@ -52,6 +53,7 @@ export function SessionsBulkList({
   navQuery?: string;
 }) {
   const tx = useTranslations("ui.s_sessions_sessionsbulklist");
+  const term = useTerm();
   const router = useRouter();
   const [selecting, setSelecting] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -246,7 +248,7 @@ export function SessionsBulkList({
                   <span className="inline-flex items-center gap-1">
                     <Dumbbell className="size-3" />
                     {session.exerciseCount}{" "}
-                    {session.exerciseCount === 1 ? "ejercicio" : "ejercicios"}
+                    {term(session.exerciseCount === 1 ? "ejercicio" : "ejercicios")}
                   </span>
                 </p>
               </div>

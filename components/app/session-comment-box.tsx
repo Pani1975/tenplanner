@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Check, Loader2, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 interface SessionCommentBoxProps {
   /** Comentario guardado (null/"" si no hay). */
@@ -37,6 +38,7 @@ export function SessionCommentBox({
   className,
 }: SessionCommentBoxProps) {
   const tx = useTranslations("ui.s_app_sessioncommentbox");
+  const term = useTerm();
   const [saved, setSaved] = useState(value?.trim() ?? "");
   const [draft, setDraft] = useState(value ?? "");
   const [open, setOpen] = useState(alwaysOpen || !!value?.trim());
@@ -90,7 +92,7 @@ export function SessionCommentBox({
         )}
       >
         <MessageSquare className="size-3" />
-        {addLabel}
+        {term(addLabel)}
       </button>
     );
   }
@@ -107,7 +109,7 @@ export function SessionCommentBox({
         maxLength={maxLength}
         rows={3}
         placeholder={placeholder}
-        aria-label={addLabel}
+        aria-label={term(addLabel)}
         className="w-full resize-y rounded-md border border-border bg-background px-3 py-2 text-xs leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/30"
       />
       <div className="flex items-center justify-end gap-2 text-[11px]">

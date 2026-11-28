@@ -171,11 +171,11 @@ export default async function CourtBookingsPage({
   ) =>
     canSee(placeId, createdBy)
       ? kind === "club"
-        ? `Club: ${fullName}`
+        ? `${term("Club")}: ${fullName}`
         : fullName
       : kind === "club"
-        ? "Reserva del club"
-        : "Reservada";
+        ? term("Reserva del club")
+        : term("Reservada");
 
   // Semana, mes y año: ocupación del periodo (la vista Día carga lo suyo).
   const rangeItems = (
@@ -189,7 +189,10 @@ export default async function CourtBookingsPage({
         )
   ).map(({ createdBy, ...i }) =>
     (i.kind === "booking" || i.kind === "club") && !canSee(i.placeId, createdBy)
-      ? { ...i, label: i.kind === "club" ? "Reserva del club" : "Reservada" }
+      ? {
+          ...i,
+          label: term(i.kind === "club" ? "Reserva del club" : "Reservada"),
+        }
       : i
   );
 
@@ -608,8 +611,8 @@ export default async function CourtBookingsPage({
                   </p>
                   <p className="text-[10px] text-muted-foreground">
                     {p.bookingEnabled
-                      ? `Reservable ${minutesLabel(p.openMinute)}–${minutesLabel(p.closeMinute)}`
-                      : "Solo sesiones"}
+                      ? `${term("Reservable")} ${minutesLabel(p.openMinute)}–${minutesLabel(p.closeMinute)}`
+                      : term("Solo sesiones")}
                   </p>
                 </div>
               ))}

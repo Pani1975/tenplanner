@@ -6,7 +6,11 @@ import { Check, FileDown, Heart, Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { AddToPendingSessionButton } from "@/components/app/pending-session-target";
-import { autoriaLabel, nivelLabel } from "@/lib/exercise-taxonomy";
+import {
+  ASPECTO_JUEGO_LABELS,
+  autoriaLabel,
+  nivelLabel,
+} from "@/lib/exercise-taxonomy";
 import { AddClassesToListDialog } from "@/components/app/add-classes-to-list-dialog";
 import { ClassAnimationButton } from "@/components/app/class-animation-player";
 import { hasClassAnimation } from "@/lib/classes/animation";
@@ -31,6 +35,11 @@ export interface ClassGridItem {
   status: string | null;
   favorited: boolean;
 }
+
+const ALUMNOS_TIPO_LABELS: Record<string, string> = {
+  grupal: "Grupal",
+  individual: "Individual",
+};
 
 function classValues(values: string[] | null, fallback: string | null) {
   return Array.isArray(values) && values.length > 0
@@ -241,7 +250,7 @@ export function ClassesGrid({
                 </span>
                 {cls.alumnosTipo && (
                   <span className="rounded-full border border-border px-2 py-1 text-[10.5px] capitalize text-foreground/60">
-                    {cls.alumnosTipo}
+                    {term(ALUMNOS_TIPO_LABELS[cls.alumnosTipo] ?? cls.alumnosTipo)}
                   </span>
                 )}
                 {classValues(cls.niveles, cls.nivel).map((nivel) => (
@@ -258,7 +267,11 @@ export function ClassesGrid({
                       key={aspecto}
                       className="rounded-full border border-border px-2 py-1 text-[10.5px] text-foreground/60"
                     >
-                      {aspecto.replace(/_/g, " ")}
+                      {term(
+                        ASPECTO_JUEGO_LABELS[
+                          aspecto as keyof typeof ASPECTO_JUEGO_LABELS
+                        ] ?? aspecto.replace(/_/g, " ")
+                      )}
                     </span>
                   )
                 )}

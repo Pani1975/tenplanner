@@ -41,7 +41,11 @@ import { resolveItemKind, type StationItemJson } from "@/lib/block-items";
 import { PrevNextNav } from "@/components/app/prev-next-nav";
 import { BackToSearchLink } from "@/components/app/back-to-search-link";
 import { classNavQueryString, getFilteredClassIds } from "@/lib/nav/class-nav";
-import { autoriaLabel, nivelLabel } from "@/lib/exercise-taxonomy";
+import {
+  ASPECTO_JUEGO_LABELS,
+  autoriaLabel,
+  nivelLabel,
+} from "@/lib/exercise-taxonomy";
 import { getActiveWorkClubId } from "@/lib/clubs";
 import {
   classListSpaceCondition,
@@ -538,7 +542,11 @@ export default async function ClassDetailPage({
                     key={aspecto}
                     className="rounded-full border border-white/14 bg-white/[0.06] px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/62 capitalize"
                   >
-                    {aspecto.replace(/_/g, " ")}
+                    {term(
+                      ASPECTO_JUEGO_LABELS[
+                        aspecto as keyof typeof ASPECTO_JUEGO_LABELS
+                      ] ?? aspecto.replace(/_/g, " ")
+                    )}
                   </span>
                 ))}
               </div>
@@ -553,8 +561,14 @@ export default async function ClassDetailPage({
                   <span className="inline-flex items-center gap-1.5 capitalize">
                     <Users className="size-3.5" />{" "}
                     {cls.numAlumnos
-                      ? `${cls.numAlumnos} alumnos`
-                      : cls.alumnosTipo}
+                      ? `${cls.numAlumnos} ${term("alumnos")}`
+                      : term(
+                          cls.alumnosTipo === "grupal"
+                            ? "Grupal"
+                            : cls.alumnosTipo === "individual"
+                              ? "Individual"
+                              : cls.alumnosTipo
+                        )}
                   </span>
                 )}
               </div>
@@ -573,7 +587,7 @@ export default async function ClassDetailPage({
                   href={`/classes/${cls.id}/edit`}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/16 px-4 py-2 text-sm font-semibold text-white/70 transition hover:border-[#D6FF38] hover:text-[#D6FF38]"
                 >
-                  {cls.status === "draft" ? tx("terminarYPublicar") : "Editar"}
+                  {cls.status === "draft" ? tx("terminarYPublicar") : term("Editar")}
                 </Link>
               )}
               <CopyToSpaceButton

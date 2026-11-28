@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { spaceLabels } from "@/lib/space-labels";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 export type CopyTarget = "active" | "particular";
 
@@ -44,6 +45,7 @@ export function CopyToSpaceButton({
   className?: string;
 }) {
   const tx = useTranslations("ui.s_app_copytospacebutton");
+  const term = useTerm();
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -68,9 +70,9 @@ export function CopyToSpaceButton({
         toast.error(json.error ?? tx("noSePudoCopiar"));
         return;
       }
-      const what = kind === "exercise" ? "Ejercicio copiado" : "Clase copiada";
+      const what = term(kind === "exercise" ? "Ejercicio copiado" : "Clase copiada");
       const where =
-        target === "particular" ? tx("aTuEspacioParticular") : `a ${activeDest}`;
+        target === "particular" ? tx("aTuEspacioParticular") : `${term("a")} ${term(activeDest)}`;
       toast.success(`${what} ${where}`);
       if (target === "active") {
         router.push(
@@ -135,7 +137,7 @@ export function CopyToSpaceButton({
           )}
           {target === "particular"
             ? tx("copiarAMiEspacio")
-            : `Copiar a ${activeDest}`}
+            : `${term("Copiar a")} ${term(activeDest)}`}
         </button>
       ))}
       {sendClubs.map((club) => (

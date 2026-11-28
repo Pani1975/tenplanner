@@ -130,7 +130,7 @@ function PhaseTargetsCard({ analytics }: { analytics: SessionAnalytics }) {
                 key={p.phase}
                 className={cn("h-full", PHASE_BG[p.phase])}
                 style={{ width: `${p.percentage}%` }}
-                title={`${PHASE_LABELS[p.phase]}: ${p.minutes} min`}
+                title={`${term(PHASE_LABELS[p.phase])}: ${p.minutes} min`}
               />
             ))}
         </div>
@@ -181,7 +181,7 @@ function PhaseTargetsCard({ analytics }: { analytics: SessionAnalytics }) {
                   <div
                     className="absolute inset-y-0 w-0.5 bg-foreground/60"
                     style={{ left: `${t.targetPct}%` }}
-                    title={`Objetivo: ${t.targetPct}%`}
+                    title={`${term("Objetivo")}: ${t.targetPct}%`}
                   />
                 </div>
               </div>
@@ -195,10 +195,11 @@ function PhaseTargetsCard({ analytics }: { analytics: SessionAnalytics }) {
 
 function PhaseDonutCard({ analytics }: { analytics: SessionAnalytics }) {
   const tx = useTranslations("ui.s_app_sessionanalytics");
+  const term = useTerm();
   const data = analytics.phaseBreakdown
     .filter((p) => p.minutes > 0)
     .map((p) => ({
-      name: PHASE_LABELS[p.phase],
+      name: term(PHASE_LABELS[p.phase]),
       value: p.minutes,
       phase: p.phase,
     }));
@@ -355,6 +356,7 @@ export function SessionAnalyticsView({
   analytics: SessionAnalytics;
 }) {
   const tx = useTranslations("ui.s_app_sessionanalytics");
+  const term = useTerm();
   const hasExercises = analytics.exerciseCount > 0;
 
   return (
@@ -370,7 +372,7 @@ export function SessionAnalyticsView({
           icon={Target}
           label={tx("fases")}
           value={`${analytics.phasesCovered}/3`}
-          hint="cubiertas"
+          hint={term("cubiertas")}
         />
         <StatCard
           icon={Users}

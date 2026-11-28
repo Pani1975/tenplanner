@@ -8,9 +8,11 @@ import {
   getOwnedClub,
 } from "@/lib/clubs";
 import { getTranslations } from "next-intl/server";
+import { getTerm } from "@/lib/i18n-terms";
 
 export default async function ResourcesPage() {
   const tx = await getTranslations("ui.s_resources_page");
+  const term = await getTerm();
   const supabase = await createClient();
   const {
     data: { user },
@@ -35,7 +37,7 @@ export default async function ResourcesPage() {
             {inClub ? tx("espacioDelClub") : "Zona personal"}
           </div>
           <h1 className="text-4xl font-black leading-tight sm:text-5xl">
-            {inClub ? "Recursos club" : "Mis recursos"}
+            {term(inClub ? "Recursos club" : "Mis recursos")}
           </h1>
           <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-white/62">
             {inClub

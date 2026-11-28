@@ -484,7 +484,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                               setEdit({ mode: "edit", placeId: place.id });
                             }}
                             className="flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                            aria-label={`Editar ${place.name}`}
+                            aria-label={`${term("Editar")} ${place.name}`}
                           >
                             <Pencil className="size-3.5" />
                           </button>
@@ -495,7 +495,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                               handleDelete(place);
                             }}
                             className="flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-                            aria-label={`Borrar ${place.name}`}
+                            aria-label={`${term("Borrar")} ${place.name}`}
                           >
                             {deletingId === place.id ? (
                               <Loader2 className="size-3.5 animate-spin" />
@@ -547,7 +547,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                             : "border-foreground/10 text-foreground/62 hover:border-brand/50 hover:text-brand"
                         )}
                       >
-                        {isSelected ? "Detalle abierto" : "Ver detalle"}
+                        {term(isSelected ? "Detalle abierto" : "Ver detalle")}
                       </button>
                     </article>
                   </li>

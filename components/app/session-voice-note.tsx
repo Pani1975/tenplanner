@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Mic, RotateCcw, Square, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 /** Duración máxima de una nota de voz (debe coincidir con el servidor). */
 const MAX_SECONDS = 120;
@@ -63,6 +64,7 @@ export function SessionVoiceNote({
   className,
 }: SessionVoiceNoteProps) {
   const tx = useTranslations("ui.s_app_sessionvoicenote");
+  const term = useTerm();
   const [saved, setSaved] = useState<VoiceNoteSaved | null>(
     url ? { url, seconds: seconds ?? 0 } : null
   );
@@ -302,7 +304,7 @@ export function SessionVoiceNote({
           className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
         >
           <Mic className="size-3" />
-          {addLabel}
+          {term(addLabel)}
         </button>
       )}
       {error && <p className="text-[11px] text-destructive">{error}</p>}

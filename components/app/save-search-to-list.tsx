@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 export type SearchListKind = "exercise" | "class";
 
@@ -111,6 +112,7 @@ export function SaveSearchToListDialog({
   total: number;
 }) {
   const tx = useTranslations("ui.s_app_savesearchtolist");
+  const term = useTerm();
   const router = useRouter();
   const copy = COPY[kind];
   const [lists, setLists] = useState<ListOption[]>([]);
@@ -182,7 +184,7 @@ export function SaveSearchToListDialog({
         body: JSON.stringify({ name }),
       });
       if (!res.ok) {
-        setError(`No se pudo crear ${copy.containerThe}.`);
+        setError(term(`No se pudo crear ${copy.containerThe}.`));
         setBusyId(null);
         return;
       }
@@ -202,9 +204,9 @@ export function SaveSearchToListDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{tx("guardarBusquedaEnV1", { v1: copy.containerThe })}</DialogTitle>
+          <DialogTitle>{tx("guardarBusquedaEnV1", { v1: term(copy.containerThe) })}</DialogTitle>
           <DialogDescription>
-            {tx("seAnadiranLosV1", { v1: total, v2: total === 1 ? copy.noun : copy.nouns })}</DialogDescription>
+            {tx("seAnadiranLosV1", { v1: total, v2: term(total === 1 ? copy.noun : copy.nouns) })}</DialogDescription>
         </DialogHeader>
 
         {error ? <p className="text-xs text-destructive">{error}</p> : null}
@@ -244,7 +246,7 @@ export function SaveSearchToListDialog({
                   {list.itemsCount != null ? (
                     <span className="block text-[11px] text-muted-foreground">
                       {list.itemsCount}{" "}
-                      {list.itemsCount === 1 ? copy.noun : copy.nouns}
+                      {term(list.itemsCount === 1 ? copy.noun : copy.nouns)}
                     </span>
                   ) : null}
                 </span>
@@ -266,7 +268,7 @@ export function SaveSearchToListDialog({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void createAndSave();
                 }}
-                placeholder={`Nombre de ${copy.containerThe} nueva`}
+                placeholder={term(`Nombre de ${copy.containerThe} nueva`)}
                 maxLength={80}
                 className="h-10 min-w-0 flex-1 rounded-lg border border-foreground/15 bg-background px-3 text-sm focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
@@ -289,7 +291,7 @@ export function SaveSearchToListDialog({
               className="flex w-full items-center gap-2 rounded-xl border border-dashed border-foreground/20 px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
             >
               <Plus className="size-4" />
-              {tx("nueva")}{" "}{copy.container}
+              {tx("nueva")}{" "}{term(copy.container)}
             </button>
           )}
         </div>
@@ -311,6 +313,7 @@ export function SaveSearchToListButton({
   className?: string;
 }) {
   const tx = useTranslations("ui.s_app_savesearchtolist");
+  const term = useTerm();
   const [open, setOpen] = useState(false);
   const copy = COPY[kind];
   if (total <= 0) return null;
@@ -319,14 +322,14 @@ export function SaveSearchToListButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        title={`Guardar los resultados en ${copy.containerThe}`}
+        title={term(`Guardar los resultados en ${copy.containerThe}`)}
         className={cn(
           "inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#050505]/15 bg-white px-4 text-[12px] font-semibold text-foreground/70 transition-colors hover:border-[#D6FF38] hover:text-foreground dark:border-white/15 dark:bg-white/[0.04]",
           className
         )}
       >
         <BookmarkPlus className="size-3.5" strokeWidth={1.8} />
-        {tx("guardarEn")}{" "}{copy.container}
+        {tx("guardarEn")}{" "}{term(copy.container)}
       </button>
       <SaveSearchToListDialog
         open={open}

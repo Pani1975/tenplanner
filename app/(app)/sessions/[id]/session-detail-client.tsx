@@ -256,6 +256,7 @@ function StudentsSection({
   isOwner?: boolean;
 }) {
   const tx = useTranslations("ui.s_id_sessiondetailclient");
+  const term = useTerm();
   const [attendance, setAttendance] = useState<Record<string, boolean | null>>(
     () => Object.fromEntries(students.map((s) => [s.id, s.attended]))
   );
@@ -358,12 +359,12 @@ function StudentsSection({
                         : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
-                    {hasNotes ? "★ Notas" : "Notas"}
+                    {hasNotes ? `★ ${term("Notas")}` : term("Notas")}
                   </button>
                   <button
                     onClick={() => toggleAttendance(s.id)}
                     disabled={isSaving || !isOwner}
-                    aria-label={attended ? "Marcar ausente" : "Marcar presente"}
+                    aria-label={term(attended ? "Marcar ausente" : "Marcar presente")}
                     className={cn(
                       "inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-all active:scale-95 disabled:opacity-50 min-w-[90px] justify-center",
                       attended === true
@@ -797,7 +798,7 @@ export function SessionDetailClient({
             >
               <Play className="size-3.5" />
               <span className="hidden sm:inline">
-                {status === "completed" ? tx("verEnModoClase") : "Dar clase"}
+                {status === "completed" ? tx("verEnModoClase") : term("Dar clase")}
               </span>
             </Link>
           )}
@@ -915,11 +916,13 @@ export function SessionDetailClient({
                         : "text-white/60"
                   )}
                 >
-                  {status === "completed"
-                    ? "Completada"
-                    : status === "cancelled"
-                      ? "Cancelada"
-                      : "Programada"}
+                  {term(
+                    status === "completed"
+                      ? "Completada"
+                      : status === "cancelled"
+                        ? "Cancelada"
+                        : "Programada"
+                  )}
                 </span>
                 <div className="flex items-center gap-3 mt-0.5">
                   <span className="flex items-center gap-1 text-xs text-white/65">
@@ -997,7 +1000,7 @@ export function SessionDetailClient({
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Dumbbell className="size-3.5" />
               {sessionExercises.length}{" "}
-              {sessionExercises.length !== 1 ? "ejercicios" : "ejercicio"}
+              {term(sessionExercises.length !== 1 ? "ejercicios" : "ejercicio")}
             </span>
           </div>
 
@@ -1068,7 +1071,7 @@ export function SessionDetailClient({
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                    {block.title ?? `Bloque ${block.orderIndex}`}
+                    {block.title ? term(block.title) : `${term("Bloque")} ${block.orderIndex}`}
                   </p>
                   <span className="shrink-0 text-[11px] font-semibold tabular-nums text-foreground">
                     {tx("v1Min", { v1: blockMinutes(block) })}</span>
@@ -1334,7 +1337,7 @@ export function SessionDetailClient({
               readOnly={!isOwner}
               onSave={saveSessionComment}
               alwaysOpen
-              addLabel="Comentarios de la sesión"
+              addLabel={term("Comentarios de la sesión")}
               placeholder={tx("ritmoDelGrupoQue")}
               maxLength={4000}
             />
@@ -1344,7 +1347,7 @@ export function SessionDetailClient({
               readOnly={!isOwner}
               onUpload={(blob, seconds) => uploadVoiceNote(blob, seconds)}
               onDelete={() => deleteVoiceNote()}
-              addLabel="Grabar nota de voz de la sesión"
+              addLabel={term("Grabar nota de voz de la sesión")}
               className="mt-3"
             />
           </div>

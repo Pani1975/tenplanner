@@ -7,7 +7,8 @@ import {
   type CoachProfileInitial,
 } from "@/components/app/coach-profile-form";
 import { saveOwnCoachProfile } from "./coach-profile-actions";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useTerm } from "@/lib/i18n-terms";
 
 /**
  * Perfil del monitor (su ficha): contacto, formación, disponibilidad y
@@ -22,6 +23,8 @@ export function OwnCoachProfile({
   clubNames: string[];
 }) {
   const tx = useTranslations("ui.s_profile_owncoachprofile");
+  const term = useTerm();
+  const locale = useLocale();
   const [saved, setSaved] = useState(false);
   const clubs = clubNames.join(", ");
   return (
@@ -44,8 +47,12 @@ export function OwnCoachProfile({
       <CoachProfileForm
         initial={initial}
         lockEmail
-        submitLabel="Guardar mi perfil"
-        consentLabel={`Acepto que ${clubs} guarde y use estos datos para gestionar mi trabajo como monitor/a.`}
+        submitLabel={term("Guardar mi perfil")}
+        consentLabel={
+          locale === "en"
+            ? `I agree that ${clubs} may store and use this data to manage my work as a coach.`
+            : `Acepto que ${clubs} guarde y use estos datos para gestionar mi trabajo como monitor/a.`
+        }
         onSubmit={async (data, consent) => {
           setSaved(false);
           const result = await saveOwnCoachProfile(data, consent);
