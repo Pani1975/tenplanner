@@ -2317,6 +2317,8 @@ export const clubCoachProfiles = pgTable(
     availability: jsonb("availability").$type<Availability>(),
     startedTeachingYear: integer("started_teaching_year"),
     experience: jsonb("experience").$type<ExperienceEntry[]>(),
+    // "gallery:<id>" (dibujo de la galería) o URL pública de una foto.
+    avatar: text("avatar"),
     status: varchar("status", { length: 10 }).default("complete").notNull(),
     // Enlace para que el monitor rellene su ficha; se anula al enviarla.
     profileToken: varchar("profile_token", { length: 128 }).unique(),

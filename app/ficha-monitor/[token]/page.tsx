@@ -103,6 +103,7 @@ export default async function CoachProfileLinkPage({ params }: PageProps) {
                   availability: profile.availability,
                   startedTeachingYear: profile.startedTeachingYear,
                   experience: profile.experience ?? [],
+                  avatar: profile.avatar,
                 }}
               />
             </>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isAllowedAvatar } from "@/lib/coach-avatars";
 
 // Ficha de monitor (Gestión → Monitores). Sin dependencias de servidor: la
 // usan el formulario del gestor, el formulario público del enlace y la API.
@@ -229,6 +230,14 @@ export const coachProfileSchema = z.object({
     .max(MAX_EXPERIENCE_ENTRIES)
     .optional()
     .transform((v) => v ?? []),
+  avatar: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine(isAllowedAvatar, { message: "Imagen no válida" })
+    .nullable()
+    .optional()
+    .transform((v) => v || null),
 });
 
 export type CoachProfileInput = z.input<typeof coachProfileSchema>;

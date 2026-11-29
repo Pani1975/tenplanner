@@ -12,6 +12,7 @@ import { listClubCoachProfiles } from "@/lib/club-coach-profiles";
 import { CoachProfilesPanel } from "./coach-profiles-panel";
 import { getTranslations } from "next-intl/server";
 import { getTerm } from "@/lib/i18n-terms";
+import { SPORT_LABELS } from "@/lib/sport-constants";
 
 export async function generateMetadata() {
   const term = await getTerm();
@@ -23,6 +24,7 @@ export const dynamic = "force-dynamic";
 // baja y llevar la ficha de cada uno. Solo la cuenta del club.
 export default async function ManagementCoachesPage() {
   const tx = await getTranslations("ui.s_monitores_page");
+  const term = await getTerm();
   const supabase = await createClient();
   const {
     data: { user },
@@ -42,7 +44,7 @@ export default async function ManagementCoachesPage() {
 
   return (
     <div className="tp-page">
-      <div className="tp-page-pad mx-auto max-w-3xl space-y-6">
+      <div className="tp-page-pad mx-auto max-w-5xl space-y-6">
         <header className="tp-hero-panel p-6 text-white sm:p-8">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#D6FF38] px-3 py-1 text-[11px] font-black uppercase text-[#050505]">
             <Users2 className="size-3.5" />
@@ -61,10 +63,19 @@ export default async function ManagementCoachesPage() {
           defaultSport={activeSport}
         />
         <CoachProfilesPanel
-          key={profiles.map((p) => `${p.id}:${p.updatedAt}`).join("|")}
+          key={[
+            ...profiles.map((p) => `${p.id}:${p.updatedAt}`),
+            ...members.map((m) => m.id),
+          ].join("|")}
           clubName={club.name}
           initialProfiles={profiles}
-          members={members.map((m) => ({ name: m.name, email: m.email }))}
+          members={members.map((m) => ({
+            id: m.id,
+            name: m.name,
+            email: m.email,
+            image: m.image,
+            sportLabel: term(SPORT_LABELS[m.sport]),
+          }))}
         />
       </div>
     </div>
