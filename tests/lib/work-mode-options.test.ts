@@ -47,7 +47,7 @@ describe("workModeOptions", () => {
     ).toEqual(["Modo CT Tenerife", "Modo gestión"]);
   });
 
-  it("monitor invitado: el club y su Modo monitor", () => {
+  it("monitor invitado: su entorno particular y el del club", () => {
     expect(
       names(
         workModeOptions({
@@ -56,7 +56,7 @@ describe("workModeOptions", () => {
           clubAccountClubId: null,
         })
       )
-    ).toEqual(["Modo CT Tenerife", "Modo monitor"]);
+    ).toEqual(["Modo particular", "Modo CT Tenerife"]);
   });
 
   it("monitor sin club: solo particular", () => {

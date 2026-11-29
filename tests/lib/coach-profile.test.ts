@@ -39,12 +39,15 @@ describe("coachProfileSchema", () => {
     expect(result.success).toBe(false);
   });
 
-  it("exige email válido y teléfono", () => {
+  it("email y teléfono opcionales, pero el email debe ser válido", () => {
     expect(
       coachProfileSchema.safeParse({ ...valid, email: "no-es-email" }).success
     ).toBe(false);
     expect(coachProfileSchema.safeParse({ ...valid, phone: "" }).success).toBe(
-      false
+      true
+    );
+    expect(coachProfileSchema.safeParse({ ...valid, email: "" }).success).toBe(
+      true
     );
   });
 
