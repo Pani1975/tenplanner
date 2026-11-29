@@ -22558,7 +22558,7 @@
         "t": "text",
         "at": [
           78,
-          107
+          105
         ],
         "text": "difícil: atrás"
       },
@@ -22684,7 +22684,7 @@
         "t": "text",
         "at": [
           50,
-          112
+          105
         ],
         "text": "2 min y cambio"
       }
@@ -31689,7 +31689,7 @@
         "t": "text",
         "at": [
           50,
-          108
+          105
         ],
         "text": "ángulo corto"
       }
@@ -35464,7 +35464,7 @@
         "t": "text",
         "at": [
           50,
-          110
+          106
         ],
         "text": "3 puertas"
       }
@@ -36157,7 +36157,7 @@
         "t": "text",
         "at": [
           18,
-          108
+          105
         ],
         "text": "cambio cada 5"
       }
@@ -36673,6 +36673,1303 @@
           20
         ],
         "text": "gana = +1"
+      }
+    ]
+  },
+  "14638f09-a47f-52eb-9083-3e5995083c68": {
+    "court": "tenis",
+    "caption": "Cuerda baja sobre la red: cada cortado que pasa entre red y cuerda suma",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          70,
+          -2
+        ],
+        "role": "alumno",
+        "label": "B"
+      },
+      {
+        "t": "line",
+        "from": [
+          8,
+          46
+        ],
+        "to": [
+          92,
+          46
+        ],
+        "dashed": true
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            70,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            2
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            30,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          40
+        ],
+        "text": "cuerda"
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          60
+        ],
+        "text": "bajo = +1"
+      }
+    ]
+  },
+  "502c7125-6f1d-57ef-8c46-b49093bcdfd4": {
+    "court": "tenis",
+    "caption": "Revés cruzado: A solo corta y B solo lifta; tras 8 golpes, punto libre",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          70,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            68,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            2
+          ],
+          [
+            32,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          88
+        ],
+        "text": "A corta"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          14
+        ],
+        "text": "B lifta"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          64
+        ],
+        "text": "8 golpes y punto"
+      }
+    ]
+  },
+  "cc25b7db-bb80-58a2-91b3-e098c5962659": {
+    "court": "tenis",
+    "caption": "Cortado profundo al defender o de aproximación en paralelo: cada uno suma 2",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "zone",
+        "from": [
+          12.5,
+          -2
+        ],
+        "to": [
+          87.5,
+          14
+        ],
+        "label": "profundo"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            32,
+            96
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            60,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            28,
+            72
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            30,
+            102
+          ],
+          [
+            26,
+            76
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            26,
+            72
+          ],
+          [
+            18,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          84
+        ],
+        "text": "defensa +2"
+      },
+      {
+        "t": "text",
+        "at": [
+          10,
+          56
+        ],
+        "text": "aprox. +2"
+      }
+    ]
+  },
+  "5fdcb8aa-b402-52b4-bfed-3e16836d7453": {
+    "court": "tenis",
+    "caption": "Cortado a la zona profunda sin pasar por encima de la cuerda",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          40,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "line",
+        "from": [
+          8,
+          46
+        ],
+        "to": [
+          92,
+          46
+        ],
+        "dashed": true
+      },
+      {
+        "t": "zone",
+        "from": [
+          12.5,
+          -2
+        ],
+        "to": [
+          87.5,
+          14
+        ],
+        "label": "zona"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            38,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            40,
+            98
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            60,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          40
+        ],
+        "text": "cuerda"
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          88
+        ],
+        "text": "bota en zona"
+      }
+    ]
+  },
+  "b032afc3-15d8-50b3-bd7c-5ee7b12636a4": {
+    "court": "tenis",
+    "caption": "Saque de cortado cruzado de revés; B devuelve cruzado y se juega libre",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          70,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            68,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            2
+          ],
+          [
+            32,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          86
+        ],
+        "text": "1 cortado"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          16
+        ],
+        "text": "2 cruzado"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          64
+        ],
+        "text": "después libre"
+      }
+    ]
+  },
+  "c4030c17-0ad5-5e4c-9035-24ad5073ab60": {
+    "court": "tenis",
+    "caption": "Bola corta del monitor, aproximación cortada en paralelo y punto en la red",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          96,
+          50
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            94,
+            52
+          ],
+          [
+            28,
+            66
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            30,
+            102
+          ],
+          [
+            28,
+            70
+          ],
+          [
+            32,
+            58
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            28,
+            66
+          ],
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          12,
+          80
+        ],
+        "text": "cortado"
+      },
+      {
+        "t": "text",
+        "at": [
+          10,
+          28
+        ],
+        "text": "paralelo"
+      },
+      {
+        "t": "text",
+        "at": [
+          56,
+          70
+        ],
+        "text": "punto en red"
+      }
+    ]
+  },
+  "a8dd546d-55fd-5405-a821-cda90705d16a": {
+    "court": "tenis",
+    "caption": "Construir con cruzados y cerrar a la zona abierta: el cierre bueno vale 3",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          60,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "zone",
+        "from": [
+          60,
+          -2
+        ],
+        "to": [
+          87.5,
+          22
+        ],
+        "label": "abierta"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            64,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            62,
+            98
+          ],
+          [
+            22,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            56,
+            74
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            60,
+            102
+          ],
+          [
+            56,
+            78
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            56,
+            74
+          ],
+          [
+            76,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          18,
+          22
+        ],
+        "text": "construye"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          84
+        ],
+        "text": "cierre +3"
+      }
+    ]
+  },
+  "d3ba3100-1fac-5fe4-8ca3-f0b6f2028649": {
+    "court": "tenis",
+    "caption": "Derecha cruzada: cada golpe un poco más rápido; gana quien no falla",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            68,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          88
+        ],
+        "text": "+ rápido"
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          12
+        ],
+        "text": "+ rápido"
+      },
+      {
+        "t": "text",
+        "at": [
+          20,
+          64
+        ],
+        "text": "sin fallo gana"
+      }
+    ]
+  },
+  "5e22d80d-7a86-552b-89a1-28ac88b9cba2": {
+    "court": "tenis",
+    "caption": "Cruzado a una zona cada vez más ancha hacia la lateral; hay que recuperar",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "zone",
+        "from": [
+          12.5,
+          -2
+        ],
+        "to": [
+          26,
+          22
+        ],
+        "label": "1"
+      },
+      {
+        "t": "zone",
+        "from": [
+          2,
+          -2
+        ],
+        "to": [
+          12.5,
+          22
+        ],
+        "label": "2"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            20,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            30,
+            -2
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            30,
+            -2
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            70,
+            102
+          ],
+          [
+            56,
+            98
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          30,
+          80
+        ],
+        "text": "recupera al centro"
+      }
+    ]
+  },
+  "fa5eee4c-d506-577b-ad5c-43745e5f8525": {
+    "court": "tenis",
+    "caption": "Cruzado intenso sin fallos; el monitor revisa y luego puntos en la diagonal",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "player",
+        "at": [
+          98,
+          50
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            68,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          86
+        ],
+        "text": "sin regalos"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          40
+        ],
+        "text": "revisa"
+      }
+    ]
+  },
+  "3b686775-5435-5adc-9a8a-9b9421fa9b42": {
+    "court": "tenis",
+    "caption": "Derecha cruzada a ritmo alto; desde el 5.º golpe se juega en la diagonal",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            68,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          30,
+          80
+        ],
+        "text": "punto desde el 5.º"
+      }
+    ]
+  },
+  "c4bfcf45-ffdf-5ad3-b9c4-afc9c820961c": {
+    "court": "tenis",
+    "caption": "Derecha cruzada a máxima intensidad; desde el 6.º cualquiera cambia",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            68,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            76,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          30
+        ],
+        "text": "cambio"
+      },
+      {
+        "t": "text",
+        "at": [
+          30,
+          80
+        ],
+        "text": "desde el 6.º golpe"
+      }
+    ]
+  },
+  "1a12421e-5792-5a47-8a8b-ab81e19a1e73": {
+    "court": "tenis",
+    "caption": "Cruzado de derecha intenso; desde el 6.º golpe se cambia y se juega",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            68,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            26,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          84
+        ],
+        "text": "cambio"
+      },
+      {
+        "t": "text",
+        "at": [
+          78,
+          20
+        ],
+        "text": "punto desde el 6.º"
+      }
+    ]
+  },
+  "a1a4c11f-3ccd-572a-bd46-295c270715b0": {
+    "court": "tenis",
+    "caption": "Cruzado profundo liftado; con la bola corta se cambia al paralelo",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          70,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          30,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            98
+          ],
+          [
+            32,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            2
+          ],
+          [
+            66,
+            72
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            70,
+            102
+          ],
+          [
+            66,
+            76
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            66,
+            72
+          ],
+          [
+            74,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          64
+        ],
+        "text": "bola corta"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          22
+        ],
+        "text": "paralelo"
+      }
+    ]
+  },
+  "c178e4d2-6ef1-5b0f-a228-71404e65a1b3": {
+    "court": "tenis",
+    "caption": "Revés cruzado; quien cambia al paralelo debe ganar el punto en dos golpes",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          70,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            68,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            2
+          ],
+          [
+            32,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            24,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          10,
+          30
+        ],
+        "text": "paralelo"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          64
+        ],
+        "text": "gana en 2 golpes"
       }
     ]
   }
