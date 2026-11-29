@@ -62,7 +62,7 @@ function SectionHeader({
         <h2 className="font-heading text-sm font-semibold text-foreground">
           {title}
         </h2>
-        <p className="text-xs text-foreground/50">{description}</p>
+        <p className="text-xs text-foreground/60">{description}</p>
       </div>
     </div>
   );
@@ -163,7 +163,7 @@ export function AdminBrandingClient({
               <p className="text-sm font-semibold text-foreground">
                 Nombre de la app
               </p>
-              <p className="mt-0.5 text-xs text-foreground/50">
+              <p className="mt-0.5 text-xs text-foreground/60">
                 Aparece en el sidebar, metadata y correos automáticos.
               </p>
             </div>
@@ -187,7 +187,7 @@ export function AdminBrandingClient({
           <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-foreground">Subtítulo</p>
-              <p className="mt-0.5 text-xs text-foreground/50">
+              <p className="mt-0.5 text-xs text-foreground/60">
                 Frase breve bajo el nombre en la navegación lateral.
               </p>
             </div>
@@ -274,7 +274,7 @@ export function AdminBrandingClient({
             <p className="text-sm font-semibold text-foreground">
               Email de soporte
             </p>
-            <p className="mt-0.5 text-xs text-foreground/50">
+            <p className="mt-0.5 text-xs text-foreground/60">
               Deja vacío para no mostrar enlace de contacto.
             </p>
           </div>
@@ -310,7 +310,7 @@ export function AdminBrandingClient({
             <p className="text-sm font-semibold text-foreground">
               OG Image URL
             </p>
-            <p className="mt-0.5 text-xs text-foreground/50">
+            <p className="mt-0.5 text-xs text-foreground/60">
               URL absoluta de imagen 1200×630 px. Vacío usa el favicon.
             </p>
           </div>
@@ -334,7 +334,7 @@ export function AdminBrandingClient({
         </div>
         {ogImageUrl.trim() && (
           <div className="border-t border-foreground/10 px-5 py-4">
-            <p className="mb-2 text-xs font-medium text-foreground/50">
+            <p className="mb-2 text-xs font-medium text-foreground/60">
               Vista previa OG
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -395,7 +395,7 @@ export function AdminBrandingClient({
         <div className="px-5 py-5">
           <div className="inline-flex w-48 flex-col rounded-lg border border-foreground/12 bg-background/80 p-3 shadow-sm">
             <div className="mb-3 border-b border-foreground/10 pb-3">
-              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40">
+              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
                 {appName || "TenPlanner"}
               </p>
               <p className="mt-0.5 font-heading text-sm font-semibold text-foreground">
@@ -408,7 +408,7 @@ export function AdminBrandingClient({
                   key={item}
                   className="flex h-6 items-center rounded-md bg-foreground/5 px-2"
                 >
-                  <span className="text-[10px] text-foreground/40">{item}</span>
+                  <span className="text-[10px] text-foreground/60">{item}</span>
                 </div>
               ))}
             </div>

@@ -70,7 +70,7 @@ export default async function PublicCircuitPage({ params }: Props) {
             <div className="tp-card overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase text-foreground/55">
+                  <tr className="text-left text-[11px] uppercase text-foreground/60">
                     <th className="px-4 py-2">#</th>
                     <th className="py-2">{t("public.player")}</th>
                     {c.finishedNames.map((n, i) => (
@@ -93,7 +93,7 @@ export default async function PublicCircuitPage({ params }: Props) {
                       <td className="px-4 py-2 font-bold">{r.position}</td>
                       <td className="py-2 font-semibold">
                         {r.name}
-                        <span className="block text-xs font-normal text-foreground/55">
+                        <span className="block text-xs font-normal text-foreground/60">
                           {t("circuit.played", { count: r.tournaments })}
                         </span>
                       </td>
@@ -126,7 +126,7 @@ export default async function PublicCircuitPage({ params }: Props) {
                   className="tp-card flex items-center justify-between gap-3 p-4 hover:border-[var(--brand-ink)]"
                 >
                   <span>
-                    <span className="mr-2 font-bold text-foreground/45">
+                    <span className="mr-2 font-bold text-foreground/60">
                       {i + 1}
                     </span>
                     <span className="font-semibold">{tt.name}</span>

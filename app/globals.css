@@ -599,3 +599,27 @@
     animation-range: entry 0% entry 32%;
   }
 }
+
+/* Accesibilidad: borde visible al moverse con el teclado (Tab) en botones,
+   enlaces y controles. Fuera de @layer para que gane a los `outline-none`
+   de las utilidades; los campos de texto ya tienen su propio anillo. */
+:where(
+    a[href],
+    button,
+    summary,
+    select,
+    [role="button"],
+    [role="tab"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="menuitem"],
+    [role="option"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="range"]
+  ):focus-visible {
+  /* Verde oliva de la marca: contraste de 3:1 o más sobre blanco y sobre negro. */
+  outline: 2px solid #5f7000;
+  outline-offset: 2px;
+}

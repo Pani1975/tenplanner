@@ -311,7 +311,7 @@ export function SessionExerciseLists({
                         <button
                           type="button"
                           onClick={() => setQuickView(item)}
-                          className="text-foreground/50 hover:text-foreground"
+                          className="text-foreground/60 hover:text-foreground"
                         >
                           {tx("vistaRapida")}
                         </button>

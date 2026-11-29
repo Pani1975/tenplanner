@@ -1298,7 +1298,7 @@ export function ClassForm({
                       className={cn(
                         "rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-150",
                         isSelected
-                          ? "border-[#D6FF38] bg-[#D6FF38]/10 text-[#6D7F00]"
+                          ? "border-[#D6FF38] bg-[#D6FF38]/10 text-[#5F7000]"
                           : "border-foreground/15 text-muted-foreground hover:bg-muted hover:text-foreground"
                       )}
                     >
@@ -1543,7 +1543,7 @@ export function ClassForm({
                         )}
                       >
                         <span
-                          className="cursor-grab active:cursor-grabbing pt-1 text-muted-foreground/60 hover:text-foreground"
+                          className="cursor-grab active:cursor-grabbing pt-1 text-muted-foreground hover:text-foreground"
                           title={tx("arrastrar")}
                         >
                           <GripVertical className="size-3.5" />

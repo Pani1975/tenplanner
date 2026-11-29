@@ -106,7 +106,7 @@ function SectionTitle({
         <span
           className={cn(
             "block font-heading font-light italic",
-            light ? "text-white/45" : "text-[#5f7000]"
+            light ? "text-white/60" : "text-[#5f7000]"
           )}
         >
           {accent}
@@ -146,11 +146,11 @@ function PhoneMock() {
         </span>
       </div>
       <div className="mt-7 border-b border-white/8 px-4 pb-5">
-        <p className="text-[11px] font-semibold text-white/45">{t("greeting")}</p>
+        <p className="text-[11px] font-semibold text-white/60">{t("greeting")}</p>
         <p className="mt-1 font-heading text-xl font-bold">Carlos Martínez</p>
       </div>
       <div className="mx-3 mt-4 rounded-2xl border border-[#d6ff38]/30 bg-[#2b3613] p-4">
-        <p className="text-[10px] font-bold uppercase text-white/45">
+        <p className="text-[10px] font-bold uppercase text-white/60">
           {t("nextClass")}
         </p>
         <p className="mt-3 text-sm font-bold">{t("group")}</p>
@@ -184,7 +184,7 @@ function PhoneMock() {
         ))}
       </div>
       <div className="mx-3 mt-4">
-        <p className="text-[10px] font-bold uppercase text-white/35">
+        <p className="text-[10px] font-bold uppercase text-white/60">
           {t("todaySession")}
         </p>
         {[
@@ -204,7 +204,7 @@ function PhoneMock() {
               />
               {title}
             </span>
-            <span className="text-[10px] text-white/40">{time}</span>
+            <span className="text-[10px] text-white/60">{time}</span>
           </div>
         ))}
       </div>
@@ -243,7 +243,7 @@ function HeroSection({ content }: { content: LandingContent }) {
             </div>
             <Link
               href="#como-funciona"
-              className="inline-flex items-center gap-2 text-base font-semibold text-[#5f7000]"
+              className="inline-flex items-center gap-2 py-1 text-base font-semibold text-[#5f7000]"
             >
               {content.home_hero_cta_secondary} <ArrowDown className="size-4" />
             </Link>
@@ -310,7 +310,7 @@ function ProblemSection({ content }: { content: LandingContent }) {
         </p>
         <h2 className="mt-7 font-heading text-[clamp(2.5rem,4.3vw,4.1rem)] font-light leading-[0.96]">
           {title.main}
-          <span className="block font-heading italic text-white/45">
+          <span className="block font-heading italic text-white/60">
             {title.accent}
           </span>
         </h2>
@@ -324,7 +324,7 @@ function ProblemSection({ content }: { content: LandingContent }) {
                 <h3 className="mt-8 font-heading text-xl font-bold italic leading-6">
                   {t(`pain.${card.id}.quote`)}
                 </h3>
-                <p className="mt-5 text-sm leading-6 text-white/48">
+                <p className="mt-5 text-sm leading-6 text-white/60">
                   {t(`pain.${card.id}.text`)}
                 </p>
               </article>
@@ -500,7 +500,7 @@ function FinalCtaSection({ content }: { content: LandingContent }) {
           <div>
             <h2 className="font-heading text-[clamp(2.4rem,4.3vw,4.3rem)] font-bold leading-[0.95]">
               {title.main}
-              <span className="block font-heading font-light italic text-white/45">
+              <span className="block font-heading font-light italic text-white/60">
                 {title.accent}
               </span>
             </h2>
@@ -514,7 +514,7 @@ function FinalCtaSection({ content }: { content: LandingContent }) {
                 {content.home_final_cta}
               </PrimaryButton>
             </div>
-            <p className="mt-4 text-xs text-white/42">
+            <p className="mt-4 text-xs text-white/60">
               {content.home_final_note}
             </p>
           </div>
@@ -547,7 +547,7 @@ function Footer({ content }: { content: LandingContent }) {
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
             <p className="text-sm font-black uppercase text-white">{t("product")}</p>
-            <div className="mt-3 grid gap-2 text-sm text-white/58">
+            <div className="mt-2 grid text-sm text-white/70 [&>a]:py-1.5">
               <Link href="#como-funciona">{t("howItWorks")}</Link>
               <Link href="/exercises">{t("exerciseLibrary")}</Link>
               <Link href="/classes">{t("classLibrary")}</Link>
@@ -556,13 +556,13 @@ function Footer({ content }: { content: LandingContent }) {
           </div>
           <div>
             <p className="text-sm font-black uppercase text-white">{t("account")}</p>
-            <div className="mt-3 grid gap-2 text-sm text-white/58">
+            <div className="mt-2 grid text-sm text-white/70 [&>a]:py-1.5">
               <Link href="/login">{t("login")}</Link>
             </div>
           </div>
           <div>
             <p className="text-sm font-black uppercase text-white">{t("support")}</p>
-            <div className="mt-3 grid gap-2 text-sm text-white/58">
+            <div className="mt-2 grid text-sm text-white/70 [&>a]:py-1.5">
               <Link href="mailto:hola@tenplanner.app">{t("contact")}</Link>
               <Link href="#como-funciona">{t("faq")}</Link>
               <a
@@ -592,7 +592,7 @@ function Footer({ content }: { content: LandingContent }) {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs font-semibold text-white/42 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col gap-3 border-t border-white/10 pt-6 text-xs font-semibold text-white/60 sm:flex-row sm:items-center sm:justify-between">
         <p>{t("copyright", { year })}</p>
         <nav
           aria-label={t("legalNav")}

@@ -300,7 +300,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
         {clubMembers.length > 0 && (
           <section className="tp-panel space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="pl-1 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+              <p className="pl-1 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
                 {term("Monitores")}
               </p>
               <Link
@@ -337,7 +337,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                     <span
                       className={cn(
                         "mt-1 block text-xs leading-5",
-                        active ? "opacity-75" : "text-foreground/55"
+                        active ? "opacity-75" : "text-foreground/60"
                       )}
                     >
                       {memberGroups.length > 0
@@ -373,10 +373,10 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                 name="q"
                 placeholder={tx("buscarPorNombre")}
                 defaultValue={searchTerm}
-                className="tp-field h-10 w-full pl-8 pr-4 text-[13px] font-medium placeholder:text-foreground/40 sm:max-w-md"
+                className="tp-field h-10 w-full pl-8 pr-4 text-[13px] font-medium placeholder:text-foreground/60 sm:max-w-md"
               />
             </form>
-            <p className="text-[10px] font-black tabular-nums text-foreground/50">
+            <p className="text-[10px] font-black tabular-nums text-foreground/60">
               {filtered.length}/{totalStudents}
             </p>
           </section>
@@ -389,7 +389,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
             <h2 className="mb-3 text-3xl font-black text-foreground">
               {tx("todaviaNoTienesAlumnos")}
             </h2>
-            <p className="text-[13px] text-foreground/55 max-w-md mx-auto mb-6">
+            <p className="text-[13px] text-foreground/60 max-w-md mx-auto mb-6">
               {tx("creaTuPrimeraFicha")}
             </p>
             <Link
@@ -420,7 +420,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 02
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("fichasOrdenadasAlfabeticamente")}
               </p>
             </div>
@@ -474,7 +474,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                       href={`/students/${student.id}`}
                       className="group grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-5 transition-colors hover:bg-brand/10 sm:grid-cols-[auto_auto_1fr_auto_auto] sm:gap-5"
                     >
-                      <span className="hidden w-8 font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/35 sm:inline">
+                      <span className="hidden w-8 font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 sm:inline">
                         {n}
                       </span>
                       <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#050505]/10 bg-muted dark:border-white/10">
@@ -495,20 +495,20 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                         <p className="flex items-center gap-2 truncate text-[15px] font-black text-foreground transition-colors group-hover:text-brand">
                           <span className="truncate">{student.name}</span>
                           {student.authorName && (
-                            <span className="shrink-0 inline-flex items-center rounded-full border border-[#050505]/10 bg-[#F4F4F1] px-2 py-0.5 text-[10px] font-bold uppercase text-foreground/50 dark:border-white/10 dark:bg-white/[0.06]">
+                            <span className="shrink-0 inline-flex items-center rounded-full border border-[#050505]/10 bg-[#F4F4F1] px-2 py-0.5 text-[10px] font-bold uppercase text-foreground/60 dark:border-white/10 dark:bg-white/[0.06]">
                               {student.authorName}
                             </span>
                           )}
                         </p>
                         {student.email && (
-                          <p className="text-[11px] text-foreground/45 truncate mt-0.5 tabular-nums">
+                          <p className="text-[11px] text-foreground/60 truncate mt-0.5 tabular-nums">
                             {student.email}
                           </p>
                         )}
                       </div>
                       {level ? (
                         <div className="hidden sm:flex flex-col items-end">
-                          <span className="font-sans text-[9px] tracking-[0.22em] text-foreground/45 uppercase">
+                          <span className="font-sans text-[9px] tracking-[0.22em] text-foreground/60 uppercase">
                             {LEVEL_CODE[level]}
                           </span>
                           <span className="text-[12px] text-foreground/70">
@@ -516,11 +516,11 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                           </span>
                         </div>
                       ) : (
-                        <span className="hidden sm:inline font-sans text-[9px] tracking-[0.22em] text-foreground/30 uppercase">
+                        <span className="hidden sm:inline font-sans text-[9px] tracking-[0.22em] text-foreground/60 uppercase">
                           {tx("sinNivel")}
                         </span>
                       )}
-                      <span className="font-sans text-[11px] tracking-[0.22em] text-foreground/40 group-hover:text-brand transition-colors">
+                      <span className="font-sans text-[11px] tracking-[0.22em] text-foreground/60 group-hover:text-brand transition-colors">
                         →
                       </span>
                     </Link>
@@ -534,7 +534,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
         {/* Pagination */}
         {(currentPage > 1 || hasNextPage) && (
           <nav className="tp-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/45 tabular-nums">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 tabular-nums">
               {tx("v1PaginaV2", { v1: filtered.length > 0
                 ? `${offset + 1}–${offset + filtered.length}`
                 : "0", v2: currentPage.toString().padStart(2, "0") })}
@@ -551,7 +551,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                   <ArrowLeft className="size-3" />{" "}{tx("anterior")}
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+                <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                   <ArrowLeft className="size-3" />{" "}{tx("anterior")}
                 </span>
               )}
@@ -566,7 +566,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                   {tx("siguiente")}{" "}<ArrowUpRight className="size-3" />
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+                <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                   {tx("siguiente")}{" "}<ArrowUpRight className="size-3" />
                 </span>
               )}

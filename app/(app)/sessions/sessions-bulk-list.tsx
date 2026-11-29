@@ -213,7 +213,7 @@ export function SessionsBulkList({
                 <p className="font-heading text-xl leading-none tabular-nums text-foreground">
                   {session.dayMonth}
                 </p>
-                <p className="mt-1 text-[11px] uppercase tabular-nums text-foreground/50">
+                <p className="mt-1 text-[11px] uppercase tabular-nums text-foreground/60">
                   {session.weekdayTime}
                 </p>
               </div>
@@ -226,7 +226,7 @@ export function SessionsBulkList({
                     {session.statusLabel}
                   </span>
                   {session.relative && (
-                    <span className="text-[12px] text-foreground/50">
+                    <span className="text-[12px] text-foreground/60">
                       {session.relative}
                     </span>
                   )}
@@ -234,17 +234,17 @@ export function SessionsBulkList({
                 <p className="truncate text-[15px] text-foreground">
                   {session.title}
                   {session.authorName && (
-                    <span className="ml-2 inline-flex items-center rounded-full border border-foreground/15 bg-foreground/5 px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-foreground/55">
+                    <span className="ml-2 inline-flex items-center rounded-full border border-foreground/15 bg-foreground/5 px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-foreground/60">
                       {session.authorName}
                     </span>
                   )}
                 </p>
-                <p className="mt-1 text-[12px] tabular-nums text-foreground/55">
+                <p className="mt-1 text-[12px] tabular-nums text-foreground/60">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="size-3" />
                     {session.durationMinutes}{" "}{tx("min")}
                   </span>{" "}
-                  <span className="mx-1 text-foreground/25">/</span>
+                  <span className="mx-1 text-foreground/60">/</span>
                   <span className="inline-flex items-center gap-1">
                     <Dumbbell className="size-3" />
                     {session.exerciseCount}{" "}
@@ -291,7 +291,7 @@ export function SessionsBulkList({
                     className="group flex items-center gap-4 px-4 py-3.5"
                   >
                     {body}
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-foreground/30 transition-colors group-hover:border-[#D6FF38]/70 group-hover:bg-[#D6FF38]/15 group-hover:text-foreground">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-foreground/60 transition-colors group-hover:border-[#D6FF38]/70 group-hover:bg-[#D6FF38]/15 group-hover:text-foreground">
                       <ArrowRight className="size-4" />
                     </span>
                   </Link>

@@ -45,7 +45,7 @@ export function SessionFavoriteToggle({
               ? "bg-red-400/10 text-red-400 hover:bg-red-400/20"
               : "border-red-400/40 bg-red-400/10 text-red-400 hover:bg-red-400/20"
             : variant === "icon"
-              ? "bg-foreground/5 text-foreground/35 hover:bg-red-400/10 hover:text-red-400"
+              ? "bg-foreground/5 text-foreground/60 hover:bg-red-400/10 hover:text-red-400"
               : "border-border bg-white/70 text-muted-foreground hover:border-red-400/40 hover:text-red-400 dark:bg-white/[0.035]",
           className
         )}

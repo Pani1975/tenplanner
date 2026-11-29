@@ -290,7 +290,7 @@ export function ReportDialog({
 
             {/* Periodo: común a las dos pestañas */}
             <div className="mb-3 flex flex-wrap items-end gap-2 text-sm">
-              <span className="w-full text-[11px] font-black uppercase text-foreground/55">
+              <span className="w-full text-[11px] font-black uppercase text-foreground/60">
                 {tx("periodo")}
               </span>
               {PERIOD_OPTIONS.map((p) => (
@@ -408,7 +408,7 @@ export function ReportDialog({
                                     count > 0 && count < block.metrics.length;
                               }}
                               onChange={() => toggleBlock(block)}
-                              className="size-4 accent-[#6D7F00]"
+                              className="size-4 accent-[#5F7000]"
                             />
                             {block.label}
                             <span className="font-normal text-muted-foreground">
@@ -424,7 +424,7 @@ export function ReportDialog({
                                   type="checkbox"
                                   checked={selected.has(m.id)}
                                   onChange={() => toggle(m.id)}
-                                  className="mt-0.5 size-4 shrink-0 accent-[#6D7F00]"
+                                  className="mt-0.5 size-4 shrink-0 accent-[#5F7000]"
                                 />
                                 <span className="text-foreground/90">
                                   {m.label}
@@ -603,7 +603,7 @@ export function ReportDialog({
             )}
             {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
             {message && (
-              <p className="mt-2 text-xs font-semibold text-[#6D7F00]">
+              <p className="mt-2 text-xs font-semibold text-[#5F7000]">
                 {message}
               </p>
             )}

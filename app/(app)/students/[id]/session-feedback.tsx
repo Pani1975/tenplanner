@@ -118,7 +118,7 @@ export function SessionFeedback({
                   "size-4 transition-colors",
                   rating != null && n <= rating
                     ? "fill-amber-400 text-amber-400"
-                    : "text-muted-foreground/40"
+                    : "text-muted-foreground"
                 )}
               />
             </button>

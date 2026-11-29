@@ -76,7 +76,7 @@ function chipClass(active: boolean) {
 }
 
 const iconBtn =
-  "inline-flex size-8 items-center justify-center rounded-full text-foreground/45 transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-40";
+  "inline-flex size-8 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-40";
 
 export function ObjectivesChecklist({
   studentId,
@@ -244,10 +244,10 @@ export function ObjectivesChecklist({
       <li key={item.id} className="flex items-start">
         {hidden ? (
           <span className="min-w-0 flex-1 px-3 py-3">
-            <span className="block text-[14px] font-semibold leading-snug text-foreground/45 line-through">
+            <span className="block text-[14px] font-semibold leading-snug text-foreground/60 line-through">
               {item.title}
             </span>
-            <span className="mt-0.5 block text-[11px] uppercase text-foreground/40">
+            <span className="mt-0.5 block text-[11px] uppercase text-foreground/60">
               {tx("ocultoV1", { v1: BALL_LABEL[item.ball] })}
             </span>
           </span>
@@ -277,7 +277,7 @@ export function ObjectivesChecklist({
               <span
                 className={cn(
                   "block text-[14px] font-semibold leading-snug",
-                  checked ? "text-foreground/55" : "text-foreground"
+                  checked ? "text-foreground/60" : "text-foreground"
                 )}
               >
                 {item.title}
@@ -293,7 +293,7 @@ export function ObjectivesChecklist({
                 )}
               </span>
               {item.criterion && (
-                <span className="mt-0.5 block text-[12px] leading-snug text-foreground/50">
+                <span className="mt-0.5 block text-[12px] leading-snug text-foreground/60">
                   {item.criterion}
                 </span>
               )}
@@ -304,7 +304,7 @@ export function ObjectivesChecklist({
         {customizing && (
           <span className="flex shrink-0 items-center gap-0.5 px-1 py-2">
             {busy ? (
-              <Loader2 className="m-2 size-4 animate-spin text-foreground/45" />
+              <Loader2 className="m-2 size-4 animate-spin text-foreground/60" />
             ) : hidden ? (
               <button
                 type="button"
@@ -449,7 +449,7 @@ export function ObjectivesChecklist({
 
           {customizing && (
             <div className="space-y-2 rounded-2xl border border-brand/30 bg-brand/5 p-3">
-              <p className="text-[10px] font-black uppercase text-foreground/55">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("aplicarLosCambiosA")}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -486,7 +486,7 @@ export function ObjectivesChecklist({
               style={{ backgroundColor: b.color }}
             />
             {term(b.label)} · {b.stage}
-            <span className="tabular-nums text-foreground/45">
+            <span className="tabular-nums text-foreground/60">
               {countFor(b.id)}
             </span>
           </button>
@@ -497,7 +497,7 @@ export function ObjectivesChecklist({
           className={chipClass(ball === "todas")}
         >
           {tx("todas")}
-          <span className="tabular-nums text-foreground/45">
+          <span className="tabular-nums text-foreground/60">
             {countFor("todas")}
           </span>
         </button>
@@ -539,7 +539,7 @@ export function ObjectivesChecklist({
           </div>
         )}
         <div className="flex items-baseline justify-between">
-          <span className="text-[10px] font-black uppercase text-foreground/55">
+          <span className="text-[10px] font-black uppercase text-foreground/60">
             {tx("conseguidos")}
           </span>
           <span className="text-2xl font-black tabular-nums text-foreground">
@@ -566,7 +566,7 @@ export function ObjectivesChecklist({
       )}
 
       {groups.length === 0 ? (
-        <p className="text-[13px] text-foreground/55">
+        <p className="text-[13px] text-foreground/60">
           {tx("noHayObjetivosPara")}
         </p>
       ) : (
@@ -584,7 +584,7 @@ export function ObjectivesChecklist({
                     title={ballName(first.ball)}
                   />
                   {first.block}
-                  <span className="text-foreground/35">
+                  <span className="text-foreground/60">
                     · {aspectLabel}
                     {ball === "todas" ? ` · ${ballName(first.ball)}` : ""}
                   </span>

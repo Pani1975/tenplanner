@@ -308,7 +308,7 @@ export function TournamentWizard({
                     ? "bg-[#d6f04a] text-black"
                     : i < step
                       ? "bg-[var(--brand-muted)] text-foreground"
-                      : "bg-foreground/5 text-foreground/45"
+                      : "bg-foreground/5 text-foreground/60"
                 )}
                 aria-current={i === step ? "step" : undefined}
                 aria-label={`${i + 1}. ${t(`wizard.step.${s}`)}`}
@@ -926,7 +926,7 @@ function Field({
         {label}
         {required && <span className="text-[var(--brand-ink)]"> *</span>}
         {hint && (
-          <span className="ml-1 font-normal normal-case text-foreground/45">
+          <span className="ml-1 font-normal normal-case text-foreground/60">
             {hint}
           </span>
         )}

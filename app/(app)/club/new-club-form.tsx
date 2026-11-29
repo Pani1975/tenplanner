@@ -62,7 +62,7 @@ export function NewClubForm() {
       <div className="space-y-2">
         <Label htmlFor="club-seats">
           {tx("monitoresPrevistos")}{" "}
-          <span className="font-normal text-foreground/50">{tx("opcional")}</span>
+          <span className="font-normal text-foreground/60">{tx("opcional")}</span>
         </Label>
         <Input
           id="club-seats"

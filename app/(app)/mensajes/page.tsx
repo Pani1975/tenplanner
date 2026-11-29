@@ -172,7 +172,7 @@ export default async function MensajesPage() {
                       )}
                       <time
                         dateTime={m.createdAt.toISOString()}
-                        className="text-[11px] font-semibold tabular-nums text-foreground/50"
+                        className="text-[11px] font-semibold tabular-nums text-foreground/60"
                       >
                         {dateFormatter(intlLocale).format(m.createdAt)}
                       </time>

@@ -38,7 +38,7 @@ function MetricCard({
 }) {
   return (
     <div className="rounded-lg border border-border bg-card p-5 shadow-sm">
-      <div className="flex items-center gap-2 text-xs font-black uppercase text-foreground/55">
+      <div className="flex items-center gap-2 text-xs font-black uppercase text-foreground/60">
         <Icon className="size-4 text-brand" />
         {label}
       </div>
@@ -188,7 +188,7 @@ export default async function ReportsPage() {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[420px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/55">
+                  <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/60">
                     <th className="py-2 pr-3">{tx("club")}</th>
                     <th className="py-2 pr-3 text-right">{tx("monitores")}</th>
                     <th className="py-2 pr-3 text-right">{tx("jugadores")}</th>

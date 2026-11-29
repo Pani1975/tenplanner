@@ -171,7 +171,7 @@ export function ExerciseListPicker({
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-4 pb-4 border-b border-foreground/10">
           <div>
-            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40 mb-0.5">
+            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 mb-0.5">
               {tx("guardarEnLista")}
             </p>
             <h2 className="font-heading text-lg text-foreground leading-tight">
@@ -184,7 +184,7 @@ export function ExerciseListPicker({
           </div>
           <button
             onClick={onClose}
-            className="size-8 rounded-xl flex items-center justify-center text-foreground/40 hover:text-foreground hover:bg-foreground/8 transition-colors"
+            className="size-8 rounded-xl flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-foreground/8 transition-colors"
           >
             <X className="size-4" />
           </button>
@@ -194,11 +194,11 @@ export function ExerciseListPicker({
         <div className="p-4 max-h-[60vh] overflow-y-auto">
           {loading ? (
             <div className="flex items-center justify-center py-10">
-              <Loader2 className="size-5 animate-spin text-foreground/30" />
+              <Loader2 className="size-5 animate-spin text-foreground/60" />
             </div>
           ) : lists.length === 0 && !showNew ? (
             <div className="flex flex-col items-center justify-center py-10 gap-3">
-              <p className="text-sm text-foreground/50 text-center">
+              <p className="text-sm text-foreground/60 text-center">
                 Aún no tienes ninguna lista.
                 <br />
                 Crea una para guardar este ejercicio.
@@ -272,7 +272,7 @@ export function ExerciseListPicker({
                       >
                         {list.name}
                       </p>
-                      <p className="font-sans text-[10px] text-foreground/40 mt-0.5">
+                      <p className="font-sans text-[10px] text-foreground/60 mt-0.5">
                         {tx("v1EjercicioV2", { v1: list.itemsCount ?? 0, v2: (list.itemsCount ?? 0) !== 1 ? "s" : "" })}
                       </p>
                     </div>
@@ -286,14 +286,14 @@ export function ExerciseListPicker({
                 onClick={() => setShowNew(true)}
                 className="relative flex flex-col rounded-2xl overflow-hidden border border-dashed border-foreground/20 hover:border-brand/40 hover:bg-brand/[0.02] transition-all text-left"
               >
-                <div className="h-20 w-full flex items-center justify-center text-foreground/25 hover:text-brand/50 transition-colors">
+                <div className="h-20 w-full flex items-center justify-center text-foreground/60 hover:text-brand/50 transition-colors">
                   <Plus className="size-7" strokeWidth={1.5} />
                 </div>
                 <div className="px-3 py-2">
-                  <p className="font-heading text-[13px] text-foreground/50">
+                  <p className="font-heading text-[13px] text-foreground/60">
                     {tx("nuevaLista")}
                   </p>
-                  <p className="font-sans text-[10px] text-foreground/30 mt-0.5">
+                  <p className="font-sans text-[10px] text-foreground/60 mt-0.5">
                     {tx("crear")}
                   </p>
                 </div>
@@ -305,7 +305,7 @@ export function ExerciseListPicker({
         {/* New list input */}
         {showNew && (
           <div className="px-4 pb-4 pt-1 border-t border-foreground/10 space-y-2">
-            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40 pt-3">
+            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 pt-3">
               {tx("nombreDeLaNueva")}
             </p>
             <div className="flex gap-2">
@@ -323,7 +323,7 @@ export function ExerciseListPicker({
                 }}
                 placeholder={tx("ejTecnicaDeVolea")}
                 maxLength={100}
-                className="flex-1 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2 text-[13px] text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-brand/50"
+                className="flex-1 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2 text-[13px] text-foreground placeholder:text-foreground/60 focus:outline-none focus:border-brand/50"
               />
               <button
                 onClick={() => void createList()}
@@ -342,7 +342,7 @@ export function ExerciseListPicker({
 
         {/* Footer */}
         <div className="px-4 pb-5 pt-2 flex items-center justify-between">
-          <p className="text-[12px] text-foreground/35">
+          <p className="text-[12px] text-foreground/60">
             {inLists.size > 0
               ? `En ${inLists.size} lista${inLists.size !== 1 ? "s" : ""}`
               : tx("noGuardadoEnNinguna")}

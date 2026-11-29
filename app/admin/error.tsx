@@ -28,7 +28,7 @@ export default function AdminError({
           Ha ocurrido un error inesperado en esta sección del administrador.
         </p>
         {error.digest && (
-          <p className="text-muted-foreground/50 text-xs font-mono">
+          <p className="text-muted-foreground text-xs font-mono">
             Referencia: {error.digest}
           </p>
         )}

@@ -160,13 +160,13 @@ export function AssignClassToGroupButton({
                       setError(null);
                     }}
                     aria-label={tx("volver")}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground/50 hover:bg-foreground/10 hover:text-foreground"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
                   >
                     <ArrowLeft className="size-4" />
                   </button>
                 )}
                 <div className="min-w-0">
-                  <p className="mb-0.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/40">
+                  <p className="mb-0.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">
                     <Sparkles className="size-3" />
                     {tx("asignarClaseAlGrupo")}
                   </p>
@@ -179,7 +179,7 @@ export function AssignClassToGroupButton({
                 type="button"
                 onClick={close}
                 aria-label={tx("cerrar")}
-                className="flex size-8 items-center justify-center rounded-xl text-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+                className="flex size-8 items-center justify-center rounded-xl text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
@@ -196,13 +196,13 @@ export function AssignClassToGroupButton({
               <>
                 <div className="border-b border-foreground/10 px-4 py-3">
                   <div className="flex items-center gap-2 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2">
-                    <Search className="size-4 shrink-0 text-foreground/35" />
+                    <Search className="size-4 shrink-0 text-foreground/60" />
                     <input
                       autoFocus
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={tx("buscarClase")}
-                      className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-foreground/30 focus:outline-none"
+                      className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-foreground/60 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -210,7 +210,7 @@ export function AssignClassToGroupButton({
                 <div className="max-h-[55vh] space-y-2 overflow-y-auto p-4">
                   {loading ? (
                     <div className="flex items-center justify-center py-10">
-                      <Loader2 className="size-5 animate-spin text-foreground/30" />
+                      <Loader2 className="size-5 animate-spin text-foreground/60" />
                     </div>
                   ) : classesList.length === 0 ? (
                     <p className="py-6 text-center text-sm text-foreground/60">
@@ -231,7 +231,7 @@ export function AssignClassToGroupButton({
                           <span className="block break-words text-sm font-bold text-foreground">
                             {cls.name}
                           </span>
-                          <span className="block text-xs text-foreground/45">
+                          <span className="block text-xs text-foreground/60">
                             {tx("v1MinV2", { v1: cls.duracionMinutes, v2: cls.isLibrary
                               ? tx("biblioteca")
                               : cls.authorName

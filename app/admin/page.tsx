@@ -207,13 +207,13 @@ async function QuickStatsSection() {
     <>
       {/* Users */}
       <section>
-        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
           Usuarios
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
           {userStats.map((s) => (
             <div key={s.label} className={metricCardClass}>
-              <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+              <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
                 {s.label}
               </p>
               <p className={`${metricValueClass} ${s.color}`}>
@@ -222,7 +222,7 @@ async function QuickStatsSection() {
             </div>
           ))}
           <div className={metricCardClass}>
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Alumnos
             </p>
             <p className={`${metricValueClass} ${positiveTextClass}`}>
@@ -234,13 +234,13 @@ async function QuickStatsSection() {
 
       {/* Content */}
       <section>
-        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
           Contenido
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
           {contentStats.map((s) => (
             <div key={s.label} className={metricCardClass}>
-              <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+              <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
                 {s.label}
               </p>
               <p className={`${metricValueClass} ${s.color}`}>
@@ -249,7 +249,7 @@ async function QuickStatsSection() {
             </div>
           ))}
           <div className={metricCardClass}>
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Sesiones (7d)
             </p>
             <p className={`${metricValueClass} ${infoTextClass}`}>
@@ -261,12 +261,12 @@ async function QuickStatsSection() {
 
       {/* Dr. Planner quick links */}
       <section>
-        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
           Dr. Planner
         </p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4">
           <div className={metricCardClass}>
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Chats totales
             </p>
             <p className={`${metricValueClass} ${aiTextClass}`}>
@@ -277,7 +277,7 @@ async function QuickStatsSection() {
             href="/admin/ai"
             className={`${metricCardClass} transition-colors hover:border-brand/70 hover:bg-brand/8`}
           >
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Configuración IA
             </p>
             <p className="font-heading text-base font-semibold text-foreground/60">
@@ -288,7 +288,7 @@ async function QuickStatsSection() {
             href="/admin/embeddings"
             className={`${metricCardClass} transition-colors hover:border-brand/70 hover:bg-brand/8`}
           >
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Embeddings
             </p>
             <p className="font-heading text-base font-semibold text-foreground/60">
@@ -307,7 +307,7 @@ async function QuickStatsSection() {
             </h2>
             <div className="space-y-3">
               <div>
-                <div className="flex justify-between text-xs text-foreground/50 mb-1">
+                <div className="flex justify-between text-xs text-foreground/60 mb-1">
                   <span>Globales</span>
                   <span>
                     {m.globalExercises} (
@@ -324,7 +324,7 @@ async function QuickStatsSection() {
                 </div>
               </div>
               <div>
-                <div className="flex justify-between text-xs text-foreground/50 mb-1">
+                <div className="flex justify-between text-xs text-foreground/60 mb-1">
                   <span>Generados por IA</span>
                   <span>
                     {m.aiExercises} (
@@ -364,7 +364,7 @@ async function ChartsSection() {
             </h2>
           </div>
           {signupsByDay.length === 0 ? (
-            <p className="text-sm text-foreground/40">Sin datos</p>
+            <p className="text-sm text-foreground/60">Sin datos</p>
           ) : (
             <div className="space-y-1.5">
               {signupsByDay
@@ -372,7 +372,7 @@ async function ChartsSection() {
                 .slice(0, 15)
                 .map((row) => (
                   <div key={row.day} className="flex items-center gap-3">
-                    <span className="w-14 shrink-0 font-mono text-[10px] text-foreground/40">
+                    <span className="w-14 shrink-0 font-mono text-[10px] text-foreground/60">
                       {new Date(row.day).toLocaleDateString("es-ES", {
                         day: "2-digit",
                         month: "short",
@@ -402,7 +402,7 @@ async function ChartsSection() {
             </h2>
           </div>
           {sessionsByDay.length === 0 ? (
-            <p className="text-sm text-foreground/40">Sin datos</p>
+            <p className="text-sm text-foreground/60">Sin datos</p>
           ) : (
             <div className="space-y-1.5">
               {sessionsByDay
@@ -410,7 +410,7 @@ async function ChartsSection() {
                 .slice(0, 15)
                 .map((row) => (
                   <div key={row.day} className="flex items-center gap-3">
-                    <span className="w-14 shrink-0 font-mono text-[10px] text-foreground/40">
+                    <span className="w-14 shrink-0 font-mono text-[10px] text-foreground/60">
                       {new Date(row.day).toLocaleDateString("es-ES", {
                         day: "2-digit",
                         month: "short",
@@ -451,13 +451,13 @@ async function AiUsageSection() {
 
   return (
     <section>
-      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
         Uso de IA - últimos 30 días
       </p>
       <div className={sectionCardClass}>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 mb-6">
           <div>
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-1">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-1">
               Peticiones
             </p>
             <p className={`${metricValueClass} ${aiTextClass}`}>
@@ -465,7 +465,7 @@ async function AiUsageSection() {
             </p>
           </div>
           <div>
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-1">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-1">
               Tokens totales
             </p>
             <p className={`${metricValueClass} ${aiTextClass}`}>
@@ -473,7 +473,7 @@ async function AiUsageSection() {
             </p>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-1">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-1">
               Modelos activos
             </p>
             <p className={`${metricValueClass} ${aiTextClass}`}>
@@ -493,7 +493,7 @@ async function AiUsageSection() {
                 );
                 return (
                   <div key={m.model} className="flex items-center gap-3">
-                    <span className="w-36 shrink-0 font-mono text-[10px] text-foreground/50 truncate">
+                    <span className="w-36 shrink-0 font-mono text-[10px] text-foreground/60 truncate">
                       {m.model}
                     </span>
                     <div className="flex-1 h-1.5 rounded-full bg-foreground/8 overflow-hidden">
@@ -504,7 +504,7 @@ async function AiUsageSection() {
                         }}
                       />
                     </div>
-                    <span className="font-sans text-[10px] text-foreground/50 w-20 text-right tabular-nums shrink-0">
+                    <span className="font-sans text-[10px] text-foreground/60 w-20 text-right tabular-nums shrink-0">
                       {m.requests} req
                     </span>
                   </div>
@@ -524,7 +524,7 @@ async function RecentActivitySection() {
 
   return (
     <section>
-      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
         Actividad reciente
       </p>
       <div className={sectionCardOverflowClass}>
@@ -538,13 +538,13 @@ async function RecentActivitySection() {
                 <p className="truncate text-sm font-medium text-foreground">
                   {session.title || "Sin título"}
                 </p>
-                <p className="text-xs text-foreground/45 truncate">
+                <p className="text-xs text-foreground/60 truncate">
                   {session.userName ??
                     session.userEmail ??
                     "Usuario desconocido"}
                 </p>
               </div>
-              <time className="shrink-0 font-mono text-[10px] text-foreground/35">
+              <time className="shrink-0 font-mono text-[10px] text-foreground/60">
                 {session.createdAt
                   ? new Date(session.createdAt).toLocaleDateString("es-ES", {
                       day: "2-digit",
@@ -584,7 +584,7 @@ async function SystemHealthSection() {
 
   return (
     <section>
-      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40 mb-3">
+      <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-3">
         Estado del sistema
       </p>
       <div className={sectionCardClass}>
@@ -615,7 +615,7 @@ async function SystemHealthSection() {
               <p className="text-xs font-medium text-foreground">
                 Base de datos
               </p>
-              <p className="font-mono text-[10px] text-foreground/40">
+              <p className="font-mono text-[10px] text-foreground/60">
                 {dbOk ? "Conectada" : "Sin conexión"}
               </p>
             </div>
@@ -633,7 +633,7 @@ async function SystemHealthSection() {
                 <p className="font-mono text-[10px] font-medium text-foreground truncate">
                   {c.label}
                 </p>
-                <p className="text-[10px] text-foreground/40">
+                <p className="text-[10px] text-foreground/60">
                   {c.ok ? "Configurada" : "No configurada"}
                 </p>
               </div>

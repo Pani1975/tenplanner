@@ -57,7 +57,7 @@ export function PublishToggle({
           ? "border-destructive text-destructive"
           : value
             ? "border-brand bg-brand text-brand-foreground"
-            : "border-[#050505]/15 text-foreground/45 hover:border-brand/50 dark:border-white/15"
+            : "border-[#050505]/15 text-foreground/60 hover:border-brand/50 dark:border-white/15"
       )}
     >
       {busy ? <Loader2 className="size-4 animate-spin" /> : <Globe className="size-4" />}

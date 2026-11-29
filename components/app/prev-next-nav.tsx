@@ -49,7 +49,7 @@ export function PrevNextNav({
       )}
 
       {!!position && !!total && (
-        <span className="px-0.5 font-sans text-[10px] tabular-nums text-foreground/45 whitespace-nowrap">
+        <span className="px-0.5 font-sans text-[10px] tabular-nums text-foreground/60 whitespace-nowrap">
           {position} / {total}
         </span>
       )}

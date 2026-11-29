@@ -78,7 +78,7 @@ export function StepObjective({ state, update, errors }: StepObjectiveProps) {
           placeholder={tx("queDebeMejorarEl")}
           rows={4}
           maxLength={2000}
-          className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground/50 resize-y leading-relaxed"
+          className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground resize-y leading-relaxed"
         />
       </div>
 
@@ -100,7 +100,7 @@ export function StepObjective({ state, update, errors }: StepObjectiveProps) {
             placeholder={tx("conosPelotasMarcasCestas")}
             rows={4}
             maxLength={2000}
-            className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground/50 resize-none leading-relaxed"
+            className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground resize-none leading-relaxed"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function StepObjective({ state, update, errors }: StepObjectiveProps) {
             placeholder={tx("adaptacionesNotasDeSeguridad")}
             rows={4}
             maxLength={4000}
-            className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground/50 resize-none leading-relaxed"
+            className="w-full px-4 py-3 text-sm bg-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground resize-none leading-relaxed"
           />
         </div>
       </div>
@@ -162,7 +162,7 @@ export function StepObjective({ state, update, errors }: StepObjectiveProps) {
             onBlur={() => tagInput && addTag(tagInput)}
             placeholder={state.tags.length === 0 ? tx("ejSaqueControl") : ""}
             disabled={state.tags.length >= 10}
-            className="flex-1 min-w-[120px] h-7 px-1 text-sm bg-transparent focus:outline-none text-foreground placeholder:text-muted-foreground/50"
+            className="flex-1 min-w-[120px] h-7 px-1 text-sm bg-transparent focus:outline-none text-foreground placeholder:text-muted-foreground"
           />
         </div>
         <p className="text-xs text-muted-foreground">

@@ -100,7 +100,7 @@ function Card({
         {href && (
           <Link
             href={href}
-            className="text-xs font-bold text-foreground/55 hover:text-foreground"
+            className="text-xs font-bold text-foreground/60 hover:text-foreground"
           >
             {hrefLabel ?? "Ver todo"} →
           </Link>
@@ -112,7 +112,7 @@ function Card({
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm text-foreground/55">{children}</p>;
+  return <p className="text-sm text-foreground/60">{children}</p>;
 }
 
 export default async function PanelPage() {
@@ -279,7 +279,7 @@ export default async function PanelPage() {
                       <p className="text-sm font-bold text-foreground">
                         {t.title}
                       </p>
-                      <p className="text-xs text-foreground/55">
+                      <p className="text-xs text-foreground/60">
                         {t.dueDate
                           ? dueFmt(intlLocale).format(new Date(`${t.dueDate}T00:00:00Z`))
                           : "Sin fecha"}
@@ -315,7 +315,7 @@ export default async function PanelPage() {
           <Card title={tx("tiempo")} icon={CloudSun}>
             {forecast ? (
               <div>
-                <p className="mb-2 text-xs text-foreground/55">
+                <p className="mb-2 text-xs text-foreground/60">
                   {forecast.place}
                 </p>
                 <ul className="grid grid-cols-3 gap-2">
@@ -324,7 +324,7 @@ export default async function PanelPage() {
                       key={day.date}
                       className="rounded-lg border border-border px-3 py-2 text-center"
                     >
-                      <p className="text-xs font-bold text-foreground/55">
+                      <p className="text-xs font-bold text-foreground/60">
                         {i === 0
                           ? "Hoy"
                           : dayFmt(intlLocale, TZ).format(new Date(`${day.date}T12:00:00Z`))}
@@ -335,7 +335,7 @@ export default async function PanelPage() {
                       <p className="text-sm font-bold tabular-nums">
                         {day.max}° / {day.min}°
                       </p>
-                      <p className="text-[11px] text-foreground/55">
+                      <p className="text-[11px] text-foreground/60">
                         {term(day.label)}
                         {day.rainChance !== null && day.rainChance > 0
                           ? ` · ${day.rainChance}% lluvia`
@@ -377,7 +377,7 @@ export default async function PanelPage() {
                         )}
                         {msg.title}
                       </p>
-                      <p className="truncate text-xs text-foreground/55">
+                      <p className="truncate text-xs text-foreground/60">
                         {msg.sentByMe ? "Enviado" : msg.authorName} ·{" "}
                         {msg.targetLabel} · {dayFmt(intlLocale, TZ).format(msg.createdAt)}
                       </p>
@@ -392,9 +392,9 @@ export default async function PanelPage() {
             <p className="font-heading text-4xl font-black tabular-nums text-foreground">
               {weekSessions}
             </p>
-            <p className="-mt-2 text-xs text-foreground/55">
+            <p className="-mt-2 text-xs text-foreground/60">
               {tx("sesionV1DeLunes", { n: weekSessions })}</p>
-            <h3 className="pt-2 text-xs font-black uppercase tracking-wide text-foreground/55">
+            <h3 className="pt-2 text-xs font-black uppercase tracking-wide text-foreground/60">
               {tx("eventosDeLaSemana")}
             </h3>
             {weekEvents.length === 0 ? (
@@ -403,7 +403,7 @@ export default async function PanelPage() {
               <ul className="space-y-1">
                 {weekEvents.map((e) => (
                   <li key={e.id} className="text-sm">
-                    <span className="mr-2 tabular-nums text-foreground/55">
+                    <span className="mr-2 tabular-nums text-foreground/60">
                       {dayFmt(intlLocale, TZ).format(e.startAt)}
                     </span>
                     {e.title}
@@ -420,7 +420,7 @@ export default async function PanelPage() {
               <ul className="space-y-1">
                 {monthEvents.map((e) => (
                   <li key={e.id} className="text-sm">
-                    <span className="mr-2 tabular-nums text-foreground/55">
+                    <span className="mr-2 tabular-nums text-foreground/60">
                       {dayFmt(intlLocale, TZ).format(e.startAt)}
                     </span>
                     {e.title}

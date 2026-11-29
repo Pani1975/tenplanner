@@ -46,7 +46,7 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
             {headers.map((h) => (
               <th
                 key={h}
-                className="text-left font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/55 px-3 py-2.5"
+                className="text-left font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 px-3 py-2.5"
               >
                 {h}
               </th>

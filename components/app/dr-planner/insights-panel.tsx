@@ -45,7 +45,7 @@ export function InsightsPanel({
   if (part.state !== "output-available") {
     return (
       <div className="border-l-2 border-brand/30 bg-foreground/[0.02] px-4 py-6 space-y-2">
-        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+        <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("analizandoTuAcademia")}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -71,10 +71,10 @@ export function InsightsPanel({
       className="border-l-2 border-brand/50 bg-foreground/[0.02] px-4 py-4 space-y-3"
     >
       <div className="flex items-center justify-between">
-        <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-foreground/55">
+        <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-foreground/60">
           {data.titulo ?? "Insights"}
         </p>
-        <span className="font-sans text-[10px] tabular-nums tracking-[0.22em] text-foreground/40">
+        <span className="font-sans text-[10px] tabular-nums tracking-[0.22em] text-foreground/60">
           {String(data.items.length).padStart(2, "0")}
         </span>
       </div>

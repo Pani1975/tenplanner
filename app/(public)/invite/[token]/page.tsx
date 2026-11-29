@@ -112,7 +112,7 @@ export default async function InvitePage({
 
       {!user && (
         <div className="mt-6 space-y-2">
-          <p className="text-xs font-bold uppercase text-foreground/50">
+          <p className="text-xs font-bold uppercase text-foreground/60">
             {tx("entraOCreaTu2", { v1: invite.email })}</p>
           <div className="flex gap-2">
             <Link

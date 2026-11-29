@@ -114,7 +114,7 @@ export function CookieBanner() {
               </button>
               <Link
                 href="/privacidad"
-                className="inline-flex min-h-11 items-center text-[12px] font-bold text-[#050505]/54 underline decoration-[#050505]/24 underline-offset-4 hover:text-[#050505] dark:text-white/52 dark:decoration-white/24 dark:hover:text-white"
+                className="inline-flex min-h-11 items-center text-[12px] font-bold text-[#050505]/54 underline decoration-[#050505]/24 underline-offset-4 hover:text-[#050505] dark:text-white/60 dark:decoration-white/24 dark:hover:text-white"
               >
                 {t("privacy")}
               </Link>
@@ -123,7 +123,7 @@ export function CookieBanner() {
           <button
             onClick={acknowledge}
             aria-label={t("close")}
-            className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-[#050505]/46 transition-colors hover:bg-[#050505]/5 hover:text-[#050505] dark:text-white/46 dark:hover:bg-white/10 dark:hover:text-white"
+            className="-m-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-[#050505]/46 transition-colors hover:bg-[#050505]/5 hover:text-[#050505] dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
           >
             <X className="size-4" strokeWidth={1.6} />
           </button>

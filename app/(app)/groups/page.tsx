@@ -118,7 +118,7 @@ export default async function GroupsPage({ searchParams }: PageProps) {
               {tx("v1V2ParaOrganizar", { v1: rows.length, v2: rows.length === 1 ? tx("groupOne") : tx("groupMany") })}</p>
           </div>
           <div className="rounded-[24px] border border-white/10 bg-white/8 px-4 py-3">
-            <p className="text-[11px] font-black uppercase text-white/45">
+            <p className="text-[11px] font-black uppercase text-white/60">
               {tx("totalAlumnosAgrupados")}
             </p>
             <p className="mt-1 text-3xl font-black text-[#D6FF38]">
@@ -129,7 +129,7 @@ export default async function GroupsPage({ searchParams }: PageProps) {
 
         {clubMembers.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 shadow-[0_12px_40px_rgba(5,5,5,0.04)] dark:border-white/10 dark:bg-white/[0.045]">
-            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
               {tx("monitor")}
             </span>
             <Link
@@ -166,13 +166,13 @@ export default async function GroupsPage({ searchParams }: PageProps) {
             {rows.length === 0 ? (
               <div className="tp-panel flex flex-col items-center justify-center gap-4 border-dashed py-20 text-center">
                 <div className="flex size-16 items-center justify-center rounded-full border border-[#050505]/10 bg-[#F4F4F1] dark:border-white/10 dark:bg-white/[0.04]">
-                  <Shield className="size-7 text-foreground/25" />
+                  <Shield className="size-7 text-foreground/60" />
                 </div>
                 <div>
-                  <p className="text-base font-black text-foreground/58">
+                  <p className="text-base font-black text-foreground/60">
                     {tx("sinGruposTodavia")}
                   </p>
-                  <p className="mt-1 text-sm text-foreground/42">
+                  <p className="mt-1 text-sm text-foreground/60">
                     {tx("creaTuPrimerGrupo")}
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export default async function GroupsPage({ searchParams }: PageProps) {
                         <span className="text-[11px] font-black tabular-nums text-foreground/70">
                           {g.memberCount}
                         </span>
-                        <span className="text-[10px] text-foreground/35">
+                        <span className="text-[10px] text-foreground/60">
                           {Number(g.memberCount) === 1 ? tx("studentOne") : tx("studentMany")}
                         </span>
                       </div>
@@ -210,24 +210,24 @@ export default async function GroupsPage({ searchParams }: PageProps) {
                       <p className="flex flex-wrap items-center gap-2 text-[18px] font-black leading-tight text-foreground transition-colors group-hover:text-brand">
                         {g.name}
                         {g.coachId !== user.id && g.authorName && (
-                          <span className="inline-flex items-center rounded-full border border-[#050505]/10 bg-[#F4F4F1] px-2 py-0.5 text-[10px] font-bold uppercase text-foreground/50 dark:border-white/10 dark:bg-white/[0.06]">
+                          <span className="inline-flex items-center rounded-full border border-[#050505]/10 bg-[#F4F4F1] px-2 py-0.5 text-[10px] font-bold uppercase text-foreground/60 dark:border-white/10 dark:bg-white/[0.06]">
                             {g.authorName}
                           </span>
                         )}
                       </p>
                       {g.description ? (
-                        <p className="text-[12px] text-foreground/45 mt-1.5 line-clamp-2 leading-relaxed">
+                        <p className="text-[12px] text-foreground/60 mt-1.5 line-clamp-2 leading-relaxed">
                           {g.description}
                         </p>
                       ) : (
-                        <p className="mt-1.5 text-[12px] italic text-foreground/30">
+                        <p className="mt-1.5 text-[12px] italic text-foreground/60">
                           {tx("sinDescripcion")}
                         </p>
                       )}
                     </div>
 
                     {(coachesByGroup.get(g.id) ?? []).length > 0 && (
-                      <p className="truncate text-[11px] font-semibold text-foreground/55">
+                      <p className="truncate text-[11px] font-semibold text-foreground/60">
                         {tx("monitoresV1", { v1: (coachesByGroup.get(g.id) ?? [])
                           .map((c) => c.name)
                           .join(", ") })}
@@ -236,10 +236,10 @@ export default async function GroupsPage({ searchParams }: PageProps) {
 
                     {/* CTA arrow */}
                     <div className="flex items-center justify-between border-t border-[#050505]/10 pt-3 dark:border-white/10">
-                      <span className="text-[11px] font-black uppercase text-foreground/40">
+                      <span className="text-[11px] font-black uppercase text-foreground/60">
                         {tx("verGrupo")}
                       </span>
-                      <ChevronRight className="size-4 text-foreground/25 group-hover:text-brand group-hover:translate-x-0.5 transition-all" />
+                      <ChevronRight className="size-4 text-foreground/60 group-hover:text-brand group-hover:translate-x-0.5 transition-all" />
                     </div>
                   </Link>
                 ))}

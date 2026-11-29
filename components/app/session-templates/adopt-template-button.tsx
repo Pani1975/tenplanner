@@ -56,25 +56,25 @@ export function AdoptTemplateButton({ templateId }: Props) {
           <div className="relative w-full max-w-sm rounded-2xl border border-foreground/15 bg-background p-6 space-y-5 shadow-xl">
             <button
               onClick={() => setOpen(false)}
-              className="absolute right-4 top-4 text-foreground/40 hover:text-foreground transition-colors"
+              className="absolute right-4 top-4 text-foreground/60 hover:text-foreground transition-colors"
             >
               <X className="size-4" />
             </button>
 
             <div className="space-y-1">
-              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40">
+              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
                 {tx("adoptarPlantilla")}
               </p>
               <h2 className="font-heading text-xl text-foreground">
                 {tx("cuandoLaUsas")}
               </h2>
-              <p className="text-[13px] text-foreground/55">
+              <p className="text-[13px] text-foreground/60">
                 {tx("eligeUnaFechaPara")}
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/50 flex items-center gap-1.5">
+              <label className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 flex items-center gap-1.5">
                 <Calendar className="size-3" />{" "}{tx("fechaYHoraOpcional")}
               </label>
               <input

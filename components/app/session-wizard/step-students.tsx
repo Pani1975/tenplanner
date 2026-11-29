@@ -348,7 +348,7 @@ export function StepStudents({
         <div className="space-y-2">
           {groups.length === 0 ? (
             <div className="text-center py-8 border border-dashed border-border rounded-xl">
-              <Users2 className="size-8 text-muted-foreground/40 mx-auto mb-2" />
+              <Users2 className="size-8 text-muted-foreground mx-auto mb-2" />
               <p className="text-sm text-muted-foreground">
                 {tx("noTienesGruposCreados")}
               </p>
@@ -402,7 +402,7 @@ export function StepStudents({
                   </div>
                   <ChevronDown
                     className={cn(
-                      "size-4 text-muted-foreground/40 shrink-0 -rotate-90"
+                      "size-4 text-muted-foreground shrink-0 -rotate-90"
                     )}
                   />
                 </button>

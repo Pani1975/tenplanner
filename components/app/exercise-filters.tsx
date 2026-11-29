@@ -176,12 +176,12 @@ function FilterDropdown({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex items-center justify-between pb-2">
-          <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/60">
             {term(def.label)}
           </p>
           <PopoverClose
             aria-label={tx("cerrar")}
-            className="grid size-7 place-items-center rounded-full text-foreground/50 transition-colors hover:bg-muted hover:text-foreground"
+            className="grid size-7 place-items-center rounded-full text-foreground/60 transition-colors hover:bg-muted hover:text-foreground"
           >
             <X className="size-4" />
           </PopoverClose>
@@ -312,7 +312,7 @@ export function ExerciseFilters({
           <button
             type="button"
             onClick={clearAll}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[11px] text-foreground/50 transition-colors hover:text-foreground"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[11px] text-foreground/60 transition-colors hover:text-foreground"
           >
             <X className="size-3" />
             {tx("limpiar")}{activeCount})

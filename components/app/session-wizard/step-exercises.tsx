@@ -1181,7 +1181,7 @@ export function StepExercises({
                       CATEGORY_BAR[ex.category] ?? "bg-muted"
                     )}
                   />
-                  <GripVertical className="size-3.5 text-muted-foreground/30 group-hover:text-muted-foreground shrink-0 transition-colors" />
+                  <GripVertical className="size-3.5 text-muted-foreground group-hover:text-muted-foreground shrink-0 transition-colors" />
                   <ExerciseThumb exerciseId={ex.id} name={ex.name} />
                   <div className="flex-1 min-w-0">
                     <p className="flex items-start gap-1.5 text-sm font-medium text-foreground leading-snug">
@@ -1450,7 +1450,7 @@ export function StepExercises({
                                       PHASE_BAR[phase]
                                     )}
                                   />
-                                  <GripVertical className="size-4 text-muted-foreground/30 group-hover:text-muted-foreground shrink-0 transition-colors" />
+                                  <GripVertical className="size-4 text-muted-foreground group-hover:text-muted-foreground shrink-0 transition-colors" />
                                   {!isTextItem(ex) &&
                                     !isWarmupItem(ex) &&
                                     !isStationsItem(ex) && (
@@ -1482,7 +1482,7 @@ export function StepExercises({
                                           }
                                           maxLength={120}
                                           placeholder={tx("tituloOpcional")}
-                                          className="w-full cursor-text rounded-lg border border-transparent bg-transparent px-0.5 text-sm font-semibold leading-snug text-foreground placeholder:font-normal placeholder:text-muted-foreground/60 focus:border-brand/50 focus:bg-background focus:px-2 focus:py-1 focus:outline-none focus:ring-1 focus:ring-brand/40"
+                                          className="w-full cursor-text rounded-lg border border-transparent bg-transparent px-0.5 text-sm font-semibold leading-snug text-foreground placeholder:font-normal placeholder:text-muted-foreground focus:border-brand/50 focus:bg-background focus:px-2 focus:py-1 focus:outline-none focus:ring-1 focus:ring-brand/40"
                                         />
                                         <textarea
                                           value={ex.freeText ?? ""}
@@ -1580,7 +1580,7 @@ export function StepExercises({
                                           startEditDuration(flatIdx)
                                         }
                                         title={tx("ponerDuracionSeConvierte")}
-                                        className="flex items-center gap-1 text-xs text-muted-foreground/60 hover:text-foreground transition-colors shrink-0 px-1.5 py-1 rounded-lg hover:bg-muted"
+                                        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0 px-1.5 py-1 rounded-lg hover:bg-muted"
                                       >
                                         <Clock className="size-3" />
                                         <span>{tx("sinDuracion")}</span>
@@ -1616,7 +1616,7 @@ export function StepExercises({
                                               })
                                             }
                                             title={tx("quitarDuracionQuedaComo")}
-                                            className="flex size-5 items-center justify-center rounded-md text-muted-foreground/50 hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                            className="flex size-5 items-center justify-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                                           >
                                             <X className="size-3" />
                                           </button>

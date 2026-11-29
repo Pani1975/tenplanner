@@ -179,7 +179,7 @@ export function BookingClient({
           {tx("de")}{" "}{minutesLabel(booked.minute)} a{" "}
           {minutesLabel(booked.minute + booked.duration)}
         </p>
-        <p className="mt-3 text-xs text-[#050505]/55 dark:text-white/50">
+        <p className="mt-3 text-xs text-[#050505]/55 dark:text-white/60">
           {tx("hazUnaCapturaDe")}
         </p>
         <button

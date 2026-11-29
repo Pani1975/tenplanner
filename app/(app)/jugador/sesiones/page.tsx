@@ -38,7 +38,7 @@ type Row = {
 
 function SessionList({ rows, showAttendance }: { rows: Row[]; showAttendance: boolean }) {
   if (rows.length === 0)
-    return <p className="text-sm text-foreground/55">No hay sesiones.</p>;
+    return <p className="text-sm text-foreground/60">No hay sesiones.</p>;
   return (
     <ul className="space-y-2">
       {rows.map((s) => {

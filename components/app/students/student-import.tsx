@@ -314,7 +314,7 @@ export function StudentImport() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[520px] text-sm">
               <thead>
-                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/55">
+                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/60">
                   <th className="py-2 pr-3">{tx("columnaDelArchivo")}</th>
                   <th className="py-2 pr-3">{tx("ejemplo")}</th>
                   <th className="py-2">{tx("datoDeLaFicha")}</th>
@@ -386,7 +386,7 @@ export function StudentImport() {
         <section className="tp-panel space-y-4 p-5 sm:p-6">
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              ["Se importan", ready.length, "text-[#6D7F00]"],
+              ["Se importan", ready.length, "text-[#5F7000]"],
               ["Ya existen (se omiten)", duplicateCount, "text-amber-600"],
               ["Con errores (se omiten)", withErrors, "text-red-500"],
               ["Con avisos", withWarnings, "text-muted-foreground"],
@@ -395,7 +395,7 @@ export function StudentImport() {
                 key={label as string}
                 className="rounded-lg border border-border p-3"
               >
-                <dt className="text-[11px] font-black uppercase text-foreground/55">
+                <dt className="text-[11px] font-black uppercase text-foreground/60">
                   {label}
                 </dt>
                 <dd
@@ -422,7 +422,7 @@ export function StudentImport() {
           <div className="max-h-[60vh] overflow-auto rounded-lg border border-border">
             <table className="w-full min-w-[720px] text-sm">
               <thead className="sticky top-0 bg-card">
-                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/55">
+                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/60">
                   <th className="px-3 py-2">{tx("fila")}</th>
                   <th className="px-3 py-2">{tx("alumno")}</th>
                   <th className="px-3 py-2">{tx("nacimiento")}</th>
@@ -460,7 +460,7 @@ export function StudentImport() {
                             {tx("yaExisteEnEl")}
                           </span>
                         ) : (
-                          <span className="text-[#6D7F00]">{tx("seImporta")}</span>
+                          <span className="text-[#5F7000]">{tx("seImporta")}</span>
                         )}
                         {r.warnings.length > 0 && (
                           <span className="mt-0.5 block text-muted-foreground">
@@ -508,7 +508,7 @@ export function StudentImport() {
       {step === "done" && result && (
         <section className="tp-panel space-y-3 p-5 sm:p-6">
           <p className="flex items-center gap-2 text-lg font-black text-foreground">
-            <CheckCircle2 className="size-5 text-[#6D7F00]" />
+            <CheckCircle2 className="size-5 text-[#5F7000]" />
             {result.created}{" "}{tx("alumno2")}{result.created === 1 ? "" : "s"}{" "}{tx("importado")}
             {result.created === 1 ? "" : "s"}
           </p>

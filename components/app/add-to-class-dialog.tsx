@@ -358,7 +358,7 @@ export function AddToClassButton({
           title={tx("anadirAUnaClase2")}
           aria-label={tx("anadirAUnaClase2")}
           className={cn(
-            "flex size-7 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-[#D6FF38]",
+            "flex size-7 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-[#D6FF38]",
             className
           )}
         >

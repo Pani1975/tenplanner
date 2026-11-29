@@ -46,7 +46,7 @@ export function SportSwitcher({
         <h2 className="text-sm font-black uppercase text-foreground">
           {tx("deporte")}
         </h2>
-        <p className="mt-1 text-xs text-foreground/55 leading-relaxed">
+        <p className="mt-1 text-xs text-foreground/60 leading-relaxed">
           {tx("eligeConQueDeporte")}
         </p>
       </div>

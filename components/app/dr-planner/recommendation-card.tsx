@@ -88,7 +88,7 @@ export function RecommendationCard({
 
       <div className="px-5 py-4 space-y-3">
         <div>
-          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">
+          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-1">
             {tx("razonamiento")}
           </p>
           <p className="text-[13px] leading-relaxed text-foreground">
@@ -107,7 +107,7 @@ export function RecommendationCard({
 
         {r.gaps.length > 0 && (
           <div>
-            <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1.5">
+            <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-1.5">
               {tx("huecosACubrir")}
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -174,7 +174,7 @@ function SpecKPI({
     <div className={cn("p-4", bordered && "border-l border-r border-brand/20")}>
       <div className="flex items-center gap-1.5 mb-1">
         <Icon className="size-3 text-brand" strokeWidth={1.6} />
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {label}
         </p>
       </div>

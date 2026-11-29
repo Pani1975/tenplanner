@@ -102,7 +102,7 @@ function chipClass(active: boolean) {
 }
 
 const iconBtn =
-  "inline-flex size-8 items-center justify-center rounded-full text-foreground/45 transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-40";
+  "inline-flex size-8 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-brand/10 hover:text-brand disabled:opacity-40";
 
 export function ObjectivesManager({
   items,
@@ -253,7 +253,7 @@ export function ObjectivesManager({
           <span
             title={tx("arrastrarParaMover")}
             aria-hidden
-            className="ml-1 mt-3 flex shrink-0 cursor-grab items-center text-foreground/30 hover:text-brand active:cursor-grabbing"
+            className="ml-1 mt-3 flex shrink-0 cursor-grab items-center text-foreground/60 hover:text-brand active:cursor-grabbing"
           >
             <GripVertical className="size-4" />
           </span>
@@ -262,7 +262,7 @@ export function ObjectivesManager({
           <span
             className={cn(
               "block text-[14px] font-semibold leading-snug",
-              isHidden ? "text-foreground/45 line-through" : "text-foreground"
+              isHidden ? "text-foreground/60 line-through" : "text-foreground"
             )}
           >
             {item.title}
@@ -273,19 +273,19 @@ export function ObjectivesManager({
             )}
           </span>
           {item.criterion && (
-            <span className="mt-0.5 block text-[12px] leading-snug text-foreground/50">
+            <span className="mt-0.5 block text-[12px] leading-snug text-foreground/60">
               {item.criterion}
             </span>
           )}
           {isHidden && (
-            <span className="mt-0.5 block text-[11px] uppercase text-foreground/40">
+            <span className="mt-0.5 block text-[11px] uppercase text-foreground/60">
               {copy.hiddenOne}
             </span>
           )}
         </div>
         <span className="flex shrink-0 items-center gap-0.5 px-1 py-2">
           {busy ? (
-            <Loader2 className="m-2 size-4 animate-spin text-foreground/45" />
+            <Loader2 className="m-2 size-4 animate-spin text-foreground/60" />
           ) : isHidden ? (
             <button
               type="button"
@@ -383,7 +383,7 @@ export function ObjectivesManager({
                 style={{ backgroundColor: b.color }}
               />
               {term(b.label)} · {term(b.stage)}
-              <span className="tabular-nums text-foreground/45">
+              <span className="tabular-nums text-foreground/60">
                 {countFor(b.id)}
               </span>
             </button>
@@ -394,7 +394,7 @@ export function ObjectivesManager({
             className={chipClass(ball === "todas")}
           >
             {tx("todas")}
-            <span className="tabular-nums text-foreground/45">
+            <span className="tabular-nums text-foreground/60">
               {countFor("todas")}
             </span>
           </button>
@@ -429,7 +429,7 @@ export function ObjectivesManager({
         ))}
       </div>
 
-      <p className="flex items-center gap-1.5 text-[12px] text-foreground/55">
+      <p className="flex items-center gap-1.5 text-[12px] text-foreground/60">
         <GripVertical className="size-3.5 shrink-0" />
         {tx("arrastraUnObjetivoPara")}
       </p>
@@ -441,7 +441,7 @@ export function ObjectivesManager({
       )}
 
       {groups.length === 0 ? (
-        <p className="text-[13px] text-foreground/55">
+        <p className="text-[13px] text-foreground/60">
           {tx("noHayObjetivosPara")}
         </p>
       ) : (
@@ -458,7 +458,7 @@ export function ObjectivesManager({
                     style={{ backgroundColor: BALL_COLOR[first.ball] }}
                   />
                   {first.block}
-                  <span className="text-foreground/35">
+                  <span className="text-foreground/60">
                     · {term(aspectLabel)} · {term(ballName(first.ball))}
                   </span>
                 </h3>

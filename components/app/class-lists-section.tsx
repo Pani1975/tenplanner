@@ -200,7 +200,7 @@ function ListCard({
                   setRenaming(false);
                   setRenameVal(list.name);
                 }}
-                className="text-[11px] text-foreground/40 hover:text-foreground shrink-0"
+                className="text-[11px] text-foreground/60 hover:text-foreground shrink-0"
               >
                 ✕
               </button>
@@ -261,7 +261,7 @@ function ListCard({
                 "p-2 rounded-xl transition-colors hover:bg-foreground/8",
                 list.isPublic
                   ? "text-emerald-500 hover:text-emerald-600"
-                  : "text-foreground/25 hover:text-foreground"
+                  : "text-foreground/60 hover:text-foreground"
               )}
             >
               <Globe className="size-3.5" />
@@ -274,7 +274,7 @@ function ListCard({
                 setRenaming(true);
                 setRenameVal(list.name);
               }}
-              className="p-2 rounded-xl text-foreground/25 hover:text-foreground hover:bg-foreground/8 transition-colors"
+              className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-foreground/8 transition-colors"
             >
               <Pencil className="size-3.5" />
             </button>
@@ -284,7 +284,7 @@ function ListCard({
               title={tx("eliminarLista")}
               onClick={() => onDelete(list.id)}
               disabled={deletingId === list.id}
-              className="p-2 rounded-xl text-foreground/25 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40"
+              className="p-2 rounded-xl text-foreground/60 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40"
             >
               {deletingId === list.id ? (
                 <Loader2 className="size-3.5 animate-spin" />
@@ -300,10 +300,10 @@ function ListCard({
         <div className="border-t border-foreground/8">
           {list.items.length === 0 ? (
             <div className="px-6 py-8 text-center">
-              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-foreground/30">
+              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-foreground/60">
                 {tx("listaVacia")}
               </p>
-              <p className="mt-1 text-[13px] text-foreground/40">
+              <p className="mt-1 text-[13px] text-foreground/60">
                 {tx("anadeClasesAquiMismo")}
               </p>
               {list.canManage !== false && (
@@ -348,12 +348,12 @@ function ListCard({
                           {item.duracionMinutes}′
                         </span>
                         {item.nivel && (
-                          <span className="font-sans text-[9px] text-foreground/40 px-1.5 py-0.5 rounded border border-foreground/10">
+                          <span className="font-sans text-[9px] text-foreground/60 px-1.5 py-0.5 rounded border border-foreground/10">
                             {term(nivelLabel(item.nivel))}
                           </span>
                         )}
                         {item.alumnosTipo && (
-                          <span className="font-sans text-[9px] text-foreground/40 px-1.5 py-0.5 rounded border border-foreground/10 capitalize">
+                          <span className="font-sans text-[9px] text-foreground/60 px-1.5 py-0.5 rounded border border-foreground/10 capitalize">
                             {item.alumnosTipo}
                           </span>
                         )}
@@ -383,7 +383,7 @@ function ListCard({
                       onClick={() => onRemoveItem(list.id, item.id)}
                       disabled={removingKey === removeKey}
                       title={tx("quitarDeLaLista")}
-                      className="p-2 rounded-xl text-foreground/25 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40 shrink-0"
+                      className="p-2 rounded-xl text-foreground/60 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40 shrink-0"
                     >
                       {removingKey === removeKey ? (
                         <Loader2 className="size-3.5 animate-spin" />
@@ -625,7 +625,7 @@ export function ClassListsSection({
             <h3 className="font-heading italic text-2xl text-foreground/70">
               {tx("aunNoTienesListas")}
             </h3>
-            <p className="mt-2 text-[14px] text-foreground/40 max-w-xs mx-auto leading-relaxed">
+            <p className="mt-2 text-[14px] text-foreground/60 max-w-xs mx-auto leading-relaxed">
               {tx("creaTuPrimeraLista")}
             </p>
             <button
@@ -644,7 +644,7 @@ export function ClassListsSection({
     <div className="pt-8 pb-6 space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="font-sans text-[9px] uppercase tracking-[0.28em] text-foreground/35 mb-1 flex items-center gap-1.5">
+          <p className="font-sans text-[9px] uppercase tracking-[0.28em] text-foreground/60 mb-1 flex items-center gap-1.5">
             <FolderPlus className="size-3" /> {spaceLabels(inClub).lists}
             {spaceLabel ? ` · ${spaceLabel}` : ""}
           </p>
@@ -661,7 +661,7 @@ export function ClassListsSection({
             "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12px] font-semibold transition-all",
             showCreate
               ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-              : "border-foreground/15 text-foreground/50 hover:border-[#D6FF38]/40 hover:bg-[#D6FF38]/10 hover:text-foreground"
+              : "border-foreground/15 text-foreground/60 hover:border-[#D6FF38]/40 hover:bg-[#D6FF38]/10 hover:text-foreground"
           )}
         >
           <Plus
@@ -694,7 +694,7 @@ export function ClassListsSection({
               }}
               placeholder={tx("ejAdultosIniciacionPistas")}
               maxLength={100}
-              className="h-10 flex-1 rounded-lg border border-foreground/15 bg-background/70 px-3.5 text-sm text-foreground transition-colors placeholder:text-foreground/30 focus:border-[#D6FF38]/70 focus:outline-none"
+              className="h-10 flex-1 rounded-lg border border-foreground/15 bg-background/70 px-3.5 text-sm text-foreground transition-colors placeholder:text-foreground/60 focus:border-[#D6FF38]/70 focus:outline-none"
             />
             <button
               onClick={() => void createList()}

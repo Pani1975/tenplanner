@@ -27,7 +27,7 @@ export function AudiencesSection() {
           </p>
           <h2 className="mt-5 font-heading text-[clamp(2.4rem,4.6vw,4rem)] font-bold leading-[0.95]">
             {title.main}
-            <span className="block font-heading font-light italic text-white/45">
+            <span className="block font-heading font-light italic text-white/60">
               {title.accent}
             </span>
           </h2>

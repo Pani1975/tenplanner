@@ -218,7 +218,7 @@ export function PlayerProfileForm({
               className="size-16 shrink-0 rounded-full object-cover"
             />
           ) : (
-            <div className="grid size-16 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-lg font-black text-foreground/50">
+            <div className="grid size-16 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-lg font-black text-foreground/60">
               {(values.firstName[0] ?? "") + (values.lastName[0] ?? "")}
             </div>
           )}

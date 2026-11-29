@@ -404,7 +404,7 @@ function StudentsSection({
                             "size-7 flex items-center justify-center transition-colors disabled:cursor-default",
                             (rating ?? 0) >= n
                               ? "text-amber-500"
-                              : "text-muted-foreground/40",
+                              : "text-muted-foreground",
                             isOwner && "hover:text-amber-500/60"
                           )}
                           aria-label={`Valorar ${n} estrellas`}
@@ -902,7 +902,7 @@ export function SessionDetailClient({
                 ) : status === "cancelled" ? (
                   <XCircle className="size-5 text-destructive" />
                 ) : (
-                  <Circle className="size-5 text-muted-foreground/60" />
+                  <Circle className="size-5 text-muted-foreground" />
                 )}
               </div>
               <div>
@@ -1292,7 +1292,7 @@ export function SessionDetailClient({
                         "size-4",
                         n <= (session.coachRating ?? 0)
                           ? "fill-amber-400 text-amber-400"
-                          : "text-muted-foreground/30"
+                          : "text-muted-foreground"
                       )}
                     />
                   ))}
@@ -1410,7 +1410,7 @@ export function SessionDetailClient({
                   className="rounded-lg border border-border/80 bg-background px-4 py-4 shadow-sm transition-colors hover:border-brand/30"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="text-xs font-mono text-muted-foreground/60 w-5 shrink-0 text-right mt-0.5">
+                    <span className="text-xs font-mono text-muted-foreground w-5 shrink-0 text-right mt-0.5">
                       {idx + 1}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -1524,7 +1524,7 @@ export function SessionDetailClient({
                                 "p-0.5 transition-colors disabled:opacity-50 touch-manipulation",
                                 star <= currentRating
                                   ? "text-amber-400"
-                                  : "text-muted-foreground/25 hover:text-amber-400/60"
+                                  : "text-muted-foreground hover:text-amber-400/60"
                               )}
                             >
                               <Star className="size-4 fill-current" />

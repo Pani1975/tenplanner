@@ -217,11 +217,11 @@ export function ClubOwnerPanel({
         </form>
         {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
         {notice && <p className="mt-2 text-xs text-foreground/70">{notice}</p>}
-        <p className="mt-2 text-xs text-foreground/50">
+        <p className="mt-2 text-xs text-foreground/60">
           {tx("enviamosLaInvitacionPor")}
         </p>
         {typeof seatCount === "number" && (
-          <p className="mt-1 text-xs text-foreground/50">
+          <p className="mt-1 text-xs text-foreground/60">
             {tx("monitoresPrevistosV1Vinculados", { v1: seatCount, v2: members.length })}
           </p>
         )}
@@ -291,7 +291,7 @@ export function ClubOwnerPanel({
           )}
         </div>
         {members.length === 0 ? (
-          <p className="mt-2 text-sm text-foreground/50">
+          <p className="mt-2 text-sm text-foreground/60">
             {tx("todaviaNoHayMonitores")}
           </p>
         ) : (
@@ -305,7 +305,7 @@ export function ClubOwnerPanel({
                   <p className="truncate text-sm font-semibold text-foreground">
                     {member.name}
                   </p>
-                  <p className="truncate text-xs text-foreground/50">
+                  <p className="truncate text-xs text-foreground/60">
                     {member.email}
                   </p>
                 </div>
@@ -319,7 +319,7 @@ export function ClubOwnerPanel({
                       onClick={() => void removeMember(member)}
                       disabled={removingId === member.id}
                       aria-label={`Desvincular a ${member.name}`}
-                      className="rounded-full p-1.5 text-foreground/50 transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
+                      className="rounded-full p-1.5 text-foreground/60 transition hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                     >
                       {removingId === member.id ? (
                         <Loader2 className="size-4 animate-spin" />

@@ -149,18 +149,18 @@ export function StudentAnalyticsCard({
           </span>
         </motion.div>
         <div className="flex-1 min-w-0">
-          <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-foreground/50">
+          <p className="font-sans text-[10px] uppercase tracking-[0.28em] text-foreground/60">
             {tx("analisis60Dias")}
           </p>
           <h3 className="font-heading text-xl leading-tight truncate">
             {a.student.name}
           </h3>
-          <p className="text-[12px] text-foreground/55 mt-0.5">
+          <p className="text-[12px] text-foreground/60 mt-0.5">
             {a.student.playerLevel ?? "Sin nivel"} ·{" "}
             {a.student.dominantHand ?? tx("manoNoIndicada")}
           </p>
         </div>
-        <UserIcon className="size-4 text-foreground/30" strokeWidth={1.6} />
+        <UserIcon className="size-4 text-foreground/60" strokeWidth={1.6} />
       </div>
 
       {/* KPIs */}
@@ -209,11 +209,11 @@ export function StudentAnalyticsCard({
       {/* Charts + Gaps */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-0 border-b border-foreground/10">
         <div className="p-5 md:border-r border-foreground/10">
-          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
+          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-2">
             {tx("categoriasTrabajadas")}
           </p>
           {donutData.length === 0 ? (
-            <p className="text-[12px] text-foreground/50 italic">
+            <p className="text-[12px] text-foreground/60 italic">
               {tx("sinVolumenRegistradoEn")}
             </p>
           ) : (
@@ -255,7 +255,7 @@ export function StudentAnalyticsCard({
 
           {data.progress && data.progress.some((p) => p.sessions > 0) && (
             <div className="mt-4">
-              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-1">
+              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-1">
                 {tx("progresion6Meses")}
               </p>
               <div className="h-16">
@@ -285,11 +285,11 @@ export function StudentAnalyticsCard({
         </div>
 
         <div className="p-5">
-          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
+          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-2">
             {tx("huecosDetectados")}
           </p>
           {!data.gaps || data.gaps.length === 0 ? (
-            <p className="text-[12px] text-foreground/50 italic">
+            <p className="text-[12px] text-foreground/60 italic">
               {tx("sinHuecosRelevantesCobertura")}
             </p>
           ) : (
@@ -305,7 +305,7 @@ export function StudentAnalyticsCard({
                     )}
                   />
                   <span className="flex-1">{g.label}</span>
-                  <span className="font-sans text-[9px] uppercase tracking-[0.18em] text-foreground/45">
+                  <span className="font-sans text-[9px] uppercase tracking-[0.18em] text-foreground/60">
                     {g.severity}
                   </span>
                 </li>
@@ -315,7 +315,7 @@ export function StudentAnalyticsCard({
 
           {a.topTags.length > 0 && (
             <div className="mt-4">
-              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
+              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 mb-2">
                 {tx("objetivosRecurrentes")}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -325,7 +325,7 @@ export function StudentAnalyticsCard({
                     className="text-[11px] border border-foreground/20 px-2 py-0.5"
                   >
                     {t.tag}{" "}
-                    <span className="text-foreground/50">× {t.count}</span>
+                    <span className="text-foreground/60">× {t.count}</span>
                   </span>
                 ))}
               </div>
@@ -380,11 +380,11 @@ function KPI({
         <Icon
           className={cn(
             "size-3",
-            warn ? "text-amber-600" : "text-foreground/45"
+            warn ? "text-amber-600" : "text-foreground/60"
           )}
           strokeWidth={1.6}
         />
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {label}
         </p>
       </div>

@@ -228,7 +228,7 @@ function NewsSection({ tournamentId }: { tournamentId: string }) {
       </div>
 
       {items === null ? (
-        <Loader2 className="size-5 animate-spin text-foreground/50" />
+        <Loader2 className="size-5 animate-spin text-foreground/60" />
       ) : items.length === 0 ? (
         <p className="text-sm text-foreground/70">{t("newsEmpty")}</p>
       ) : (
@@ -501,7 +501,7 @@ function PhotosSection({
       </div>
 
       {data === null ? (
-        <Loader2 className="size-5 animate-spin text-foreground/50" />
+        <Loader2 className="size-5 animate-spin text-foreground/60" />
       ) : data.photos.length === 0 ? (
         <p className="text-sm text-foreground/70">{t("photosEmpty")}</p>
       ) : (

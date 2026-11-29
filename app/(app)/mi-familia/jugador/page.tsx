@@ -54,7 +54,7 @@ function Field({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
     <div>
-      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/60">
         {label}
       </dt>
       <dd className="mt-0.5 text-sm font-semibold text-foreground">{value}</dd>

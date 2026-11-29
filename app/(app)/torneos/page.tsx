@@ -162,7 +162,7 @@ export default async function TorneosPage({ searchParams }: Props) {
                       {r.waitlistCount > 0 &&
                         ` · ${t("list.waitlist", { count: r.waitlistCount })}`}
                     </span>
-                    <ChevronRight className="size-4 text-foreground/40 transition group-hover:translate-x-0.5" />
+                    <ChevronRight className="size-4 text-foreground/60 transition group-hover:translate-x-0.5" />
                   </div>
                 </Link>
               </li>

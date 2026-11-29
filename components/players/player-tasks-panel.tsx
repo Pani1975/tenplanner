@@ -100,7 +100,7 @@ export function PlayerTasksPanel({ tasks }: { tasks: PlayerTaskData[] }) {
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       {tasks.length === 0 ? (
-        <p className="text-sm text-foreground/55">Aún no tienes tareas.</p>
+        <p className="text-sm text-foreground/60">Aún no tienes tareas.</p>
       ) : (
         <ul className="space-y-2">
           {tasks.map((t) => (

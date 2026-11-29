@@ -26,7 +26,7 @@ export default async function JugadorClubPage() {
           description="Los clubes a los que perteneces."
         />
         {clubs.length === 0 ? (
-          <p className="text-sm text-foreground/55">
+          <p className="text-sm text-foreground/60">
             Todavía no perteneces a ningún club. Cuando un club te vincule,
             aparecerá aquí.
           </p>

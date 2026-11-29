@@ -132,7 +132,7 @@ export function ExternalEntryForm({
       <label className="block space-y-1.5">
         <span className="text-xs font-bold uppercase text-foreground/60">
           {t("level")}{" "}
-          <span className="font-normal normal-case text-foreground/45">
+          <span className="font-normal normal-case text-foreground/60">
             {t("optional")}
           </span>
         </span>

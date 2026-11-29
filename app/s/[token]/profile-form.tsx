@@ -103,7 +103,7 @@ export function ProfileForm({ token, initialName, coachName }: Props) {
   const inputCls =
     "tp-field h-11 w-full px-4 text-sm font-medium placeholder:text-muted-foreground";
   const labelCls =
-    "mb-1.5 block text-xs font-black uppercase text-foreground/52";
+    "mb-1.5 block text-xs font-black uppercase text-foreground/60";
 
   const submitDisabled = isPending || !birthDate || ageTooLow || !consent;
 

@@ -306,7 +306,7 @@ export function ClubIdentityForm({
           <h2 className="text-sm font-black uppercase text-foreground">
             {tx("fichaDelClubV1", { v1: initial.name })}
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-foreground/55">
+          <p className="mt-1 text-xs leading-relaxed text-foreground/60">
             {canEdit
               ? tx("elNombreDelClub2")
               : tx("soloElPropietarioDel")}
@@ -324,7 +324,7 @@ export function ClubIdentityForm({
               key={s.label}
               className="rounded-2xl border border-border bg-background px-4 py-3"
             >
-              <p className="text-[11px] font-bold uppercase tracking-wide text-foreground/50">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-foreground/60">
                 {term(s.label)}
               </p>
               <p className="mt-1 text-2xl font-black tabular-nums text-foreground">
@@ -372,7 +372,7 @@ export function ClubIdentityForm({
             type="button"
             onClick={() => coverInput.current?.click()}
             disabled={uploading !== null}
-            className="flex aspect-[3/1] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-sm text-foreground/55 transition-colors hover:border-brand/60 hover:text-foreground disabled:opacity-60"
+            className="flex aspect-[3/1] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-sm text-foreground/60 transition-colors hover:border-brand/60 hover:text-foreground disabled:opacity-60"
           >
             {uploading === "cover" ? (
               <Loader2 className="size-5 animate-spin" />
@@ -613,7 +613,7 @@ export function ClubIdentityForm({
               type="button"
               onClick={() => photosInput.current?.click()}
               disabled={uploading !== null}
-              className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border text-xs text-foreground/55 transition-colors hover:border-brand/60 hover:text-foreground disabled:opacity-60"
+              className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border text-xs text-foreground/60 transition-colors hover:border-brand/60 hover:text-foreground disabled:opacity-60"
             >
               {uploading === "photos" ? (
                 <Loader2 className="size-5 animate-spin" />
@@ -670,7 +670,7 @@ export function ClubIdentityForm({
                     </a>
                   )}
                   <div className="flex items-center justify-between gap-2 px-3 py-2">
-                    <span className="truncate text-xs text-foreground/55">
+                    <span className="truncate text-xs text-foreground/60">
                       {url}
                     </span>
                     {canEdit && (
@@ -680,7 +680,7 @@ export function ClubIdentityForm({
                           setVideos((prev) => prev.filter((v) => v !== url))
                         }
                         aria-label={tx("quitarVideo")}
-                        className="shrink-0 rounded-full p-1 text-foreground/55 hover:text-destructive"
+                        className="shrink-0 rounded-full p-1 text-foreground/60 hover:text-destructive"
                       >
                         <Trash2 className="size-3.5" />
                       </button>

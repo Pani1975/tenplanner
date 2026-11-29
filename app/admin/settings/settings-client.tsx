@@ -172,7 +172,7 @@ function PricingJsonEditor({
     <div className="w-full min-w-0 sm:min-w-[560px]">
       <div className="overflow-x-auto rounded-lg border border-foreground/12 bg-card/80">
         <div className="min-w-[34rem]">
-          <div className="grid grid-cols-[minmax(9rem,1fr)_repeat(4,minmax(4.5rem,5.5rem))] gap-2 border-b border-foreground/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/40">
+          <div className="grid grid-cols-[minmax(9rem,1fr)_repeat(4,minmax(4.5rem,5.5rem))] gap-2 border-b border-foreground/10 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
             <span>Modelo</span>
             {priceFields.map((field) => (
               <span key={field.key} className="text-right">
@@ -190,7 +190,7 @@ function PricingJsonEditor({
                   <p className="truncate text-xs font-semibold text-foreground">
                     {row.label}
                   </p>
-                  <p className="truncate font-mono text-[10px] text-foreground/35">
+                  <p className="truncate font-mono text-[10px] text-foreground/60">
                     {row.model}
                   </p>
                 </div>
@@ -215,7 +215,7 @@ function PricingJsonEditor({
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-xs text-foreground/45">USD por millón de tokens.</p>
+        <p className="text-xs text-foreground/60">USD por millón de tokens.</p>
         <Button
           type="button"
           size="sm"
@@ -315,7 +315,7 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
     <div className="flex flex-col gap-5">
       <section className="grid gap-3 md:grid-cols-3">
         <div className={cn(adminPanelClass, "p-4")}>
-          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
             Flags activos
           </p>
           <p className="mt-2 font-heading text-3xl text-foreground">
@@ -323,7 +323,7 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
           </p>
         </div>
         <div className={cn(adminPanelClass, "p-4")}>
-          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
             Índice IA
           </p>
           <p className="mt-2 flex items-center gap-2 font-heading text-lg text-foreground">
@@ -332,7 +332,7 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
           </p>
         </div>
         <div className={cn(adminPanelClass, "p-4")}>
-          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
             Dr. Planner
           </p>
           <p className="mt-2 font-heading text-lg text-foreground">
@@ -364,7 +364,7 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
                   {category}
                 </h2>
               </div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+              <span className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
                 {items.length} ajustes
               </span>
             </div>
@@ -396,15 +396,15 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
                             Público
                           </span>
                         ) : (
-                          <span className="rounded border border-foreground/12 px-1.5 py-0.5 text-[10px] font-medium text-foreground/45">
+                          <span className="rounded border border-foreground/12 px-1.5 py-0.5 text-[10px] font-medium text-foreground/60">
                             Interno
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 max-w-2xl text-xs leading-relaxed text-foreground/55">
+                      <p className="mt-1 max-w-2xl text-xs leading-relaxed text-foreground/60">
                         {setting.description}
                       </p>
-                      <p className="mt-2 font-mono text-[10px] text-foreground/35">
+                      <p className="mt-2 font-mono text-[10px] text-foreground/60">
                         {setting.key}
                       </p>
                     </div>
@@ -422,7 +422,7 @@ export function AdminSettingsClient({ settings: initialSettings }: Props) {
                           "grid min-w-[136px] grid-cols-[auto_1fr] items-center gap-2 rounded-lg border px-3 py-2 text-left transition-colors disabled:opacity-60",
                           setting.value === true
                             ? "border-[#D6FF38]/55 bg-[#D6FF38]/14 text-[#6F8500] dark:text-[#D6FF38]"
-                            : "border-foreground/15 bg-background text-foreground/55"
+                            : "border-foreground/15 bg-background text-foreground/60"
                         )}
                       >
                         <span

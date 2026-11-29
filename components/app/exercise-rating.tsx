@@ -103,11 +103,11 @@ export function ExerciseRating({
             <span className="font-heading text-sm font-semibold text-foreground tabular-nums">
               {avg.toFixed(1)}
             </span>
-            <span className="font-sans text-[11px] text-foreground/45 tabular-nums">
+            <span className="font-sans text-[11px] text-foreground/60 tabular-nums">
               {tx("v1ValoracionV2", { v1: total, v2: total !== 1 ? "es" : "" })}</span>
           </>
         ) : (
-          <span className="font-sans text-[11px] text-foreground/40 italic">
+          <span className="font-sans text-[11px] text-foreground/60 italic">
             {tx("sinValoracionesAun")}
           </span>
         )}
@@ -133,7 +133,7 @@ export function ExerciseRatingBadge({
     <span className="inline-flex items-center gap-1 font-sans text-[10px] tabular-nums text-amber-400">
       <Star className="size-3 fill-amber-400" strokeWidth={0} />
       {avg.toFixed(1)}
-      <span className="text-foreground/35">({total})</span>
+      <span className="text-foreground/60">({total})</span>
     </span>
   );
 }

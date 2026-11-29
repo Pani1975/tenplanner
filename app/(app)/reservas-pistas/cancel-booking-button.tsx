@@ -34,7 +34,7 @@ export function CancelBookingButton({
         type="button"
         onClick={() => setConfirming(true)}
         aria-label={`Cancelar la reserva de ${name}`}
-        className="rounded-full p-0.5 text-foreground/50 hover:bg-black/10 hover:text-foreground"
+        className="rounded-full p-0.5 text-foreground/60 hover:bg-black/10 hover:text-foreground"
       >
         <X className="size-3.5" />
       </button>

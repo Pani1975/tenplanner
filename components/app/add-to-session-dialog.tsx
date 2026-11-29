@@ -311,7 +311,7 @@ export function AddToSessionButton({
           title={tx("anadirAUnaSesion")}
           aria-label={tx("anadirAUnaSesion")}
           className={cn(
-            "flex size-7 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-[#D6FF38]",
+            "flex size-7 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-[#D6FF38]",
             className
           )}
         >

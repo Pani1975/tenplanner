@@ -45,7 +45,7 @@ export function OtherDatePicker({
           </span>
         </span>
         <ChevronDown
-          className={`size-4 shrink-0 text-foreground/40 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`size-4 shrink-0 text-foreground/60 transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (

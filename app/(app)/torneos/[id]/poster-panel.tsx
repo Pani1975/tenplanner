@@ -70,7 +70,7 @@ function Thumb({
           style={image ? { backgroundImage: `url(${image})` } : undefined}
         >
           {!image && (
-            <ImagePlus className="m-auto mt-3 size-5 text-foreground/40" />
+            <ImagePlus className="m-auto mt-3 size-5 text-foreground/60" />
           )}
         </div>
         <div className="bg-[#050505] p-1.5">

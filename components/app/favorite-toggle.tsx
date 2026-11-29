@@ -41,11 +41,11 @@ export function FavoriteToggle({
         onClick={(e) => e.stopPropagation()}
         aria-label={tx("iniciaSesionParaGuardar")}
         className={cn(
-          "flex items-center justify-center rounded-full transition-all",
+          "flex shrink-0 items-center justify-center rounded-full transition-all",
           size === "sm" ? "size-7" : "size-9",
           variant === "header"
             ? "text-white/60 hover:bg-white/10 hover:text-[#D6FF38]"
-            : "text-foreground/25 bg-foreground/5 hover:text-foreground/50 hover:bg-foreground/10"
+            : "text-foreground/60 bg-foreground/5 hover:text-foreground/60 hover:bg-foreground/10"
         )}
       >
         <Lock
@@ -68,13 +68,13 @@ export function FavoriteToggle({
         onClick={handleClick}
         aria-label={favorited ? "Gestionar listas" : tx("anadirAUnaLista")}
         className={cn(
-          "flex items-center justify-center rounded-full transition-all",
+          "flex shrink-0 items-center justify-center rounded-full transition-all",
           size === "sm" ? "size-7" : "size-9",
           favorited
             ? "text-red-400 bg-red-400/10 hover:bg-red-400/20"
             : variant === "header"
               ? "text-white/60 hover:bg-white/10 hover:text-red-400"
-              : "text-foreground/30 bg-foreground/5 hover:text-red-400 hover:bg-red-400/10"
+              : "text-foreground/60 bg-foreground/5 hover:text-red-400 hover:bg-red-400/10"
         )}
       >
         <Heart

@@ -243,7 +243,7 @@ export function ObjectivesPicker({
               <div className="space-y-4">
                 {groups.map((g) => (
                   <div key={g.key}>
-                    <p className="mb-1 flex items-center gap-1.5 text-[11px] font-black uppercase text-foreground/50">
+                    <p className="mb-1 flex items-center gap-1.5 text-[11px] font-black uppercase text-foreground/60">
                       {q && (
                         <span
                           className="size-2 rounded-full"

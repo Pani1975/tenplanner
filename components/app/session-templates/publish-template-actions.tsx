@@ -50,7 +50,7 @@ export function PublishTemplateActions({ templateId }: Props) {
           </button>
           <button
             onClick={() => setConfirmDelete(false)}
-            className="text-foreground/40 hover:text-foreground transition-colors"
+            className="text-foreground/60 hover:text-foreground transition-colors"
           >
             <X className="size-4" />
           </button>

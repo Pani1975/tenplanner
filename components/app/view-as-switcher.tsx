@@ -48,7 +48,7 @@ export function ViewAsSwitcher() {
 
   return (
     <div className="mt-2 space-y-1.5">
-      <p className="flex items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sidebar-foreground/45">
+      <p className="flex items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sidebar-foreground/60">
         <Eye className="size-3" />
         Ver como
       </p>

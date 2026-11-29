@@ -15,7 +15,7 @@ export const metadata = { title: "Partido" };
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="py-3">
-      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/60">
         {label}
       </dt>
       <dd className="mt-0.5 break-words text-sm font-semibold text-foreground">

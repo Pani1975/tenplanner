@@ -75,13 +75,13 @@ function StatRow({
         <Icon
           className={cn(
             "size-4 shrink-0",
-            dimmed ? "text-foreground/30" : "text-brand"
+            dimmed ? "text-foreground/60" : "text-brand"
           )}
         />
         <span
           className={cn(
             "text-sm",
-            dimmed ? "text-foreground/45" : "text-foreground"
+            dimmed ? "text-foreground/60" : "text-foreground"
           )}
         >
           {label}
@@ -127,7 +127,7 @@ function ActionCard({
         </span>
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-          <p className="mt-0.5 text-xs text-foreground/50">{description}</p>
+          <p className="mt-0.5 text-xs text-foreground/60">{description}</p>
         </div>
       </div>
       <div className="px-5 py-4">{children}</div>
@@ -233,7 +233,7 @@ export function AdminToolsClient({ stats: initialStats }: Props) {
               <h2 className="font-heading text-sm font-semibold text-foreground">
                 Snapshot de base de datos
               </h2>
-              <p className="text-xs text-foreground/50">
+              <p className="text-xs text-foreground/60">
                 Recuento actual de registros por tabla.
               </p>
             </div>
@@ -422,7 +422,7 @@ export function AdminToolsClient({ stats: initialStats }: Props) {
           description="Borra chats de Dr. Planner que se crearon pero no tienen ningún mensaje."
         >
           <div className="flex flex-col gap-3">
-            <p className="text-xs text-foreground/50">
+            <p className="text-xs text-foreground/60">
               Chats sin mensajes que quedan en la BD tras sesiones abandonadas.
             </p>
             {confirm === "empty_chats" ? (
@@ -465,7 +465,7 @@ export function AdminToolsClient({ stats: initialStats }: Props) {
           description="Añade los campos nuevos de ejercicios: pelotas Gomaespuma, Roja, Naranja, Verde y Amarilla, Carácter y Situación del juego."
         >
           <div className="flex flex-col gap-3">
-            <p className="text-xs text-foreground/50">
+            <p className="text-xs text-foreground/60">
               Solo añade campos nuevos: no borra ni cambia ningún dato. Se puede
               pulsar más de una vez sin problema.
             </p>
@@ -493,7 +493,7 @@ export function AdminToolsClient({ stats: initialStats }: Props) {
           description="Crea las tablas para guardar sesiones en listas de favoritas (botón del corazón en Sesiones)."
         >
           <div className="flex flex-col gap-3">
-            <p className="text-xs text-foreground/50">
+            <p className="text-xs text-foreground/60">
               Solo añade tablas nuevas: no borra ni cambia ningún dato. Se puede
               pulsar más de una vez sin problema.
             </p>
@@ -521,7 +521,7 @@ export function AdminToolsClient({ stats: initialStats }: Props) {
           description="Descarga un CSV con todos los usuarios registrados, fecha de alta y rol."
         >
           <div className="flex flex-col gap-3">
-            <p className="text-xs text-foreground/50">
+            <p className="text-xs text-foreground/60">
               El archivo incluye: id, nombre, email, admin, fecha de registro.
             </p>
             <Button

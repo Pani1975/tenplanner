@@ -83,7 +83,7 @@ export function AppScreensPhone({ screens }: { screens: LandingScreen[] }) {
           <p className="min-h-5 text-sm font-semibold text-[#4d4d45]">
             {term(screens[index]?.label ?? "")}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {screens.map((screen, i) => (
               <button
                 key={screen.src}
@@ -91,13 +91,17 @@ export function AppScreensPhone({ screens }: { screens: LandingScreen[] }) {
                 onClick={() => goTo(i)}
                 aria-label={`${term("Ver")} ${term(screen.label)}`}
                 aria-current={i === index}
-                className={cn(
-                  "h-2 rounded-full transition-all",
-                  i === index
-                    ? "w-6 bg-[#050505]"
-                    : "w-2 bg-[#050505]/20 hover:bg-[#050505]/40"
-                )}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center px-1"
+              >
+                <span
+                  className={cn(
+                    "block h-2 rounded-full transition-all",
+                    i === index
+                      ? "w-6 bg-[#050505]"
+                      : "w-2 bg-[#050505]/45 group-hover:bg-[#050505]/70"
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

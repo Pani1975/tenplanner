@@ -200,13 +200,13 @@ export default async function ProfilePage() {
               <span className="block text-sm font-black uppercase text-foreground">
                 {tx("fichaDelClubV1", { v1: activeClub.name })}
               </span>
-              <span className="mt-1 block text-xs text-foreground/55">
+              <span className="mt-1 block text-xs text-foreground/60">
                 {activeClubIsOwner
                   ? tx("datosFotosVideosE")
                   : tx("datosFotosVideosE2")}
               </span>
             </span>
-            <ChevronRight className="size-4 shrink-0 text-foreground/40" />
+            <ChevronRight className="size-4 shrink-0 text-foreground/60" />
           </Link>
         )}
 

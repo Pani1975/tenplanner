@@ -279,7 +279,7 @@ export default async function GroupDetailPage({ params }: PageProps) {
             >
               <ArrowLeft className="size-4" />
             </Link>
-            <p className="text-xs font-black uppercase text-white/45">{tx("grupos")}</p>
+            <p className="text-xs font-black uppercase text-white/60">{tx("grupos")}</p>
           </div>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -297,7 +297,7 @@ export default async function GroupDetailPage({ params }: PageProps) {
                   {group.description}
                 </p>
               )}
-              <p className="ml-[60px] mt-2 text-xs font-semibold tabular-nums text-white/50">
+              <p className="ml-[60px] mt-2 text-xs font-semibold tabular-nums text-white/60">
                 <span className="font-black text-[#D6FF38]">
                   {memberRows.length}
                 </span>{" "}

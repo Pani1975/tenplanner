@@ -121,8 +121,8 @@ function ExerciseCard({
       <span
         className={
           numberLabel
-            ? "shrink-0 pt-0.5 font-mono text-[10px] uppercase text-muted-foreground/60"
-            : "w-5 shrink-0 pt-0.5 text-right font-mono text-xs text-muted-foreground/60"
+            ? "shrink-0 pt-0.5 font-mono text-[10px] uppercase text-muted-foreground"
+            : "w-5 shrink-0 pt-0.5 text-right font-mono text-xs text-muted-foreground"
         }
       >
         {numberLabel ? `${numberLabel} ${number}` : number}
@@ -631,7 +631,7 @@ export default async function ClassDetailPage({
           </div>
 
           {classUsageSessions.length === 0 ? (
-            <p className="text-sm text-foreground/55">
+            <p className="text-sm text-foreground/60">
               {tx("aunNoHasDado")}
             </p>
           ) : (
@@ -670,7 +670,7 @@ export default async function ClassDetailPage({
                       >
                         {g.name}
                       </Link>
-                      <span className="text-foreground/50 text-xs">
+                      <span className="text-foreground/60 text-xs">
                         {tx("v1VezV2Ultima", { v1: g.count, v2: g.count !== 1 ? "es" : "", v3: new Intl.DateTimeFormat(intlLocale, {
                           dateStyle: "medium",
                         }).format(g.lastAt) })}
@@ -743,7 +743,7 @@ export default async function ClassDetailPage({
                   key={block.id}
                   className="space-y-2 border-l-2 border-[#D6FF38] pl-4"
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#6D7F00] dark:text-[#D6FF38]">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#5F7000] dark:text-[#D6FF38]">
                     {String(idx + 1).padStart(2, "0")} ·{" "}
                     {block.title ??
                       blockTitles[block.orderIndex - 1] ??
@@ -916,7 +916,7 @@ export default async function ClassDetailPage({
                   className="rounded-lg border border-brand/30 bg-brand/[0.04] p-3 shadow-sm sm:col-span-2"
                 >
                   <div className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 px-1">
-                    <span className="w-5 shrink-0 text-right font-mono text-xs text-muted-foreground/60">
+                    <span className="w-5 shrink-0 text-right font-mono text-xs text-muted-foreground">
                       {idx + 1}
                     </span>
                     <span className="text-sm font-semibold text-foreground">
@@ -941,7 +941,7 @@ export default async function ClassDetailPage({
                           />
                         ) : (
                           <div className="flex h-full gap-3 rounded-lg border border-border/80 bg-background px-4 py-3">
-                            <span className="shrink-0 pt-0.5 font-mono text-[10px] uppercase text-muted-foreground/60">
+                            <span className="shrink-0 pt-0.5 font-mono text-[10px] uppercase text-muted-foreground">
                               {tx("estacionV1", { v1: si + 1 })}
                             </span>
                             <span className="text-xs leading-relaxed text-foreground/80">
@@ -973,7 +973,7 @@ export default async function ClassDetailPage({
       {!user && (
         <div className="rounded-lg border border-dashed border-[#050505]/18 bg-white/60 px-6 py-8 text-center dark:border-white/15 dark:bg-white/[0.04]">
           <GraduationCap
-            className="size-8 text-muted-foreground/40 mx-auto mb-3"
+            className="size-8 text-muted-foreground mx-auto mb-3"
             strokeWidth={1.4}
           />
           <p className="text-sm text-foreground/80">

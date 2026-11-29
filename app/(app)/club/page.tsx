@@ -138,7 +138,7 @@ export default async function ClubPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs leading-5 text-foreground/50">
+          <p className="mt-3 text-xs leading-5 text-foreground/60">
             {tx("loQueHacesEn")}
           </p>
         </div>

@@ -386,7 +386,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                   {tx("nuevaSesion")}
                 </Link>
               ) : (
-                <span className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-muted/30 px-4 text-[13px] text-foreground/45">
+                <span className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-muted/30 px-4 text-[13px] text-foreground/60">
                   <Lock className="size-4" />
                   {tx("bloqueado")}
                 </span>
@@ -398,7 +398,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
         <>
           {lastCreated.length > 0 && (
             <section className="rounded-lg border border-[#050505]/10 bg-white p-3 shadow-[0_12px_40px_rgba(5,5,5,0.04)] dark:border-white/10 dark:bg-white/[0.045]">
-              <h2 className="px-1 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground/45">
+              <h2 className="px-1 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground/60">
                 {tx("ultimasCreadas")}
               </h2>
               <ul className="divide-y divide-foreground/10">
@@ -411,7 +411,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                       <span className="min-w-0 truncate font-semibold text-foreground">
                         {s.title}
                       </span>
-                      <span className="text-foreground/55 tabular-nums">
+                      <span className="text-foreground/60 tabular-nums">
                         {tx("claseV1CreadaV2", { v1: formatDayMonth(new Date(s.scheduledAt), intlLocale), v2: formatDayMonth(new Date(s.createdAt), intlLocale), v3: formatTime(new Date(s.createdAt), intlLocale), v4: s.authorName ? ` · ${s.authorName}` : "" })}
                       </span>
                     </Link>
@@ -440,7 +440,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                     <span
                       className={cn(
                         "text-[11px] tabular-nums",
-                        isActive ? "opacity-70" : "text-foreground/45"
+                        isActive ? "opacity-70" : "text-foreground/60"
                       )}
                     >
                       {n}
@@ -453,7 +453,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
 
           {clubMembers.length > 0 && !mineOnly && (
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 shadow-[0_12px_40px_rgba(5,5,5,0.04)] dark:border-white/10 dark:bg-white/[0.045]">
-              <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+              <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
                 {tx("monitor")}
               </span>
               <Link
@@ -500,7 +500,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                 </Suspense>
 
                 {searchTerm ? (
-                  <div className="flex flex-wrap items-center gap-2 text-[12px] text-foreground/55">
+                  <div className="flex flex-wrap items-center gap-2 text-[12px] text-foreground/60">
                     <span>
                       {tx("resultadosPara")}{" "}
                       <span className="font-medium text-foreground">
@@ -521,7 +521,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#050505]/10 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-white/[0.045]">
-                <span className="shrink-0 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/40">
+                <span className="shrink-0 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/60">
                   {tx("ordenarPor")}
                 </span>
                 {SESSION_SORTS.map((s) => {
@@ -534,7 +534,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                         "whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] transition-colors",
                         isActive
                           ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-                          : "border-foreground/15 text-foreground/55 hover:border-foreground/30 hover:text-foreground"
+                          : "border-foreground/15 text-foreground/60 hover:border-foreground/30 hover:text-foreground"
                       )}
                     >
                       {term(SORT_LABELS[s])}
@@ -563,7 +563,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                             ? tx("noTienesSesionesCanceladas")
                             : tx("sinSesionesTodavia")}
                   </p>
-                  <p className="text-[13px] text-foreground/55 max-w-sm mx-auto mb-5">
+                  <p className="text-[13px] text-foreground/60 max-w-sm mx-auto mb-5">
                     {searchTerm
                       ? tx("noHaySesionesPara", { v1: searchTerm })
                       : tx("creaUnaNuevaSesion")}
@@ -616,7 +616,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                           : session.status === "cancelled"
                             ? "bg-destructive/10 text-destructive/80 border-destructive/20"
                             : isPast
-                              ? "bg-foreground/5 text-foreground/55 border-border"
+                              ? "bg-foreground/5 text-foreground/60 border-border"
                               : "bg-blue-500/10 text-blue-500 border-blue-500/20",
                       relative: humanDate(date, intlLocale) || null,
                       durationMinutes: session.durationMinutes,
@@ -644,7 +644,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
 
               {totalFiltered > 0 && totalPages > 1 && (
                 <footer className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#050505]/10 bg-white px-4 py-3 dark:border-white/10 dark:bg-white/[0.045]">
-                  <p className="text-[12px] text-foreground/50 tabular-nums">
+                  <p className="text-[12px] text-foreground/60 tabular-nums">
                     {tx("v1V2DeV3", { v1: offset + 1, v2: offset + sessionRows.length, v3: totalFiltered })}
                   </p>
                   <div className="flex items-center gap-3">
@@ -656,11 +656,11 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                         <ArrowLeft className="size-3.5" />{" "}{tx("anterior")}
                       </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 text-[13px] text-foreground/25">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 text-[13px] text-foreground/30" aria-disabled="true">
                         <ArrowLeft className="size-3.5" />{" "}{tx("anterior")}
                       </span>
                     )}
-                    <span className="text-[12px] text-foreground/50 tabular-nums">
+                    <span className="text-[12px] text-foreground/60 tabular-nums">
                       {safePage} / {totalPages}
                     </span>
                     {safePage < totalPages ? (
@@ -671,7 +671,7 @@ export default async function SessionsPage({ searchParams }: PageProps) {
                         {tx("siguiente")}{" "}<ArrowUpRight className="size-3.5" />
                       </Link>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 text-[13px] text-foreground/25">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent px-3 py-1.5 text-[13px] text-foreground/30" aria-disabled="true">
                         {tx("siguiente")}{" "}<ArrowUpRight className="size-3.5" />
                       </span>
                     )}

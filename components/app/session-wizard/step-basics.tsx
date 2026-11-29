@@ -109,7 +109,7 @@ export function StepBasics({
           }
           aria-invalid={!!errors.title}
           className={cn(
-            "w-full h-12 px-4 text-base bg-background border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-all text-foreground placeholder:text-muted-foreground/50 font-medium",
+            "w-full h-12 px-4 text-base bg-background border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/50 transition-all text-foreground placeholder:text-muted-foreground font-medium",
             errors.title
               ? "border-destructive ring-2 ring-destructive/20"
               : "border-border"
@@ -144,7 +144,7 @@ export function StepBasics({
                 onChange={(e) => update({ groupName: e.target.value })}
                 placeholder={tx("grupoVacioSinGrupo")}
                 maxLength={60}
-                className="mt-2.5 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/40"
+                className="mt-2.5 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/40"
               />
             )}
           </div>

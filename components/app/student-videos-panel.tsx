@@ -119,7 +119,7 @@ export function StudentVideosPanel({
       )}
 
       {videos.length === 0 && editing !== "new" && (
-        <p className="text-[13px] italic text-foreground/45">
+        <p className="text-[13px] italic text-foreground/60">
           {tx("todaviaNoHayFichas")}
         </p>
       )}
@@ -414,7 +414,7 @@ function VideoForm({
           </p>
         )}
         {link && link.kind === "drive" && (
-          <p className="text-xs text-foreground/55">
+          <p className="text-xs text-foreground/60">
             {tx("enlaceDeGoogleDrive")}
           </p>
         )}

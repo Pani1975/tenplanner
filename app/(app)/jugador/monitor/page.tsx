@@ -26,7 +26,7 @@ export default async function JugadorMonitorPage() {
           description="El monitor que te ha vinculado como alumno. Sus sesiones aparecen en Mis sesiones."
         />
         {coaches.length === 0 ? (
-          <p className="text-sm text-foreground/55">
+          <p className="text-sm text-foreground/60">
             Todavía no tienes monitor vinculado. Cuando te envíe una invitación
             y la aceptes con tu correo, aparecerá aquí.
           </p>

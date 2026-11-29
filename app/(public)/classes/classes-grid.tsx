@@ -225,7 +225,7 @@ export function ClassesGrid({
                   </div>
                 </div>
                 <div className="px-5">
-                  <h3 className="line-clamp-3 font-heading text-[19px] font-semibold leading-snug text-foreground transition-colors group-hover:text-[#6D7F00] dark:group-hover:text-[#D6FF38]">
+                  <h3 className="line-clamp-3 font-heading text-[19px] font-semibold leading-snug text-foreground transition-colors group-hover:text-[#5F7000] dark:group-hover:text-[#D6FF38]">
                     {cls.name}
                   </h3>
                   {cls.objetivos && (

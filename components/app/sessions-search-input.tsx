@@ -39,7 +39,7 @@ export function SessionsSearchInput({
     <div className="relative">
       <Search
         className={`pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 transition-colors ${
-          isPending ? "text-brand/60 animate-pulse" : "text-foreground/40"
+          isPending ? "text-brand/60 animate-pulse" : "text-foreground/60"
         }`}
         strokeWidth={1.6}
       />
@@ -48,7 +48,7 @@ export function SessionsSearchInput({
         placeholder={tx("buscarPorTituloObjetivo")}
         defaultValue={defaultValue}
         onChange={handleChange}
-        className="h-10 w-full rounded-md border border-foreground/20 bg-transparent pl-9 pr-4 text-[13px] text-foreground placeholder:text-foreground/40 transition-colors focus:border-brand/60 focus:outline-none"
+        className="h-10 w-full rounded-md border border-foreground/20 bg-transparent pl-9 pr-4 text-[13px] text-foreground placeholder:text-foreground/60 transition-colors focus:border-brand/60 focus:outline-none"
       />
     </div>
   );

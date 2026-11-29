@@ -273,7 +273,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                 key={label}
                 className="rounded-[22px] border border-white/12 bg-white/8 p-3 backdrop-blur-sm"
               >
-                <div className="flex items-center justify-between gap-2 text-white/52">
+                <div className="flex items-center justify-between gap-2 text-white/60">
                   <span className="text-[10px] font-black uppercase">
                     {label}
                   </span>
@@ -297,7 +297,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={tx("buscarPorNombreNotas")}
-                className="tp-field h-11 w-full rounded-full pl-9 pr-4 text-[13px] font-medium placeholder:text-foreground/35"
+                className="tp-field h-11 w-full rounded-full pl-9 pr-4 text-[13px] font-medium placeholder:text-foreground/60"
               />
             </div>
             {edit.mode === "idle" && (
@@ -329,7 +329,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                   <h2 className="mt-1 text-2xl font-black text-foreground">
                     {edit.mode === "create" ? "Nuevo lugar" : "Editar lugar"}
                   </h2>
-                  <p className="mt-1 max-w-2xl text-sm font-medium text-foreground/58">
+                  <p className="mt-1 max-w-2xl text-sm font-medium text-foreground/60">
                     {tx("usaLaDescripcionComo")}
                   </p>
                 </div>
@@ -350,7 +350,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="name"
-                    className="block text-[12px] font-black uppercase text-foreground/58"
+                    className="block text-[12px] font-black uppercase text-foreground/60"
                   >
                     {tx("nombreVisible")}
                   </label>
@@ -369,7 +369,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="description"
-                    className="block text-[12px] font-black uppercase text-foreground/58"
+                    className="block text-[12px] font-black uppercase text-foreground/60"
                   >
                     {tx("fichaOperativa")}
                   </label>
@@ -426,7 +426,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
               <p className="mt-5 text-lg font-black text-foreground">
                 {tx("aunNoHasCreado")}
               </p>
-              <p className="mx-auto mt-2 max-w-md text-sm font-medium text-foreground/58">
+              <p className="mx-auto mt-2 max-w-md text-sm font-medium text-foreground/60">
                 {tx("creaLasPistasCanchas")}
               </p>
               <button
@@ -443,7 +443,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
               <p className="text-sm font-black text-foreground">
                 {tx("noHayResultados")}
               </p>
-              <p className="mt-1 text-sm text-foreground/55">
+              <p className="mt-1 text-sm text-foreground/60">
                 {tx("pruebaConOtroNombre")}
               </p>
             </div>
@@ -513,7 +513,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
 
                       <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-foreground/10 pt-4">
                         <div>
-                          <dt className="text-[10px] font-black uppercase text-foreground/38">
+                          <dt className="text-[10px] font-black uppercase text-foreground/60">
                             {tx("sesiones")}
                           </dt>
                           <dd className="mt-1 text-lg font-black tabular-nums text-foreground">
@@ -521,7 +521,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-[10px] font-black uppercase text-foreground/38">
+                          <dt className="text-[10px] font-black uppercase text-foreground/60">
                             {tx("prox")}
                           </dt>
                           <dd className="mt-1 text-lg font-black tabular-nums text-brand">
@@ -529,7 +529,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-[10px] font-black uppercase text-foreground/38">
+                          <dt className="text-[10px] font-black uppercase text-foreground/60">
                             {tx("carga")}
                           </dt>
                           <dd className="mt-1 truncate text-lg font-black tabular-nums text-foreground">
@@ -621,7 +621,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                     key={label}
                     className="rounded-[20px] border border-foreground/10 bg-background p-3"
                   >
-                    <div className="flex items-center justify-between gap-2 text-foreground/42">
+                    <div className="flex items-center justify-between gap-2 text-foreground/60">
                       <span className="text-[10px] font-black uppercase">
                         {label}
                       </span>
@@ -635,7 +635,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
               </div>
 
               <div>
-                <h3 className="text-[12px] font-black uppercase text-foreground/48">
+                <h3 className="text-[12px] font-black uppercase text-foreground/60">
                   {tx("fichaOperativa")}
                 </h3>
                 <p className="mt-2 whitespace-pre-line rounded-[22px] border border-foreground/10 bg-background px-4 py-3 text-sm font-medium leading-6 text-foreground/68">
@@ -666,7 +666,7 @@ export function PlacesClient({ initialPlaces }: PlacesClientProps) {
                     key={item.label}
                     className="grid grid-cols-[112px_1fr] gap-3 py-3 text-sm"
                   >
-                    <dt className="font-bold text-foreground/48">
+                    <dt className="font-bold text-foreground/60">
                       {term(item.label)}
                     </dt>
                     <dd className="text-right font-semibold text-foreground">

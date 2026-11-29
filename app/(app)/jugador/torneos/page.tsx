@@ -32,12 +32,12 @@ function TournamentList({
           >
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-foreground">{t.name}</p>
-              <p className="text-xs text-foreground/55">
+              <p className="text-xs text-foreground/60">
                 {dates(t)}
                 {t.category ? ` · ${t.category}` : ""}
               </p>
             </div>
-            <ChevronRight className="size-4 shrink-0 text-foreground/35" />
+            <ChevronRight className="size-4 shrink-0 text-foreground/60" />
           </Link>
         </li>
       ))}
@@ -79,7 +79,7 @@ export default async function JugadorTorneosPage() {
 
         {data.registered.length === 0 ? (
           <div className="tp-panel flex flex-col items-center gap-3 border-dashed py-12 text-center">
-            <Trophy className="size-8 text-foreground/30" />
+            <Trophy className="size-8 text-foreground/60" />
             <p className="max-w-sm text-sm leading-6 text-foreground/60">
               No has sido inscrito en ningún torneo organizado con la
               plataforma Ten Planner.
@@ -90,7 +90,7 @@ export default async function JugadorTorneosPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-black">Próximos</h2>
               {upcoming.length === 0 ? (
-                <p className="text-sm text-foreground/55">
+                <p className="text-sm text-foreground/60">
                   No tienes torneos por jugar.
                 </p>
               ) : (
@@ -100,7 +100,7 @@ export default async function JugadorTorneosPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-black">Jugados</h2>
               {played.length === 0 ? (
-                <p className="text-sm text-foreground/55">
+                <p className="text-sm text-foreground/60">
                   Aún no has jugado ningún torneo.
                 </p>
               ) : (
@@ -119,7 +119,7 @@ export default async function JugadorTorneosPage() {
                 : "Torneos de tu club con inscripción abierta. Indica tu fecha de nacimiento en tu perfil para ver solo los de tu categoría."}
             </p>
             {data.open.length === 0 ? (
-              <p className="text-sm text-foreground/55">
+              <p className="text-sm text-foreground/60">
                 Ahora mismo no hay torneos abiertos en tu club.
               </p>
             ) : (

@@ -440,7 +440,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                     <p className="font-heading text-2xl leading-none text-[#D6FF38]">
                       {totalRows}
                     </p>
-                    <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/45">
+                    <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/60">
                       {tx("visibles")}
                     </p>
                   </div>
@@ -513,13 +513,13 @@ export default async function ClassesPage({ searchParams }: PageProps) {
           draftRows.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-[#050505]/18 bg-white/60 px-6 py-20 text-center dark:border-white/15 dark:bg-white/[0.04]">
               <div className="flex size-14 items-center justify-center rounded-lg border border-[#D6FF38]/40 bg-[#D6FF38]/20">
-                <FileText className="size-6 text-[#6D7F00] dark:text-[#D6FF38]" />
+                <FileText className="size-6 text-[#5F7000] dark:text-[#D6FF38]" />
               </div>
               <div>
-                <p className="text-base font-semibold text-foreground/40">
+                <p className="text-base font-semibold text-foreground/60">
                   {tx("sinBorradores")}
                 </p>
-                <p className="text-sm text-foreground/30 mt-1">
+                <p className="text-sm text-foreground/60 mt-1">
                   {tx("lasClasesQueGuardes")}
                 </p>
               </div>
@@ -539,14 +539,14 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                     key={draft.id}
                     className="flex items-center gap-3 rounded-lg border border-[#050505]/10 bg-white/70 px-4 py-3 shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
                   >
-                    <span className="font-sans text-[9px] tabular-nums text-foreground/30 shrink-0">
+                    <span className="font-sans text-[9px] tabular-nums text-foreground/60 shrink-0">
                       {(i + 1).toString().padStart(2, "0")}
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-[14px] font-heading text-foreground truncate">
                         {name}
                       </p>
-                      <p className="text-[11px] text-foreground/45 mt-0.5 tabular-nums">
+                      <p className="text-[11px] text-foreground/60 mt-0.5 tabular-nums">
                         {new Intl.DateTimeFormat(intlLocale, {
                           dateStyle: "medium",
                           timeStyle: "short",
@@ -600,7 +600,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                   {tx("buscar")}
                 </label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground/60" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                   <input
                     id="q"
                     name="q"
@@ -671,7 +671,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5">
                   {tx("aspecto")}{" "}
-                  <span className="normal-case tracking-normal text-muted-foreground/70">
+                  <span className="normal-case tracking-normal text-muted-foreground">
                     {tx("varios")}
                   </span>
                 </label>
@@ -715,7 +715,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5">
                   {tx("golpe")}{" "}
-                  <span className="normal-case tracking-normal text-muted-foreground/70">
+                  <span className="normal-case tracking-normal text-muted-foreground">
                     {tx("varios")}
                   </span>
                 </label>
@@ -757,7 +757,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
               <div>
                 <label className="block text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-1.5">
                   {tx("autoria")}{" "}
-                  <span className="normal-case tracking-normal text-muted-foreground/70">
+                  <span className="normal-case tracking-normal text-muted-foreground">
                     {tx("varios")}
                   </span>
                 </label>
@@ -806,7 +806,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
 
             {/* Orden */}
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/40">
+              <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/60">
                 {tx("ordenarPor")}
               </span>
               {CLASS_SORTS.map((s) => {
@@ -818,7 +818,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                     className={`whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-sans font-semibold tracking-[0.08em] transition-colors ${
                       isActive
                         ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-                        : "border-foreground/15 text-foreground/55 hover:border-foreground/30 hover:text-foreground"
+                        : "border-foreground/15 text-foreground/60 hover:border-foreground/30 hover:text-foreground"
                     }`}
                   >
                     {term(SORT_LABELS[s])}
@@ -829,7 +829,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
 
             {user && rows.length > 0 && activeTab !== "drafts" ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+                <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
                   {tx("v1ClaseV2", { v1: totalRows, v2: totalRows !== 1 ? "s" : "" })}
                 </p>
                 <SaveSearchToListButton
@@ -846,7 +846,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
                 <p className="text-[15px] font-medium text-foreground mb-2">
                   {tx("noHayClasesQue")}
                 </p>
-                <p className="text-[13px] text-foreground/55 max-w-md mx-auto">
+                <p className="text-[13px] text-foreground/60 max-w-md mx-auto">
                   {tx("pruebaAQuitarAlgun")}
                 </p>
                 {user && (

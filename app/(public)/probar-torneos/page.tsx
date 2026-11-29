@@ -98,7 +98,7 @@ export default async function ProbarTorneosPage({
                           })
                         : t("list.entries", { count: r.spotsTaken })}
                     </span>
-                    <ChevronRight className="size-4 text-foreground/40 transition group-hover:translate-x-0.5" />
+                    <ChevronRight className="size-4 text-foreground/60 transition group-hover:translate-x-0.5" />
                   </div>
                 </Link>
               </li>

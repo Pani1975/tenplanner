@@ -13,7 +13,7 @@ function Part({ part }: { part: ViewPart }) {
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {part.items.map((item) => (
             <div key={item.label}>
-              <dt className="text-[11px] font-black uppercase text-foreground/55">
+              <dt className="text-[11px] font-black uppercase text-foreground/60">
                 {item.label}
               </dt>
               <dd className="font-heading text-2xl font-black tabular-nums text-foreground">
@@ -32,7 +32,7 @@ function Part({ part }: { part: ViewPart }) {
       return (
         <div>
           {part.title && (
-            <p className="mb-1.5 text-[11px] font-black uppercase text-foreground/55">
+            <p className="mb-1.5 text-[11px] font-black uppercase text-foreground/60">
               {part.title}
             </p>
           )}
@@ -69,14 +69,14 @@ function Part({ part }: { part: ViewPart }) {
       return (
         <div>
           {part.title && (
-            <p className="mb-1.5 text-[11px] font-black uppercase text-foreground/55">
+            <p className="mb-1.5 text-[11px] font-black uppercase text-foreground/60">
               {part.title}
             </p>
           )}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[420px] text-sm">
               <thead>
-                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/55">
+                <tr className="border-b border-border text-left text-[11px] font-black uppercase text-foreground/60">
                   {part.columns.map((c) => (
                     <th
                       key={c.label}

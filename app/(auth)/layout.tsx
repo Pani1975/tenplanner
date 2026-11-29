@@ -85,7 +85,7 @@ export default async function AuthLayout({
               <div className="relative w-full max-w-md">{children}</div>
             </main>
   
-            <footer className="px-4 pb-6 text-center text-xs font-medium text-[#050505]/46 dark:text-white/40">
+            <footer className="px-4 pb-6 text-center text-xs font-medium text-[#050505]/46 dark:text-white/60">
               {t("termsBefore")}{" "}
               <Link
                 href="/terminos"

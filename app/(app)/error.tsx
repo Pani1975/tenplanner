@@ -28,7 +28,7 @@ export default function AppError({
           {tx("haOcurridoUnError")}
         </p>
         {error.digest && (
-          <p className="text-muted-foreground/50 text-xs font-mono">
+          <p className="text-muted-foreground text-xs font-mono">
             {tx("referenciaV1", { v1: error.digest })}
           </p>
         )}

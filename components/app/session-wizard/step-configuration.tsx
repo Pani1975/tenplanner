@@ -67,7 +67,7 @@ function SessionPreview({ state }: { state: WizardState }) {
           <p
             className={cn(
               "font-heading text-xl font-semibold leading-snug",
-              hasTitle ? "text-foreground" : "text-muted-foreground/30 italic"
+              hasTitle ? "text-foreground" : "text-muted-foreground italic"
             )}
           >
             {hasTitle ? state.title : tx("tituloDeLaSesion")}

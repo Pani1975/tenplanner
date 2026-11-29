@@ -26,7 +26,7 @@ function Stat({ label, value }: { label: string; value: string | null }) {
   if (!value) return null;
   return (
     <div className="rounded-lg border border-[#050505]/10 bg-white p-3 dark:border-white/10 dark:bg-white/[0.045]">
-      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/50">
+      <dt className="text-[11px] font-bold uppercase tracking-wide text-foreground/60">
         {label}
       </dt>
       <dd className="mt-0.5 text-sm font-semibold text-foreground">{value}</dd>
@@ -73,7 +73,7 @@ export default async function PublicPlayerPage({ params }: Props) {
             {p.clubName && (
               <p className="text-sm font-semibold text-white/65">
                 Club: {p.clubName}{" "}
-                <span className="text-white/45">(indicado por el jugador)</span>
+                <span className="text-white/60">(indicado por el jugador)</span>
               </p>
             )}
           </div>
@@ -108,7 +108,7 @@ export default async function PublicPlayerPage({ params }: Props) {
                     <p className="truncate text-sm font-semibold">
                       {m.tournamentName ?? MATCH_TYPE_LABELS[m.matchType]}
                     </p>
-                    <p className="text-xs text-foreground/55">
+                    <p className="text-xs text-foreground/60">
                       {[
                         m.tournamentName ? MATCH_TYPE_LABELS[m.matchType] : null,
                         m.round,
@@ -147,7 +147,7 @@ export default async function PublicPlayerPage({ params }: Props) {
           )}
         </section>
 
-        <p className="text-center text-xs text-foreground/50">
+        <p className="text-center text-xs text-foreground/60">
           Perfil creado con{" "}
           <Link href="/" className="font-semibold underline">
             Ten Planner

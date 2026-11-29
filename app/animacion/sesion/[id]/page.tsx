@@ -48,7 +48,7 @@ export default async function SharedSessionAnimationPage({
           kindLabel="Animación de la sesión"
         />
       </div>
-      <p className="mt-4 text-center text-xs text-white/45">
+      <p className="mt-4 text-center text-xs text-white/60">
         {tx("hechoCon")}{" "}
         <Link href="/" className="font-semibold text-[#D6FF38] hover:underline">
           {tx("tenplanner")}

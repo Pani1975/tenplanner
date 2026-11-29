@@ -13,7 +13,7 @@ export const adminTableShellClass =
   "overflow-hidden rounded-[28px] border border-foreground/10 bg-card/90 shadow-[0_14px_45px_color-mix(in_oklab,var(--foreground)_4%,transparent)] dark:bg-card/82 dark:shadow-none";
 
 export const adminInputClass =
-  "h-10 rounded-full border border-foreground/12 bg-card/88 px-3 text-sm text-foreground placeholder:text-foreground/38 shadow-none outline-none transition-colors focus:border-brand/80 focus:ring-3 focus:ring-brand/18 dark:bg-background/70";
+  "h-10 rounded-full border border-foreground/12 bg-card/88 px-3 text-sm text-foreground placeholder:text-foreground/60 shadow-none outline-none transition-colors focus:border-brand/80 focus:ring-3 focus:ring-brand/18 dark:bg-background/70";
 
 export const adminActionClass =
   "inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-foreground/12 bg-card px-3.5 text-xs font-bold text-foreground/72 transition-colors hover:border-brand/70 hover:bg-brand hover:text-brand-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-brand/30";
@@ -108,7 +108,7 @@ export function AdminPanelHeader({
             {title}
           </h2>
           {description && (
-            <p className="mt-0.5 text-xs leading-5 text-foreground/52">
+            <p className="mt-0.5 text-xs leading-5 text-foreground/60">
               {description}
             </p>
           )}
@@ -139,7 +139,7 @@ export function AdminMetricCard({
   const content = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/42">
+        <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/60">
           {label}
         </p>
         {Icon && <Icon className="size-4 shrink-0 text-brand" />}
@@ -152,7 +152,7 @@ export function AdminMetricCard({
       >
         {value}
       </p>
-      {detail && <p className="mt-2 text-xs text-foreground/48">{detail}</p>}
+      {detail && <p className="mt-2 text-xs text-foreground/60">{detail}</p>}
     </>
   );
 

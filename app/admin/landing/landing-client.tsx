@@ -129,7 +129,7 @@ export function AdminLandingClient({ fields }: { fields: Field[] }) {
               {GROUPS.map((group) => (
                 <section key={group} className="flex flex-col gap-3">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/45">
+                    <h2 className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
                       {group}
                     </h2>
                   </div>

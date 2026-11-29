@@ -96,7 +96,7 @@ export default async function FamilyInvitePage({
 
       {!user && (
         <div className="mt-6 space-y-3">
-          <p className="text-xs font-bold uppercase text-foreground/50">
+          <p className="text-xs font-bold uppercase text-foreground/60">
             {tx("entraOCreaTu", { v1: g.email ? tx("withEmailSuffix", { email: g.email }) : "" })}</p>
           <div className="flex gap-2">
             <Link
@@ -112,7 +112,7 @@ export default async function FamilyInvitePage({
               {tx("crearCuenta")}
             </Link>
           </div>
-          <p className="text-xs leading-5 text-foreground/55">
+          <p className="text-xs leading-5 text-foreground/60">
             {tx("siCreasLaCuenta")}
           </p>
         </div>

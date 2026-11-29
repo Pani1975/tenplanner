@@ -44,7 +44,7 @@ export default async function FamilyReportsPage({
               basePath="/mi-familia/informes"
             />
             <div className="tp-panel flex flex-col items-center gap-3 border-dashed py-16 text-center">
-              <FileText className="size-8 text-foreground/30" />
+              <FileText className="size-8 text-foreground/60" />
               <p className="max-w-sm text-sm leading-6 text-foreground/60">
                 {tx("todaviaNoHayInformes", { v1: player.name })}</p>
             </div>

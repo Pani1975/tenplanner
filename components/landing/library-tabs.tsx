@@ -177,12 +177,12 @@ export function LibrarySection({
   return (
     <section className="bg-[#050505] px-5 py-24 text-white lg:py-32">
       <div className="mx-auto max-w-[1100px]">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.25em] text-white/45">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.25em] text-white/60">
           {t("eyebrow")}
         </p>
         <h2 className="mt-6 font-heading text-[clamp(2.5rem,4.4vw,4.25rem)] font-bold leading-[0.95]">
           {t("title1")}
-          <span className="block font-heading font-light italic text-white/45">
+          <span className="block font-heading font-light italic text-white/60">
             {t("title2")}
           </span>
         </h2>

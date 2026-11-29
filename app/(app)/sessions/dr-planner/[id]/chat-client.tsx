@@ -442,7 +442,7 @@ function ReasoningBubble({
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55 hover:text-foreground transition-colors"
+          className="flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60 hover:text-foreground transition-colors"
         >
           {streaming ? (
             <>
@@ -545,7 +545,7 @@ function ExerciseCard({
       />
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+          <span className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
             {cat.code} · {term(cat.label)}
           </span>
           {exercise.isAiGenerated && (
@@ -571,12 +571,12 @@ function ExerciseCard({
         {exercise.name}
       </h3>
       {exercise.description && (
-        <p className="text-[12px] text-foreground/55 leading-relaxed line-clamp-2">
+        <p className="text-[12px] text-foreground/60 leading-relaxed line-clamp-2">
           {exercise.description}
         </p>
       )}
       <div className="flex items-center justify-between pt-1 border-t border-foreground/10">
-        <div className="flex items-center gap-3 text-[11px] text-foreground/55 tabular-nums">
+        <div className="flex items-center gap-3 text-[11px] text-foreground/60 tabular-nums">
           <span className="flex items-center gap-1">
             <Clock className="size-3" strokeWidth={1.6} />
             {exercise.durationMinutes}′
@@ -601,7 +601,7 @@ function ExerciseCard({
             e.stopPropagation();
             onModify(exercise);
           }}
-          className="flex items-center gap-1 text-[10px] tracking-[0.18em] uppercase text-foreground/50 hover:text-brand transition-colors"
+          className="flex items-center gap-1 text-[10px] tracking-[0.18em] uppercase text-foreground/60 hover:text-brand transition-colors"
         >
           {tx("modificar")}
         </button>
@@ -674,7 +674,7 @@ function ExerciseToolCard({
       <span className="font-heading italic text-[14px] text-foreground">
         {r.name}
       </span>
-      <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/50">
+      <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
         {tx("guardado")}
       </span>
       <span className="ml-auto font-sans text-[9px] uppercase tracking-[0.22em] text-brand shrink-0 flex items-center gap-1">
@@ -730,14 +730,14 @@ function SessionCreatedCard({
         <CalendarCheck className="size-4 text-brand" strokeWidth={1.6} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("sesionCreada")}
         </p>
         <p className="font-heading italic text-[14px] text-foreground truncate">
           {r.title}
         </p>
         {r.totalDuration ? (
-          <p className="font-sans text-[10px] tabular-nums text-foreground/50">
+          <p className="font-sans text-[10px] tabular-nums text-foreground/60">
             {r.totalDuration}′
           </p>
         ) : null}
@@ -774,7 +774,7 @@ function QuestionForm({
     >
       {preguntas.map((p) => (
         <div key={p.id} className="space-y-1.5">
-          <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+          <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
             {term(p.label)}
           </label>
           {p.tipo === "select" && p.opciones ? (
@@ -803,7 +803,7 @@ function QuestionForm({
               placeholder={p.placeholder ?? ""}
               required
               min={p.tipo === "numero" ? 1 : undefined}
-              className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/30"
+              className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/60"
             />
           )}
         </div>
@@ -848,7 +848,7 @@ function StudentPickerCard({
           className="size-3.5 text-brand shrink-0"
           strokeWidth={1.6}
         />
-        <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+        <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("seleccionConfirmada")}
         </span>
       </div>
@@ -899,7 +899,7 @@ function StudentPickerCard({
 
   return (
     <div className="ml-2 sm:ml-10 mt-2 border border-foreground/15 p-4 max-w-sm space-y-3 bg-foreground/[0.02]">
-      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
         {r.pregunta ?? tx("paraQuienEsEsta")}
       </p>
       <div className="space-y-1">
@@ -933,7 +933,7 @@ function StudentPickerCard({
                 <p className="text-[14px] text-foreground truncate">{s.name}</p>
               </div>
               {s.playerLevel && (
-                <span className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55 shrink-0">
+                <span className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 shrink-0">
                   {LEVEL_CODE[s.playerLevel] ?? "—"} ·{" "}
                   {LEVEL_LABEL[s.playerLevel] ?? s.playerLevel}
                 </span>
@@ -988,7 +988,7 @@ function CrearAlumnoCard({
         <UserPlus className="size-4 text-brand" strokeWidth={1.6} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("alumnoCreado")}
         </p>
         <p className="font-heading italic text-[14px] text-foreground truncate">
@@ -1038,7 +1038,7 @@ function ConfigurarSesionMetaCard({
           className="size-3.5 text-brand shrink-0"
           strokeWidth={1.6}
         />
-        <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+        <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("configuracionConfirmada")}
         </span>
       </div>
@@ -1065,7 +1065,7 @@ function ConfigurarSesionMetaCard({
       </p>
 
       <div className="space-y-1.5">
-        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("objetivo")}
         </label>
         <textarea
@@ -1073,12 +1073,12 @@ function ConfigurarSesionMetaCard({
           onChange={(e) => setObjective(e.target.value)}
           rows={2}
           placeholder={tx("ejMejorarLaVolea")}
-          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors resize-none placeholder:text-foreground/30"
+          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors resize-none placeholder:text-foreground/60"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55 flex items-center gap-1.5">
+        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 flex items-center gap-1.5">
           <Flame className="size-3" strokeWidth={1.6} />{" "}{tx("intensidad")}
         </label>
         <div className="flex">
@@ -1091,7 +1091,7 @@ function ConfigurarSesionMetaCard({
                 "flex-1 font-sans text-[11px] tabular-nums font-semibold py-2 border transition-all -ml-px first:ml-0",
                 intensity === n
                   ? "bg-brand text-brand-foreground border-brand z-10"
-                  : "bg-transparent border-foreground/20 text-foreground/55 hover:border-foreground/50"
+                  : "bg-transparent border-foreground/20 text-foreground/60 hover:border-foreground/50"
               )}
             >
               {n}
@@ -1101,7 +1101,7 @@ function ConfigurarSesionMetaCard({
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55 flex items-center gap-1.5">
+        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 flex items-center gap-1.5">
           <MapPin className="size-3" strokeWidth={1.6} />{" "}{tx("ubicacion")}
         </label>
         <input
@@ -1109,12 +1109,12 @@ function ConfigurarSesionMetaCard({
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           placeholder={tx("ejPista3Club")}
-          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/30"
+          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/60"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55 flex items-center gap-1.5">
+        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 flex items-center gap-1.5">
           <Tag className="size-3" strokeWidth={1.6} />{" "}{tx("etiquetas")}
         </label>
         <input
@@ -1122,12 +1122,12 @@ function ConfigurarSesionMetaCard({
           value={tagsInput}
           onChange={(e) => setTagsInput(e.target.value)}
           placeholder={tx("tecnicaVoleaAvanzado")}
-          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/30"
+          className="w-full text-[13px] bg-transparent border-0 border-b border-foreground/20 px-0 py-1.5 focus:outline-none focus:border-brand transition-colors placeholder:text-foreground/60"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+        <label className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("fechaYHora")}
         </label>
         <input
@@ -1220,14 +1220,14 @@ function BuscarContextoCard({
               key={item.id}
               className="flex items-center gap-3 py-2 border-b border-foreground/5 last:border-0"
             >
-              <span className="font-sans text-[9px] tabular-nums tracking-[0.18em] text-foreground/40 w-4">
+              <span className="font-sans text-[9px] tabular-nums tracking-[0.18em] text-foreground/60 w-4">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               {iconForTipo(r.tipo)}
               <div className="flex-1 min-w-0">
                 <p className="text-[12px] text-foreground truncate">{name}</p>
                 {subtitle && (
-                  <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/45 truncate">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 truncate">
                     {subtitle}
                   </p>
                 )}
@@ -1303,7 +1303,7 @@ function AnalizarAlumnoCard({
           <p className="font-heading italic text-[15px] text-foreground">
             {student.name}
           </p>
-          <div className="flex items-center gap-3 font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50 mt-0.5">
+          <div className="flex items-center gap-3 font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 mt-0.5">
             {student.playerLevel && (
               <span>
                 {LEVEL_CODE[student.playerLevel] ?? "—"} ·{" "}
@@ -1332,7 +1332,7 @@ function AnalizarAlumnoCard({
         <p className="font-heading text-3xl tabular-nums text-foreground leading-none">
           {totalSessions}
         </p>
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("sesiones2")}
           <br />
           {tx("registradas")}
@@ -1341,7 +1341,7 @@ function AnalizarAlumnoCard({
 
       {recentSessions.length > 0 && (
         <div className="space-y-1">
-          <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50 mb-1.5">
+          <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 mb-1.5">
             {tx("ultimasSesiones")}
           </p>
           {recentSessions.slice(0, 4).map((s) => (
@@ -1349,14 +1349,14 @@ function AnalizarAlumnoCard({
               key={s.id}
               className="flex items-center gap-3 px-0 py-2 border-b border-foreground/5 last:border-0"
             >
-              <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/40 w-4">
+              <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 w-4">
                 {String(recentSessions.indexOf(s) + 1).padStart(2, "0")}
               </span>
               <div className="flex-1 min-w-0">
                 <p className="text-[12px] text-foreground truncate">
                   {s.title}
                 </p>
-                <p className="text-[10px] text-foreground/50 tabular-nums">
+                <p className="text-[10px] text-foreground/60 tabular-nums">
                   {new Date(s.scheduledAt).toLocaleDateString(intlLocale)} ·{" "}
                   {s.durationMinutes}′
                 </p>
@@ -1425,7 +1425,7 @@ function SesionesSimilaresCard({
 
   return (
     <div className="ml-2 sm:ml-10 mt-2 space-y-2">
-      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/55">
+      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
         <span className="tabular-nums text-brand">
           {String(r.sesiones.length).padStart(2, "0")}
         </span>{" "}
@@ -1442,14 +1442,14 @@ function SesionesSimilaresCard({
               href={`/sessions/${s.id}`}
               className="grid grid-cols-[auto_1fr_auto] items-center gap-4 py-3 hover:bg-foreground/[0.02] transition-colors group"
             >
-              <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/40 w-6">
+              <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 w-6">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
                 <p className="font-heading italic text-[14px] text-foreground truncate group-hover:text-brand transition-colors">
                   {s.title}
                 </p>
-                <div className="flex items-center gap-2 font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/50 mt-0.5">
+                <div className="flex items-center gap-2 font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 mt-0.5">
                   <span>
                     {new Date(s.scheduledAt).toLocaleDateString(intlLocale)}
                   </span>
@@ -1470,12 +1470,12 @@ function SesionesSimilaresCard({
                   )}
                 </div>
                 {s.objective && (
-                  <p className="text-[11px] text-foreground/50 mt-0.5 truncate italic">
+                  <p className="text-[11px] text-foreground/60 mt-0.5 truncate italic">
                     {s.objective}
                   </p>
                 )}
                 {s.tags && s.tags.length > 0 && (
-                  <div className="flex gap-2 mt-1 font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50">
+                  <div className="flex gap-2 mt-1 font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
                     {s.tags.slice(0, 3).map((tag) => (
                       <span key={tag}>· {tag}</span>
                     ))}
@@ -1483,7 +1483,7 @@ function SesionesSimilaresCard({
                 )}
               </div>
               <ChevronRight
-                className="size-3 text-foreground/40 group-hover:text-brand transition-colors shrink-0"
+                className="size-3 text-foreground/60 group-hover:text-brand transition-colors shrink-0"
                 strokeWidth={1.6}
               />
             </Link>
@@ -1526,7 +1526,7 @@ function MentionPopover({
   return (
     <div className="absolute bottom-full left-0 right-0 mb-2 z-50 bg-background border border-foreground/20 overflow-hidden max-h-[280px] overflow-y-auto">
       {loading && (
-        <div className="flex items-center gap-2 px-3 py-3 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+        <div className="flex items-center gap-2 px-3 py-3 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
           <Loader2
             className="size-3 animate-spin text-brand"
             strokeWidth={1.6}
@@ -1535,7 +1535,7 @@ function MentionPopover({
         </div>
       )}
       {!loading && !hasResults && (
-        <div className="px-3 py-3 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+        <div className="px-3 py-3 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("sinResultadosParaV1", { v1: query })}</div>
       )}
       {!loading && hasResults && (
@@ -1552,14 +1552,14 @@ function MentionPopover({
                   className="w-full flex items-center gap-3 px-3 py-2 hover:bg-foreground/[0.04] transition-colors text-left border-b border-foreground/5 last:border-0"
                 >
                   <Dumbbell
-                    className="size-3 text-foreground/55 shrink-0"
+                    className="size-3 text-foreground/60 shrink-0"
                     strokeWidth={1.6}
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-[12px] text-foreground truncate">
                       {r.name}
                     </p>
-                    <p className="font-sans text-[9px] uppercase tracking-[0.18em] text-foreground/50 truncate">
+                    <p className="font-sans text-[9px] uppercase tracking-[0.18em] text-foreground/60 truncate">
                       {r.category} · {r.durationMinutes}′
                     </p>
                   </div>
@@ -1579,14 +1579,14 @@ function MentionPopover({
                   className="w-full flex items-center gap-3 px-3 py-2 hover:bg-foreground/[0.04] transition-colors text-left border-b border-foreground/5 last:border-0"
                 >
                   <Calendar
-                    className="size-3 text-foreground/55 shrink-0"
+                    className="size-3 text-foreground/60 shrink-0"
                     strokeWidth={1.6}
                   />
                   <div className="flex-1 min-w-0">
                     <p className="text-[12px] text-foreground truncate">
                       {r.title}
                     </p>
-                    <p className="font-sans text-[9px] tabular-nums tracking-[0.18em] text-foreground/50 truncate">
+                    <p className="font-sans text-[9px] tabular-nums tracking-[0.18em] text-foreground/60 truncate">
                       {new Date(r.scheduledAt).toLocaleDateString(intlLocale)}
                     </p>
                   </div>
@@ -1606,7 +1606,7 @@ function MentionPopover({
                   className="w-full flex items-center gap-3 px-3 py-2 hover:bg-foreground/[0.04] transition-colors text-left border-b border-foreground/5 last:border-0"
                 >
                   <GraduationCap
-                    className="size-3 text-foreground/55 shrink-0"
+                    className="size-3 text-foreground/60 shrink-0"
                     strokeWidth={1.6}
                   />
                   <div className="flex-1 min-w-0">
@@ -1614,7 +1614,7 @@ function MentionPopover({
                       {r.name}
                     </p>
                     {r.playerLevel && (
-                      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/50 truncate">
+                      <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60 truncate">
                         {LEVEL_CODE[r.playerLevel] ?? "—"} ·{" "}
                         {LEVEL_LABEL[r.playerLevel] ?? r.playerLevel}
                       </p>
@@ -1987,13 +1987,13 @@ export function DrPlannerChat({
       <header className="grid shrink-0 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-[#050505]/10 bg-white/86 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#10100e]/86 sm:gap-4 sm:px-6 sm:py-4 md:px-10">
         <Link
           href="/sessions/dr-planner"
-          className="whitespace-nowrap rounded-full border border-[#050505]/10 px-3 py-1.5 text-[10px] font-black uppercase text-foreground/55 transition-colors hover:text-brand dark:border-white/10"
+          className="whitespace-nowrap rounded-full border border-[#050505]/10 px-3 py-1.5 text-[10px] font-black uppercase text-foreground/60 transition-colors hover:text-brand dark:border-white/10"
         >
           <span className="sm:hidden">←</span>
           <span className="hidden sm:inline">{tx("drPlanner")}</span>
         </Link>
         <div className="min-w-0 text-center">
-          <p className="hidden text-[9px] font-black uppercase text-foreground/45 sm:block">
+          <p className="hidden text-[9px] font-black uppercase text-foreground/60 sm:block">
             {tx("conversacionIa")}
           </p>
           <p className="truncate text-[14px] font-black text-foreground sm:mt-0.5 sm:text-[15px]">
@@ -2005,7 +2005,7 @@ export function DrPlannerChat({
             <button
               onClick={() => setMessages([])}
               title={tx("limpiarConversacion")}
-              className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/55 transition-colors hover:bg-muted hover:text-foreground"
+              className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/60 transition-colors hover:bg-muted hover:text-foreground"
             >
               <RotateCcw className="size-3" strokeWidth={1.6} />
               <span className="hidden sm:inline">{tx("limpiar")}</span>
@@ -2013,7 +2013,7 @@ export function DrPlannerChat({
           )}
           <button
             onClick={handleDelete}
-            className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/55 transition-colors hover:bg-destructive/10 hover:text-destructive"
+            className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/60 transition-colors hover:bg-destructive/10 hover:text-destructive"
             title={tx("eliminar")}
           >
             <Trash2 className="size-3" strokeWidth={1.6} />
@@ -2074,7 +2074,7 @@ export function DrPlannerChat({
                     "rounded-[22px] border border-[#050505]/10 bg-white px-4 py-3.5 text-left text-[12px] font-semibold text-foreground/70 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-foreground dark:border-white/10 dark:bg-[#10100e]"
                   )}
                 >
-                  <span className="font-sans text-[9px] tabular-nums tracking-[0.22em] text-foreground/35 mr-2">
+                  <span className="font-sans text-[9px] tabular-nums tracking-[0.22em] text-foreground/60 mr-2">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {s}
@@ -2310,7 +2310,7 @@ export function DrPlannerChat({
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setSelectedExercises(new Set())}
-                className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/55 transition-colors hover:bg-muted hover:text-foreground"
+                className="flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-black uppercase text-foreground/60 transition-colors hover:bg-muted hover:text-foreground"
               >
                 <X className="size-3" strokeWidth={1.6} />{" "}{tx("limpiar")}
               </button>
@@ -2348,7 +2348,7 @@ export function DrPlannerChat({
               onKeyDown={handleKeyDown}
               placeholder={tx("describeLaSesionQue")}
               rows={1}
-              className="flex-1 text-[14px] bg-transparent focus:outline-none text-foreground placeholder:text-foreground/40 resize-none max-h-32 py-0.5"
+              className="flex-1 text-[14px] bg-transparent focus:outline-none text-foreground placeholder:text-foreground/60 resize-none max-h-32 py-0.5"
             />
             {isLoading ? (
               <button
@@ -2378,7 +2378,7 @@ export function DrPlannerChat({
             )}
           </div>
           <div className="flex items-center justify-between mt-2 gap-2">
-            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40">
+            <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
               {tx("introEnviarShiftIntro")}
             </p>
             <div className="flex items-center gap-1">
@@ -2392,7 +2392,7 @@ export function DrPlannerChat({
                     "font-sans text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 border transition-colors",
                     modelMode === m.id
                       ? "border-brand text-brand bg-brand/10"
-                      : "border-foreground/15 text-foreground/40 hover:text-foreground/70 hover:border-foreground/30"
+                      : "border-foreground/15 text-foreground/60 hover:text-foreground/70 hover:border-foreground/30"
                   )}
                 >
                   {term(m.label)}

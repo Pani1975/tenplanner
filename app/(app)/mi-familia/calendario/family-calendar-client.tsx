@@ -163,7 +163,7 @@ export function FamilyCalendarClient({
             {DAYS.map((d) => (
               <div
                 key={d}
-                className="py-3 text-center text-xs font-black uppercase text-foreground/52"
+                className="py-3 text-center text-xs font-black uppercase text-foreground/60"
               >
                 {d}
               </div>

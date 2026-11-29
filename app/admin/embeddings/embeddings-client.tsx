@@ -32,12 +32,12 @@ function CoverageBar({
     <div className={cn(adminPanelClass, "p-5 sm:p-6")}>
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
             {label}
           </p>
           <p className="mt-1 font-heading text-3xl font-semibold text-foreground">
             {embedded.toLocaleString("es-ES")}
-            <span className="text-foreground/35 text-lg font-normal">
+            <span className="text-foreground/60 text-lg font-normal">
               {" "}
               / {total.toLocaleString("es-ES")}
             </span>
@@ -66,7 +66,7 @@ function CoverageBar({
         />
       </div>
       {missing > 0 && (
-        <p className="mt-2 text-xs text-foreground/45">
+        <p className="mt-2 text-xs text-foreground/60">
           {missing.toLocaleString("es-ES")} sin indexar
         </p>
       )}
@@ -138,7 +138,7 @@ export function EmbeddingsClient({ stats: initial }: { stats: Stats }) {
         <h2 className="font-heading text-base font-semibold text-foreground mb-1">
           Backfill de embeddings
         </h2>
-        <p className="text-sm text-foreground/55 mb-5">
+        <p className="text-sm text-foreground/60 mb-5">
           Indexa todo el contenido existente que aún no tiene embedding. Los
           ejercicios y sesiones nuevos se indexan automáticamente al crearlos.
           Requiere{" "}
@@ -175,7 +175,7 @@ export function EmbeddingsClient({ stats: initial }: { stats: Stats }) {
 
         {result && (
           <div className="mt-4 space-y-1 rounded-lg border border-foreground/12 bg-card/80 p-4">
-            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40 mb-2">
+            <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 mb-2">
               Resultado
             </p>
             <p className="text-sm text-foreground/80">

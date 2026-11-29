@@ -41,7 +41,7 @@ export default async function ClubObjectivesPage({ params }: PageProps) {
       <div>
         <Link
           href="/club"
-          className="inline-flex items-center gap-1 text-xs font-black uppercase text-foreground/55 hover:text-brand"
+          className="inline-flex items-center gap-1 text-xs font-black uppercase text-foreground/60 hover:text-brand"
         >
           <ChevronLeft className="size-3.5" />
           {tx("miClub")}

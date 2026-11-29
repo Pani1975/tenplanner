@@ -82,7 +82,7 @@ export function WorkModeSwitcher({
         <h2 className="text-sm font-black uppercase text-foreground">
           {tx("modoDeTrabajo")}
         </h2>
-        <p className="mt-1 text-xs text-foreground/55 leading-relaxed">
+        <p className="mt-1 text-xs text-foreground/60 leading-relaxed">
           {clubAccountClubId
             ? tx("enElModoDel")
             : tx("decideSiLoQue")}
@@ -116,20 +116,20 @@ export function WorkModeSwitcher({
       </div>
       {error && <p className="text-xs text-destructive">{error}</p>}
       {active?.kind === "admin" && (
-        <p className="text-xs text-foreground/50">
+        <p className="text-xs text-foreground/60">
           {tx("estasEn")}{" "}<strong>{tx("modoAdministrador")}</strong>: los ejercicios y clases
           que crees van a la Biblioteca pública, y los cambios en Objetivos
           cambian el catálogo que ven todos los clubes y monitores.
         </p>
       )}
       {active?.kind === "management" && (
-        <p className="text-xs text-foreground/50">
+        <p className="text-xs text-foreground/60">
           {tx("estasEn")}{" "}<strong>{tx("modoGestion")}</strong>: solo consulta. Para crear
           ejercicios, clases o sesiones del club, cambia al modo del club.
         </p>
       )}
       {active?.kind === "club" && (
-        <p className="text-xs text-foreground/50">
+        <p className="text-xs text-foreground/60">
           {tx("ahoraMismoTrabajasEn")}{" "}<strong>{tx("modoV1", { v1: active.name })}</strong>: lo que
           crees es visible para el resto de monitores de ese club.
         </p>

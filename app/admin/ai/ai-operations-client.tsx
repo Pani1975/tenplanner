@@ -213,7 +213,7 @@ export function AdminAiOperationsClient({
           </CardHeader>
           <CardContent>
             {byDay.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-foreground/15 px-4 py-10 text-center text-sm text-foreground/45">
+              <div className="rounded-lg border border-dashed border-foreground/15 px-4 py-10 text-center text-sm text-foreground/60">
                 Aún no hay eventos de uso registrados.
               </div>
             ) : (
@@ -228,7 +228,7 @@ export function AdminAiOperationsClient({
                       key={day.day}
                       className="grid grid-cols-[4.5rem_1fr_5.5rem] items-center gap-3"
                     >
-                      <span className="font-mono text-[10px] text-foreground/40">
+                      <span className="font-mono text-[10px] text-foreground/60">
                         {new Date(day.day).toLocaleDateString("es-ES", {
                           day: "2-digit",
                           month: "short",
@@ -240,7 +240,7 @@ export function AdminAiOperationsClient({
                           style={{ width: `${width}%` }}
                         />
                       </div>
-                      <span className="text-right font-mono text-[10px] text-foreground/50">
+                      <span className="text-right font-mono text-[10px] text-foreground/60">
                         {formatTokens(day.totalTokens)}
                       </span>
                     </div>
@@ -260,7 +260,7 @@ export function AdminAiOperationsClient({
           </CardHeader>
           <CardContent className="flex flex-col gap-5">
             <div>
-              <div className="mb-2 flex items-center justify-between text-xs text-foreground/50">
+              <div className="mb-2 flex items-center justify-between text-xs text-foreground/60">
                 <span>Presupuesto mensual</span>
                 <span>
                   {formatCost(totalCostUsd)} / {formatCost(monthlyBudgetUsd)}
@@ -279,7 +279,7 @@ export function AdminAiOperationsClient({
 
             <div className="flex flex-col gap-3">
               {byModel.length === 0 ? (
-                <p className="text-sm text-foreground/45">
+                <p className="text-sm text-foreground/60">
                   Sin modelos usados todavía.
                 </p>
               ) : (
@@ -294,7 +294,7 @@ export function AdminAiOperationsClient({
                         <span className="truncate text-xs font-medium text-foreground">
                           {model.model}
                         </span>
-                        <span className="font-mono text-[10px] text-foreground/45">
+                        <span className="font-mono text-[10px] text-foreground/60">
                           {formatCost(model.estimatedCostUsd)}
                         </span>
                       </div>
@@ -346,7 +346,7 @@ export function AdminAiOperationsClient({
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-10 text-center text-foreground/40"
+                      className="py-10 text-center text-foreground/60"
                     >
                       Aún no hay usuarios para auditar.
                     </TableCell>
@@ -375,10 +375,10 @@ export function AdminAiOperationsClient({
                               <Badge variant="outline">Activo</Badge>
                             )}
                           </div>
-                          <span className="text-xs text-foreground/45">
+                          <span className="text-xs text-foreground/60">
                             {user.email}
                           </span>
-                          <span className="text-[10px] text-foreground/35">
+                          <span className="text-[10px] text-foreground/60">
                             {user.requests} peticiones ·{" "}
                             {formatTokens(user.inputTokens)} in ·{" "}
                             {formatTokens(user.outputTokens)} out

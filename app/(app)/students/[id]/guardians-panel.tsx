@@ -46,7 +46,7 @@ const STATUS: Record<GuardianItem["status"], { label: string; cls: string }> = {
     label: "Invitación caducada",
     cls: "bg-foreground/8 text-foreground/60",
   },
-  revoked: { label: "Baja", cls: "bg-foreground/8 text-foreground/50" },
+  revoked: { label: "Baja", cls: "bg-foreground/8 text-foreground/60" },
 };
 
 const selectClass =
@@ -192,7 +192,7 @@ export function GuardiansPanel({
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-black text-foreground">{g.name}</p>
                 {g.relationship && (
-                  <span className="text-[11px] font-semibold text-foreground/55">
+                  <span className="text-[11px] font-semibold text-foreground/60">
                     {g.relationship === "alumno"
                       ? "Alumno"
                       : GUARDIAN_RELATIONSHIP_LABELS[g.relationship]}
@@ -208,7 +208,7 @@ export function GuardiansPanel({
                 </span>
               </div>
               {(g.email || g.phone) && (
-                <p className="mt-1 text-xs text-foreground/55">
+                <p className="mt-1 text-xs text-foreground/60">
                   {[g.email, g.phone].filter(Boolean).join(" · ")}
                 </p>
               )}
@@ -268,7 +268,7 @@ export function GuardiansPanel({
       )}
 
       {revokedCount > 0 && (
-        <p className="text-[11px] text-foreground/45">
+        <p className="text-[11px] text-foreground/60">
           {revokedCount === 1
             ? tx("1ContactoDadoDe")
             : `${revokedCount} contactos dados de baja.`}
@@ -326,7 +326,7 @@ export function GuardiansPanel({
               />
             </div>
           </div>
-          <p className="text-[11px] leading-5 text-foreground/50">
+          <p className="text-[11px] leading-5 text-foreground/60">
             {tx("siIndicasElEmail")}
           </p>
           <div className="flex flex-wrap gap-2">

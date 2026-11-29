@@ -438,7 +438,7 @@ export default async function MontarSessionPage({ searchParams }: PageProps) {
                       {s.status === "completed" && ` · ${MONTAR.completed}`}
                     </span>
                   </span>
-                  <ChevronRight className="size-4 shrink-0 text-foreground/30" />
+                  <ChevronRight className="size-4 shrink-0 text-foreground/60" />
                 </Link>
               ))}
             </>
@@ -460,7 +460,7 @@ export default async function MontarSessionPage({ searchParams }: PageProps) {
                 <span className="min-w-0 flex-1 text-sm font-bold text-foreground first-letter:uppercase">
                   {WHEN(intlLocale).format(d)}
                 </span>
-                <ChevronRight className="size-4 shrink-0 text-foreground/30" />
+                <ChevronRight className="size-4 shrink-0 text-foreground/60" />
               </Link>
             ))}
           </section>

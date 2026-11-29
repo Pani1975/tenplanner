@@ -563,7 +563,7 @@ export function ExerciseDetailClient({
                 </span>
                 {exercise.location && (
                   <>
-                    <span className="text-xs text-white/35">·</span>
+                    <span className="text-xs text-white/60">·</span>
                     <span className="text-xs text-white/66">
                       {term(LOCATION_LABELS[exercise.location])}
                     </span>
@@ -571,7 +571,7 @@ export function ExerciseDetailClient({
                 )}
                 {exercise.isGlobal && (
                   <>
-                    <span className="text-xs text-white/35">·</span>
+                    <span className="text-xs text-white/60">·</span>
                     <span className="inline-flex items-center gap-1 text-xs text-[#D6FF38]">
                       <BookMarked className="size-3" />
                       {term(autoriaLabel(exercise.autoria))}
@@ -580,7 +580,7 @@ export function ExerciseDetailClient({
                 )}
                 {false && exercise.intensity && (
                   <>
-                    <span className="text-xs text-white/35">·</span>
+                    <span className="text-xs text-white/60">·</span>
                     <span className="text-xs text-white/66">
                       {tx("intensidadV15", { v1: exercise.intensity ?? "" })}</span>
                   </>

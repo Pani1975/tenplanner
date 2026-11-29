@@ -51,7 +51,7 @@ export function GroupCreateForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5">
-        <label className="text-[11px] font-black uppercase text-foreground/45">
+        <label className="text-[11px] font-black uppercase text-foreground/60">
           {tx("nombre")}{" "}<span className="text-brand">*</span>
         </label>
         <input
@@ -60,13 +60,13 @@ export function GroupCreateForm() {
           placeholder={tx("ejGrupoMartesTarde")}
           maxLength={255}
           required
-          className="tp-field h-11 w-full px-4 text-sm font-medium placeholder:text-foreground/30"
+          className="tp-field h-11 w-full px-4 text-sm font-medium placeholder:text-foreground/60"
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-[11px] font-black uppercase text-foreground/45">
+        <label className="text-[11px] font-black uppercase text-foreground/60">
           {tx("descripcion")}{" "}
-          <span className="text-foreground/25 normal-case font-normal">
+          <span className="text-foreground/60 normal-case font-normal">
             {tx("opcional")}
           </span>
         </label>
@@ -75,14 +75,14 @@ export function GroupCreateForm() {
           onChange={(e) => setDescription(e.target.value)}
           placeholder={tx("nivelHorarioPista")}
           maxLength={255}
-          className="tp-field h-11 w-full px-4 text-sm font-medium placeholder:text-foreground/30"
+          className="tp-field h-11 w-full px-4 text-sm font-medium placeholder:text-foreground/60"
         />
       </div>
       <div className="space-y-1.5">
-        <label className="text-[11px] font-black uppercase text-foreground/45">
+        <label className="text-[11px] font-black uppercase text-foreground/60">
           {tx("classDaysTime")} <span className="text-brand">*</span>
         </label>
-        <p className="text-xs text-foreground/50">
+        <p className="text-xs text-foreground/60">
           {tx("marcaLosDiasDe")}
         </p>
         <WeeklySchedulePicker value={schedule} onChange={setSchedule} />

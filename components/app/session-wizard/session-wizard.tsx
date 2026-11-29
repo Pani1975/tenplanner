@@ -1109,7 +1109,7 @@ export function SessionWizard({
       </div>
 
       <div className="rounded-lg border border-foreground/10 bg-[#F4F4F1] px-4 py-3 dark:bg-[#050505]/70">
-        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/45">
+        <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/60">
           {tx("pasoV1DeV2", { v1: step, v2: TOTAL_STEPS })}
         </p>
         <h2 className="font-heading text-2xl font-semibold text-foreground">

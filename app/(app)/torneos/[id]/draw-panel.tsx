@@ -169,7 +169,7 @@ export function DrawPanel({
                 won
                   ? "font-bold text-[var(--brand-ink)]"
                   : "text-foreground/85",
-                !id && "italic text-foreground/40"
+                !id && "italic text-foreground/60"
               )}
             >
               {label(id) ??
@@ -226,7 +226,7 @@ export function DrawPanel({
         <div className="tp-card overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase text-foreground/55">
+              <tr className="text-left text-[11px] uppercase text-foreground/60">
                 <th className="px-4 py-2">#</th>
                 <th className="py-2">{t("public.player")}</th>
                 <th className="px-2 py-2 text-center">{t("public.won")}</th>

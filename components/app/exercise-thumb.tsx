@@ -184,7 +184,7 @@ export function ExerciseThumb({
       className={cn(box, "flex items-center justify-center")}
       title="Sin imagen"
     >
-      <ImageOff className="size-4 text-muted-foreground/40" />
+      <ImageOff className="size-4 text-muted-foreground" />
     </div>
   );
 }

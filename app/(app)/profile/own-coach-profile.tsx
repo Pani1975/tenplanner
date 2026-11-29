@@ -35,7 +35,7 @@ export function OwnCoachProfile({
           <h2 className="text-sm font-black uppercase text-foreground">
             {tx("miPerfilDeMonitor")}
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-foreground/55">
+          <p className="mt-1 text-xs leading-relaxed text-foreground/60">
             {tx("tusDatosDeContacto", { v1: clubs })}</p>
         </div>
       </div>

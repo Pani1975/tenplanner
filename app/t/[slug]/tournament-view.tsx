@@ -340,7 +340,7 @@ export async function TournamentView({
                             key={`${name}-${i}`}
                             className="flex gap-3 px-4 py-2.5"
                           >
-                            <span className="w-6 text-right text-sm font-bold text-foreground/45">
+                            <span className="w-6 text-right text-sm font-bold text-foreground/60">
                               {i + 1}
                             </span>
                             <span className="font-semibold">{name}</span>
@@ -375,7 +375,7 @@ export async function TournamentView({
           }
         />
 
-        <p className="pt-6 text-center text-[11px] text-foreground/45">
+        <p className="pt-6 text-center text-[11px] text-foreground/60">
           {tr("public.poweredBy")}
         </p>
       </main>
@@ -386,7 +386,7 @@ export async function TournamentView({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[11px] font-bold uppercase text-foreground/55">
+      <p className="text-[11px] font-bold uppercase text-foreground/60">
         {label}
       </p>
       <p className="tp-title text-2xl">{value}</p>

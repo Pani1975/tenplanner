@@ -141,7 +141,7 @@ export function AddClassesToListDialog({
       <div className="relative w-full overflow-hidden rounded-t-3xl border border-foreground/15 bg-background shadow-2xl sm:max-w-md sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-foreground/10 px-5 pb-4 pt-5">
           <div className="min-w-0">
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/40">
+            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">
               {tx("anadirALista")}
             </p>
             <h2 className="truncate text-lg font-black text-foreground">
@@ -152,7 +152,7 @@ export function AddClassesToListDialog({
             type="button"
             onClick={close}
             aria-label={tx("cerrar")}
-            className="flex size-8 items-center justify-center rounded-xl text-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+            className="flex size-8 items-center justify-center rounded-xl text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
           >
             <X className="size-4" />
           </button>
@@ -167,12 +167,12 @@ export function AddClassesToListDialog({
               <p className="text-sm font-bold text-foreground">
                 {tx("v1ClaseV2Anadida", { v1: done.added, v2: done.added !== 1 ? "s" : "", v3: done.added !== 1 ? "s" : "" })}
               </p>
-              <p className="text-xs text-foreground/45">
+              <p className="text-xs text-foreground/60">
                 {tx("guardadasEnV1", { v1: lists.find((l) => l.id === done.listId)?.name ?? tx("theList") })}</p>
             </div>
           ) : loading ? (
             <div className="flex items-center justify-center py-10">
-              <Loader2 className="size-5 animate-spin text-foreground/30" />
+              <Loader2 className="size-5 animate-spin text-foreground/60" />
             </div>
           ) : lists.length === 0 && !showNew ? (
             <p className="py-6 text-center text-sm text-foreground/60">
@@ -198,13 +198,13 @@ export function AddClassesToListDialog({
                   <span className="block truncate text-sm font-bold text-foreground">
                     {list.name}
                   </span>
-                  <span className="block text-xs text-foreground/45">
+                  <span className="block text-xs text-foreground/60">
                     {list.itemsCount}{" "}
                     {list.itemsCount === 1 ? "clase" : "clases"}
                   </span>
                 </span>
                 {addingTo === list.id && (
-                  <Loader2 className="size-4 animate-spin text-foreground/40" />
+                  <Loader2 className="size-4 animate-spin text-foreground/60" />
                 )}
               </button>
             ))
@@ -224,7 +224,7 @@ export function AddClassesToListDialog({
                   }}
                   placeholder={tx("ejAdultosIniciacion")}
                   maxLength={100}
-                  className="min-w-0 flex-1 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2 text-sm placeholder:text-foreground/30 focus:border-[#D6FF38] focus:outline-none"
+                  className="min-w-0 flex-1 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2 text-sm placeholder:text-foreground/60 focus:border-[#D6FF38] focus:outline-none"
                 />
                 <button
                   type="button"

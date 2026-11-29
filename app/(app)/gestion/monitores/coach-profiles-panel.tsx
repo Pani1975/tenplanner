@@ -240,7 +240,7 @@ export function CoachProfilesPanel({
             <FileText className="size-4" />
             {tx("perfilesDeMonitores")}
           </h2>
-          <p className="mt-1 max-w-xl text-xs leading-5 text-foreground/55">
+          <p className="mt-1 max-w-xl text-xs leading-5 text-foreground/60">
             {tx("datosDeContactoFormacion")}
           </p>
         </div>
@@ -293,7 +293,7 @@ export function CoachProfilesPanel({
       )}
 
       {profiles.length === 0 && creating === null && (
-        <p className="mt-4 text-sm text-foreground/50">
+        <p className="mt-4 text-sm text-foreground/60">
           {tx("todaviaNoHayFichas")}
         </p>
       )}
@@ -322,7 +322,7 @@ export function CoachProfilesPanel({
                     <span className="block truncate text-sm font-bold text-foreground">
                       {profile.fullName}
                     </span>
-                    <span className="block truncate text-xs text-foreground/55">
+                    <span className="block truncate text-xs text-foreground/60">
                       {profile.email}
                       {profile.phone ? ` · ${profile.phone}` : ""}
                     </span>
@@ -342,12 +342,12 @@ export function CoachProfilesPanel({
                   >
                     {profile.status === "pending" ? "Pendiente" : "Completa"}
                   </span>
-                  <span className="shrink-0 text-[11px] font-bold text-foreground/55">
+                  <span className="shrink-0 text-[11px] font-bold text-foreground/60">
                     {tx("perfil")}
                   </span>
                   <ChevronDown
                     className={cn(
-                      "size-4 shrink-0 text-foreground/40 transition-transform",
+                      "size-4 shrink-0 text-foreground/60 transition-transform",
                       open && "rotate-180"
                     )}
                   />
@@ -375,7 +375,7 @@ export function CoachProfilesPanel({
                         )}
 
                         {coachControlled && (
-                          <p className="text-xs text-foreground/55">
+                          <p className="text-xs text-foreground/60">
                             {tx("estePerfilLoMantiene", { v1: profile.fullName.split(" ")[0] })}</p>
                         )}
 
@@ -444,7 +444,7 @@ export function CoachProfilesPanel({
 
       {membersWithoutProfile.length > 0 && (
         <div className="mt-6">
-          <h3 className="text-xs font-black uppercase tracking-wide text-foreground/55">
+          <h3 className="text-xs font-black uppercase tracking-wide text-foreground/60">
             {tx("monitoresDelClubSin")}
           </h3>
           <ul className="mt-2 space-y-2">
@@ -457,12 +457,12 @@ export function CoachProfilesPanel({
                   <span className="block truncate text-sm font-semibold text-foreground">
                     {member.name}
                   </span>
-                  <span className="block truncate text-xs text-foreground/55">
+                  <span className="block truncate text-xs text-foreground/60">
                     {member.email}
                   </span>
                 </span>
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] text-foreground/50">
+                  <span className="text-[11px] text-foreground/60">
                     {tx("loRellenaElMonitor")}
                   </span>
                   <ActionButton
@@ -545,7 +545,7 @@ function RequestLinkForm({
           <Link2 className="size-4" />
           {tx("pedirLaFichaAl")}
         </h3>
-        <p className="mt-1 text-xs leading-5 text-foreground/55">
+        <p className="mt-1 text-xs leading-5 text-foreground/60">
           {tx("leLlegaraUnCorreo", { v1: clubName })}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -650,7 +650,7 @@ function ProfileSummary({ profile }: { profile: CoachProfileView }) {
       <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
         {rows.map((row) => (
           <div key={row.label} className="min-w-0">
-            <dt className="text-[11px] font-black uppercase tracking-wide text-foreground/45">
+            <dt className="text-[11px] font-black uppercase tracking-wide text-foreground/60">
               {term(row.label)}
             </dt>
             <dd className="mt-0.5 whitespace-pre-line break-words text-sm text-foreground">
@@ -659,7 +659,7 @@ function ProfileSummary({ profile }: { profile: CoachProfileView }) {
           </div>
         ))}
       </dl>
-      <p className="text-[11px] text-foreground/45">
+      <p className="text-[11px] text-foreground/60">
         {tx("v1ActualizadaElV2", { v1: profile.filledByCoach
           ? tx("filledByCoach")
           : tx("filledByClub"), v2: dateFormat(intlLocale).format(new Date(profile.updatedAt)) })}

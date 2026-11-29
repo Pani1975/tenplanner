@@ -157,7 +157,7 @@ export default async function MisPartidosPage({
 
         {rows.length === 0 ? (
           <div className="tp-panel flex flex-col items-center gap-3 border-dashed py-16 text-center">
-            <Swords className="size-8 text-foreground/30" />
+            <Swords className="size-8 text-foreground/60" />
             <p className="max-w-sm text-sm leading-6 text-foreground/60">
               {filtered
                 ? "No hay partidos con estos filtros."
@@ -179,7 +179,7 @@ export default async function MisPartidosPage({
                         <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand-ink">
                           {MATCH_TYPE_LABELS[m.matchType]}
                         </span>
-                        <span className="text-xs font-semibold text-foreground/55">
+                        <span className="text-xs font-semibold text-foreground/60">
                           {formatMatchDate(m.matchDate)}
                         </span>
                       </div>
@@ -198,7 +198,7 @@ export default async function MisPartidosPage({
                         {m.finalResult}
                       </span>
                     )}
-                    <ChevronRight className="size-4 shrink-0 text-foreground/35" />
+                    <ChevronRight className="size-4 shrink-0 text-foreground/60" />
                   </Link>
                   <PublishToggle matchId={m.id} published={m.showOnProfile} />
                 </li>

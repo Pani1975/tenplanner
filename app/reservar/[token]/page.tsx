@@ -58,7 +58,7 @@ export default async function BookingPage({ params }: PageProps) {
             timeZone={owner.timeZone}
           />
         )}
-        <p className="mt-10 text-center text-[11px] text-[#050505]/45 dark:text-white/40">
+        <p className="mt-10 text-center text-[11px] text-[#050505]/45 dark:text-white/60">
           {tx("reservasConTen")}<span className="font-bold">{tx("planner")}</span>
         </p>
       </main>

@@ -108,7 +108,7 @@ export function WorkModeBadge({
 
   return (
     <div className={cn("space-y-1.5", className)}>
-      <p className="px-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-sidebar-foreground/55">
+      <p className="px-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-sidebar-foreground/60">
         {heading}
       </p>
       <div role="group" aria-label={heading} className="grid gap-1">
@@ -163,7 +163,7 @@ export function WorkModeBadge({
         </Link>
       )}
       {monitorAccount && options.length < 2 && (
-        <p className="px-0.5 text-[11px] leading-4 text-sidebar-foreground/55">
+        <p className="px-0.5 text-[11px] leading-4 text-sidebar-foreground/60">
           {term("No estás vinculado a ningún club.")}
         </p>
       )}

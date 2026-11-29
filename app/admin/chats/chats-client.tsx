@@ -67,7 +67,7 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
     <div className="space-y-4">
       {/* Search */}
       <form onSubmit={handleSearchSubmit} className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-foreground/40" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-foreground/60" />
         <input
           type="text"
           placeholder="Buscar por título, usuario o email…"
@@ -77,13 +77,13 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
         />
       </form>
 
-      <p className="text-[11px] text-foreground/35 tabular-nums">
+      <p className="text-[11px] text-foreground/60 tabular-nums">
         {total.toLocaleString("es-ES")} conversaciones
         {q && ` · filtrando por "${q}"`}
       </p>
 
       {chats.length === 0 ? (
-        <div className="rounded-lg border border-foreground/12 bg-card/80 px-4 py-16 text-center text-sm text-foreground/40">
+        <div className="rounded-lg border border-foreground/12 bg-card/80 px-4 py-16 text-center text-sm text-foreground/60">
           No hay conversaciones
         </div>
       ) : (
@@ -104,7 +104,7 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
                   <p className="truncate text-sm font-medium text-foreground">
                     {chat.title}
                   </p>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-foreground/40">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-foreground/60">
                     <User className="size-3 shrink-0" />
                     <span className="truncate">
                       {chat.userName ?? chat.userEmail ?? "Usuario desconocido"}
@@ -127,12 +127,12 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
                       "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] tabular-nums",
                       chat.messageCount > 0
                         ? "bg-foreground/8 text-foreground/60"
-                        : "text-foreground/25"
+                        : "text-foreground/60"
                     )}
                   >
                     {chat.messageCount} msg
                   </span>
-                  <span className="font-mono text-[10px] text-foreground/30">
+                  <span className="font-mono text-[10px] text-foreground/60">
                     {timeAgo(chat.updatedAt)}
                   </span>
                 </div>
@@ -145,7 +145,7 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
       {/* Pagination */}
       {totalPages > 1 && (
         <footer className="flex items-center justify-between pt-1">
-          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/45 tabular-nums">
+          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 tabular-nums">
             Pág. {page} / {totalPages}
           </p>
           <div className="flex items-center gap-4">
@@ -157,7 +157,7 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
                 <ArrowLeft className="size-3" /> Anterior
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                 <ArrowLeft className="size-3" /> Anterior
               </span>
             )}
@@ -169,7 +169,7 @@ export function AdminChatsClient({ chats, total, page, totalPages, q }: Props) {
                 Siguiente <ArrowRight className="size-3" />
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                 Siguiente <ArrowRight className="size-3" />
               </span>
             )}

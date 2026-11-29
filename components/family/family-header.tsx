@@ -43,7 +43,7 @@ export function PlayerSwitcher({
   if (players.length < 2) return null;
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 dark:border-white/10 dark:bg-white/[0.045]">
-      <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+      <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
         {tx("jugador")}
       </span>
       {players.map((p) => (

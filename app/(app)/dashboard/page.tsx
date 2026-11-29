@@ -397,7 +397,7 @@ async function DashboardBody({
                     {value}
                   </p>
                 )}
-                <p className="mt-1 text-[12px] text-foreground/55">{unit}</p>
+                <p className="mt-1 text-[12px] text-foreground/60">{unit}</p>
               </div>
             </div>
           ))}
@@ -424,7 +424,7 @@ async function DashboardBody({
               <p className="mt-4 font-heading text-4xl text-foreground tabular-nums">
                 {value}
               </p>
-              <p className="mt-1 text-[12px] text-foreground/55">{unit}</p>
+              <p className="mt-1 text-[12px] text-foreground/60">{unit}</p>
             </div>
           ))}
         </div>
@@ -456,7 +456,7 @@ async function DashboardBody({
                   <p className="text-[15px] font-medium text-foreground">
                     {t("noUpcoming")}
                   </p>
-                  <p className="mx-auto mt-1 max-w-sm text-[13px] text-foreground/55">
+                  <p className="mx-auto mt-1 max-w-sm text-[13px] text-foreground/60">
                     {t("noUpcomingHint")}
                   </p>
                 </div>
@@ -482,7 +482,7 @@ async function DashboardBody({
                           <p className="font-heading text-xl leading-none text-foreground tabular-nums">
                             {formatDayMonth(date, intlLocale)}
                           </p>
-                          <p className="mt-1 text-[11px] uppercase text-foreground/50 tabular-nums">
+                          <p className="mt-1 text-[11px] uppercase text-foreground/60 tabular-nums">
                             {formatWeekday(date, intlLocale).slice(0, 3)}{" "}
                             {formatTime(date, intlLocale)}
                           </p>
@@ -491,7 +491,7 @@ async function DashboardBody({
                           <p className="truncate text-[14.5px] text-foreground">
                             {session.title}
                           </p>
-                          <p className="mt-1 flex items-center gap-3 text-[12px] text-foreground/55">
+                          <p className="mt-1 flex items-center gap-3 text-[12px] text-foreground/60">
                             <span className="inline-flex items-center gap-1">
                               <Clock className="size-3" />
                               {session.durationMinutes}{" "}{tx("min")}
@@ -504,7 +504,7 @@ async function DashboardBody({
                             )}
                           </p>
                         </div>
-                        <ArrowRight className="size-4 text-foreground/30 transition-colors group-hover:text-brand" />
+                        <ArrowRight className="size-4 text-foreground/60 transition-colors group-hover:text-brand" />
                       </Link>
                     </li>
                   );
@@ -542,11 +542,11 @@ async function DashboardBody({
                   >
                     {label}
                   </span>
-                  <span className="mt-0.5 block truncate text-[12px] text-foreground/55">
+                  <span className="mt-0.5 block truncate text-[12px] text-foreground/60">
                     {desc}
                   </span>
                 </span>
-                <ArrowRight className="size-3.5 text-foreground/30 transition-colors group-hover:text-brand" />
+                <ArrowRight className="size-3.5 text-foreground/60 transition-colors group-hover:text-brand" />
               </Link>
             ))}
           </div>

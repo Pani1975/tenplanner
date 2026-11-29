@@ -806,7 +806,7 @@ export function CalendarClient({
             aria-label={tx("queCalendarioVer")}
             className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 dark:border-white/10 dark:bg-white/[0.045]"
           >
-            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
               {tx("ver")}
             </span>
             {(["club", "gestion", "both"] as const).map((s) => (
@@ -842,7 +842,7 @@ export function CalendarClient({
               </button>
             </div>
             {tasks.length === 0 ? (
-              <p className="text-sm text-foreground/55">
+              <p className="text-sm text-foreground/60">
                 {tx("aunNoHayTareas")}
               </p>
             ) : (
@@ -884,7 +884,7 @@ export function CalendarClient({
                         >
                           {t.title}
                         </p>
-                        <p className="truncate text-xs text-foreground/55">
+                        <p className="truncate text-xs text-foreground/60">
                           {t.dueDate
                             ? new Intl.DateTimeFormat(intlLocale, {
                                 day: "numeric",
@@ -955,6 +955,7 @@ export function CalendarClient({
               render={
                 <button
                   type="button"
+                  aria-label={tx("anadir")}
                   className="inline-flex h-10 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-black text-brand-foreground transition-colors hover:bg-brand/90"
                 />
               }
@@ -1005,7 +1006,7 @@ export function CalendarClient({
                 {DAYS.map((d) => (
                   <div
                     key={d}
-                    className="py-3 text-center text-xs font-black uppercase text-foreground/52"
+                    className="py-3 text-center text-xs font-black uppercase text-foreground/60"
                   >
                     {term(d)}
                   </div>
@@ -1325,7 +1326,7 @@ export function CalendarClient({
                     }}
                     className="mb-2 flex w-full items-center justify-between gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-muted"
                   >
-                    <span className="text-[11px] font-black uppercase text-foreground/52">
+                    <span className="text-[11px] font-black uppercase text-foreground/60">
                       {term(DAYS[(d.getDay() + 6) % 7])}
                     </span>
                     <span

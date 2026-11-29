@@ -142,7 +142,7 @@ function SessionRow({
           {detail}
         </span>
       </span>
-      <span className="justify-self-end text-xs tabular-nums text-foreground/55">
+      <span className="justify-self-end text-xs tabular-nums text-foreground/60">
         {minutes}m
       </span>
     </motion.li>

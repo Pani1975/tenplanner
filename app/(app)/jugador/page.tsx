@@ -58,7 +58,7 @@ function Section({
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm leading-6 text-foreground/55">{children}</p>;
+  return <p className="text-sm leading-6 text-foreground/60">{children}</p>;
 }
 
 function ItemLink({
@@ -78,9 +78,9 @@ function ItemLink({
       >
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-foreground">{title}</p>
-          {meta && <p className="text-xs text-foreground/55">{meta}</p>}
+          {meta && <p className="text-xs text-foreground/60">{meta}</p>}
         </div>
-        <ChevronRight className="size-4 shrink-0 text-foreground/35" />
+        <ChevronRight className="size-4 shrink-0 text-foreground/60" />
       </Link>
     </li>
   );

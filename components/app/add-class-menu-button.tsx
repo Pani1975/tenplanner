@@ -165,7 +165,7 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                       setView(view === "schedule" ? "groups" : "menu");
                     }}
                     aria-label={tx("volver")}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground/50 hover:bg-foreground/10 hover:text-foreground"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-lg text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
                   >
                     <ArrowLeft className="size-4" />
                   </button>
@@ -182,7 +182,7 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                 type="button"
                 onClick={close}
                 aria-label={tx("cerrar")}
-                className="flex size-8 items-center justify-center rounded-xl text-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+                className="flex size-8 items-center justify-center rounded-xl text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
@@ -203,14 +203,14 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                     <span className="block text-sm font-bold text-foreground">
                       {tx("sesion")}
                     </span>
-                    <span className="block text-xs text-foreground/45">
+                    <span className="block text-xs text-foreground/60">
                       {tx("creaUnaSesionSuelta")}
                     </span>
                   </span>
                   {navigatingTo === "new-session" ? (
-                    <Loader2 className="size-4 shrink-0 animate-spin text-foreground/40" />
+                    <Loader2 className="size-4 shrink-0 animate-spin text-foreground/60" />
                   ) : (
-                    <ChevronRight className="size-4 shrink-0 text-foreground/30" />
+                    <ChevronRight className="size-4 shrink-0 text-foreground/60" />
                   )}
                 </button>
 
@@ -226,11 +226,11 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                     <span className="block text-sm font-bold text-foreground">
                       {tx("grupo")}
                     </span>
-                    <span className="block text-xs text-foreground/45">
+                    <span className="block text-xs text-foreground/60">
                       {tx("asignaEstaClaseA")}
                     </span>
                   </span>
-                  <ChevronRight className="size-4 shrink-0 text-foreground/30" />
+                  <ChevronRight className="size-4 shrink-0 text-foreground/60" />
                 </button>
               </div>
             ) : view === "schedule" && pickedGroup ? (
@@ -244,13 +244,13 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
               <>
                 <div className="border-b border-foreground/10 px-4 py-3">
                   <div className="flex items-center gap-2 rounded-xl border border-foreground/15 bg-foreground/[0.02] px-3 py-2">
-                    <Search className="size-4 shrink-0 text-foreground/35" />
+                    <Search className="size-4 shrink-0 text-foreground/60" />
                     <input
                       autoFocus
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={tx("buscarGrupo")}
-                      className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-foreground/30 focus:outline-none"
+                      className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-foreground/60 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -258,7 +258,7 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                 <div className="max-h-[55vh] space-y-2 overflow-y-auto p-4">
                   {loading ? (
                     <div className="flex items-center justify-center py-10">
-                      <Loader2 className="size-5 animate-spin text-foreground/30" />
+                      <Loader2 className="size-5 animate-spin text-foreground/60" />
                     </div>
                   ) : filteredGroups.length === 0 ? (
                     <p className="py-6 text-center text-sm text-foreground/60">
@@ -281,7 +281,7 @@ export function AddClassMenuButton({ classId }: { classId: string }) {
                           <span className="block truncate text-sm font-bold text-foreground">
                             {g.name}
                           </span>
-                          <span className="block text-xs text-foreground/45">
+                          <span className="block text-xs text-foreground/60">
                             {g.memberCount}{" "}
                             {g.memberCount === 1 ? "alumno" : "alumnos"}
                           </span>

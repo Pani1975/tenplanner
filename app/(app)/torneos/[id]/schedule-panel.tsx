@@ -238,7 +238,7 @@ export function SchedulePanel({
                       <li key={m.id} className="tp-card space-y-2 p-3">
                         <p className="text-sm font-semibold">
                           {name(m.entryAId)}{" "}
-                          <span className="font-normal text-foreground/50">
+                          <span className="font-normal text-foreground/60">
                             {t("schedule.vs")}
                           </span>{" "}
                           {name(m.entryBId)}
@@ -328,7 +328,7 @@ export function SchedulePanel({
                           >
                             {name(m.entryAId)}
                           </span>{" "}
-                          <span className="text-foreground/50">
+                          <span className="text-foreground/60">
                             {t("schedule.vs")}
                           </span>{" "}
                           <span

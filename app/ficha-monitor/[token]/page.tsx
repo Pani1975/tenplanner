@@ -63,7 +63,7 @@ export default async function CoachProfileLinkPage({ params }: PageProps) {
               {tx("ten")}<span className="text-brand">{tx("planner")}</span>
             </span>
           </div>
-          <span className="rounded-full border border-[#050505]/10 px-3 py-1 text-[11px] font-black uppercase text-foreground/55 dark:border-white/10">
+          <span className="rounded-full border border-[#050505]/10 px-3 py-1 text-[11px] font-black uppercase text-foreground/60 dark:border-white/10">
             {tx("enlacePersonal")}
           </span>
         </div>
@@ -109,7 +109,7 @@ export default async function CoachProfileLinkPage({ params }: PageProps) {
           )}
         </div>
 
-        <p className="mt-5 text-center text-[11px] leading-5 text-foreground/50">
+        <p className="mt-5 text-center text-[11px] leading-5 text-foreground/60">
           Este enlace es personal, se puede usar una sola vez y caduca a los{" "}
           {COACH_PROFILE_LINK_EXPIRY_DAYS} días. Más información en la{" "}
           <Link

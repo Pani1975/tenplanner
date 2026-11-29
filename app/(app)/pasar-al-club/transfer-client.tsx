@@ -183,7 +183,7 @@ export function TransferClient({
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg font-black text-foreground">
                 {section.title}{" "}
-                <span className="text-sm font-bold text-foreground/50">
+                <span className="text-sm font-bold text-foreground/60">
                   ({items.length})
                 </span>
               </h2>
@@ -199,7 +199,7 @@ export function TransferClient({
               )}
             </div>
             {items.length === 0 ? (
-              <p className="mt-3 text-sm text-foreground/55">{section.empty}</p>
+              <p className="mt-3 text-sm text-foreground/60">{section.empty}</p>
             ) : (
               <ul className="mt-3 max-h-80 divide-y divide-foreground/10 overflow-y-auto">
                 {items.map((item) => {
@@ -219,7 +219,7 @@ export function TransferClient({
                           {item.label}
                         </span>
                         {item.date && (
-                          <span className="shrink-0 text-xs text-foreground/50">
+                          <span className="shrink-0 text-xs text-foreground/60">
                             {dateFmt.format(new Date(item.date))}
                           </span>
                         )}

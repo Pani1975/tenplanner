@@ -67,7 +67,7 @@ export async function PublicSchedule({
                     <span className={cn(m.winner === "a" && "font-bold")}>
                       {m.a ?? t("public.tbd")}
                     </span>{" "}
-                    <span className="text-foreground/50">
+                    <span className="text-foreground/60">
                       {t("schedule.vs")}
                     </span>{" "}
                     <span className={cn(m.winner === "b" && "font-bold")}>

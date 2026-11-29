@@ -199,7 +199,7 @@ export function MessageComposer({
             ))}
           </select>
           {list.length === 0 && (
-            <p className="text-xs text-foreground/55">
+            <p className="text-xs text-foreground/60">
               {target === "coach"
                 ? `No hay monitores de ${sportLabel} en el club.`
                 : target === "group"

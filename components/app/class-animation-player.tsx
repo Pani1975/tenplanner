@@ -403,7 +403,7 @@ export function ClassAnimationPlayer({
             title={tx("duracionDelVideo")}
           >
             {formatClock(t / 60)}
-            <span className="text-white/40">
+            <span className="text-white/60">
               {" "}
               / {formatClock(timeline.totalSeconds / 60)}
             </span>
@@ -522,7 +522,7 @@ export function ClassAnimationPlayer({
                   >
                     {step.blockTitle}
                   </span>
-                  <span className="font-mono text-[11px] tabular-nums text-white/50">
+                  <span className="font-mono text-[11px] tabular-nums text-white/60">
                     {tx("v1MinMinutoV2", { v1: step.minutes, v2: Math.round(step.classStartMin), v3: Math.round(step.classStartMin + step.minutes) })}
                   </span>
                 </div>
@@ -680,7 +680,7 @@ function BlockSummary({ timeline }: { timeline: AnimationTimeline }) {
         >
           <p className="text-sm font-semibold">
             {b.title}{" "}
-            <span className="font-normal text-white/50">{tx("v1Min", { v1: b.minutes })}</span>
+            <span className="font-normal text-white/60">{tx("v1Min", { v1: b.minutes })}</span>
           </p>
           <p className="text-[13px] leading-5 text-white/60">
             {b.activities.join(" · ")}

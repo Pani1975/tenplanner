@@ -220,7 +220,7 @@ function CollectionCard({
           >
             {chapterNum}
           </span>
-          <span className="relative z-10 font-sans text-[9px] tabular-nums tracking-[0.3em] text-foreground/30">
+          <span className="relative z-10 font-sans text-[9px] tabular-nums tracking-[0.3em] text-foreground/60">
             {chapterNum}
           </span>
         </div>
@@ -274,7 +274,7 @@ function CollectionCard({
                       setRenaming(false);
                       setRenameVal(list.name);
                     }}
-                    className="text-[11px] text-foreground/40 hover:text-foreground shrink-0"
+                    className="text-[11px] text-foreground/60 hover:text-foreground shrink-0"
                   >
                     ✕
                   </button>
@@ -302,7 +302,7 @@ function CollectionCard({
                   {tx("v1EjercicioV2", { v1: list.itemsCount, v2: list.itemsCount !== 1 ? "s" : "" })}
                 </span>
                 {!renaming && (
-                  <span className="font-sans text-[10px] text-foreground/30">
+                  <span className="font-sans text-[10px] text-foreground/60">
                     {expanded ? "— colapsar" : tx("verColeccion")}
                   </span>
                 )}
@@ -357,7 +357,7 @@ function CollectionCard({
               setRenaming(true);
               setRenameVal(list.name);
             }}
-            className="p-2 rounded-xl text-foreground/25 hover:text-foreground hover:bg-foreground/8 transition-colors"
+            className="p-2 rounded-xl text-foreground/60 hover:text-foreground hover:bg-foreground/8 transition-colors"
           >
             <Pencil className="size-3.5" />
           </button>
@@ -367,7 +367,7 @@ function CollectionCard({
               title={tx("eliminarColeccion")}
               onClick={() => onDelete(list.id)}
               disabled={deletingId === list.id}
-              className="p-2 rounded-xl text-foreground/25 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40"
+              className="p-2 rounded-xl text-foreground/60 hover:text-red-400 hover:bg-red-400/8 transition-colors disabled:opacity-40"
             >
               {deletingId === list.id ? (
                 <Loader2 className="size-3.5 animate-spin" />
@@ -384,10 +384,10 @@ function CollectionCard({
         <div className="border-t border-foreground/8">
           {list.items.length === 0 ? (
             <div className="px-6 py-8 text-center">
-              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-foreground/30">
+              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-foreground/60">
                 {tx("coleccionVacia")}
               </p>
-              <p className="mt-1 text-[13px] text-foreground/40">
+              <p className="mt-1 text-[13px] text-foreground/60">
                 Añade ejercicios aquí mismo o guárdalos desde su ficha pulsando{" "}
                 <Heart className="inline size-3 fill-current text-red-400/60" />
               </p>
@@ -492,12 +492,12 @@ function CollectionCard({
                           >
                             {CATEGORY_LABELS[item.category] ?? item.category}
                           </span>
-                          <span className="font-sans text-[9px] text-foreground/30 tabular-nums">
+                          <span className="font-sans text-[9px] text-foreground/60 tabular-nums">
                             {item.durationMinutes}′
                           </span>
                         </div>
                         {item.description?.trim() ? (
-                          <p className="mt-1.5 line-clamp-2 break-words text-[11px] leading-snug text-foreground/55">
+                          <p className="mt-1.5 line-clamp-2 break-words text-[11px] leading-snug text-foreground/60">
                             {item.description}
                           </p>
                         ) : null}
@@ -506,7 +506,7 @@ function CollectionCard({
                             <button
                               type="button"
                               onClick={() => setQuickView(item)}
-                              className="text-foreground/50 hover:text-foreground"
+                              className="text-foreground/60 hover:text-foreground"
                             >
                               {tx("vistaRapida")}
                             </button>
@@ -558,7 +558,7 @@ function CollectionCard({
 
               {/* Collection footer */}
               <div className="flex items-center justify-between px-5 py-3 border-t border-foreground/8 bg-foreground/[0.01]">
-                <span className="font-sans text-[10px] text-foreground/35">
+                <span className="font-sans text-[10px] text-foreground/60">
                   {tx("v1EjercicioV2En", { v1: list.itemsCount, v2: list.itemsCount !== 1 ? "s" : "" })}</span>
                 <div className="flex items-center gap-4">
                   <button
@@ -877,7 +877,7 @@ export function ExerciseListsSection({
             <h3 className="font-heading italic text-2xl text-foreground/70">
               {tx("tuCuadernoEstaVacio")}
             </h3>
-            <p className="mt-2 text-[14px] text-foreground/40 max-w-xs mx-auto leading-relaxed">
+            <p className="mt-2 text-[14px] text-foreground/60 max-w-xs mx-auto leading-relaxed">
               Crea tu primera colección y guarda ejercicios pulsando{" "}
               <Heart className="inline size-3 fill-current text-red-400/50" />{" "}
               {tx("enCualquierEjercicio")}
@@ -900,7 +900,7 @@ export function ExerciseListsSection({
       {/* ── Section header ── */}
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="font-sans text-[9px] uppercase tracking-[0.28em] text-foreground/35 mb-1">
+          <p className="font-sans text-[9px] uppercase tracking-[0.28em] text-foreground/60 mb-1">
             {inClub
               ? tx("favoritosClubComunesA")
               : tx("metodoColecciones")}
@@ -918,7 +918,7 @@ export function ExerciseListsSection({
             "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12px] font-semibold transition-all",
             showCreate
               ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-              : "border-foreground/15 text-foreground/50 hover:border-[#D6FF38]/40 hover:bg-[#D6FF38]/10 hover:text-foreground"
+              : "border-foreground/15 text-foreground/60 hover:border-[#D6FF38]/40 hover:bg-[#D6FF38]/10 hover:text-foreground"
           )}
         >
           <Plus
@@ -952,7 +952,7 @@ export function ExerciseListsSection({
               }}
               placeholder={tx("ejTecnicaDeVolea")}
               maxLength={100}
-              className="h-10 flex-1 rounded-lg border border-foreground/15 bg-background/70 px-3.5 text-sm text-foreground transition-colors placeholder:text-foreground/30 focus:border-[#D6FF38]/70 focus:outline-none"
+              className="h-10 flex-1 rounded-lg border border-foreground/15 bg-background/70 px-3.5 text-sm text-foreground transition-colors placeholder:text-foreground/60 focus:border-[#D6FF38]/70 focus:outline-none"
             />
             <button
               onClick={() => void createList()}

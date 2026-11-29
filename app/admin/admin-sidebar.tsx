@@ -124,7 +124,7 @@ export function AdminSidebar({ userEmail }: { userEmail?: string | null }) {
     <>
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-sidebar-border bg-sidebar/96 px-4 text-sidebar-foreground backdrop-blur md:hidden">
         <div className="min-w-0">
-          <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/44">
+          <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/60">
             TenPlanner Admin
           </p>
           <p className="truncate font-heading text-sm font-semibold text-sidebar-foreground">
@@ -146,7 +146,7 @@ export function AdminSidebar({ userEmail }: { userEmail?: string | null }) {
 
       <aside className="hidden w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground md:flex">
         <div className="border-b border-sidebar-border px-4 py-5">
-          <p className="mb-1 font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/44">
+          <p className="mb-1 font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/60">
             TenPlanner
           </p>
           <p className="font-heading text-base font-semibold text-sidebar-foreground">
@@ -183,7 +183,7 @@ export function AdminSidebar({ userEmail }: { userEmail?: string | null }) {
           <aside className="relative flex h-full w-[min(18rem,86vw)] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground shadow-2xl">
             <div className="flex items-start justify-between border-b border-sidebar-border px-4 py-5">
               <div>
-                <p className="mb-1 font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/44">
+                <p className="mb-1 font-sans text-[9px] uppercase tracking-[0.22em] text-sidebar-foreground/60">
                   TenPlanner
                 </p>
                 <p className="font-heading text-base font-semibold text-sidebar-foreground">

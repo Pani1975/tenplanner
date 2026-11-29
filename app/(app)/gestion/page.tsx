@@ -64,7 +64,7 @@ function MetricCard({
 }) {
   return (
     <div className="rounded-lg border border-border bg-card p-5 shadow-sm">
-      <div className="flex items-center gap-2 text-xs font-black uppercase text-foreground/55">
+      <div className="flex items-center gap-2 text-xs font-black uppercase text-foreground/60">
         <Icon className="size-4 text-brand" />
         {label}
       </div>
@@ -167,7 +167,7 @@ export default async function ManagementPage({
             aria-label={tx("periodo")}
             className="flex flex-wrap items-center gap-2 text-sm"
           >
-            <span className="text-xs font-black uppercase text-foreground/55">
+            <span className="text-xs font-black uppercase text-foreground/60">
               {tx("periodo")}
             </span>
             {REPORT_PERIODS.map((p) => (
@@ -229,7 +229,7 @@ export default async function ManagementPage({
             {template && (
               <input type="hidden" name="plantilla" value={template.id} />
             )}
-            <label className="flex flex-col gap-1 text-xs font-black uppercase text-foreground/55">
+            <label className="flex flex-col gap-1 text-xs font-black uppercase text-foreground/60">
               {tx("desde")}
               <input
                 type="date"
@@ -240,7 +240,7 @@ export default async function ManagementPage({
                 className="h-10 rounded-lg border border-border bg-background px-3 text-sm font-normal normal-case text-foreground"
               />
             </label>
-            <label className="flex flex-col gap-1 text-xs font-black uppercase text-foreground/55">
+            <label className="flex flex-col gap-1 text-xs font-black uppercase text-foreground/60">
               {tx("hasta")}
               <input
                 type="date"

@@ -657,14 +657,14 @@ function NavContent({
                     <Link
                       href="/login"
                       onClick={onNavigate}
-                      className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sidebar-foreground/46 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground/78"
+                      className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sidebar-foreground/60 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground/78"
                     >
                       <Icon className="size-4" strokeWidth={1.6} />
                       <span className="flex-1 truncate text-[13px] font-semibold">
                         {tr(label)}
                       </span>
                       <Lock
-                        className="size-3 text-sidebar-foreground/34"
+                        className="size-3 text-sidebar-foreground/60"
                         strokeWidth={1.8}
                       />
                     </Link>
@@ -675,13 +675,13 @@ function NavContent({
               if (featureLocked) {
                 return (
                   <li key={href}>
-                    <span className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sidebar-foreground/38">
+                    <span className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sidebar-foreground/60">
                       <Icon className="size-4" strokeWidth={1.6} />
                       <span className="flex-1 truncate text-[13px] font-semibold">
                         {tr(label)}
                       </span>
                       <Lock
-                        className="size-3 text-sidebar-foreground/32"
+                        className="size-3 text-sidebar-foreground/60"
                         strokeWidth={1.8}
                       />
                     </span>
@@ -705,7 +705,7 @@ function NavContent({
                       <Icon
                         className={cn(
                           "size-4",
-                          isActive ? "text-brand" : "text-sidebar-foreground/52"
+                          isActive ? "text-brand" : "text-sidebar-foreground/60"
                         )}
                         strokeWidth={1.6}
                       />
@@ -719,7 +719,7 @@ function NavContent({
                       </span>
                       <ChevronRight
                         className={cn(
-                          "size-3.5 text-sidebar-foreground/38 transition-transform",
+                          "size-3.5 text-sidebar-foreground/60 transition-transform",
                           isOpen && "rotate-90 text-brand"
                         )}
                         strokeWidth={1.8}
@@ -736,7 +736,7 @@ function NavContent({
                               "block rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors",
                               activeIdx === -1
                                 ? "bg-brand text-brand-foreground"
-                                : "text-sidebar-foreground/58 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                                : "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                             )}
                           >
                             {tr(allLabel ?? "Ver todas")}
@@ -761,9 +761,9 @@ function NavContent({
                             if (featureLocked) {
                               return (
                                 <li key={subHref}>
-                                  <span className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-sidebar-foreground/38">
+                                  <span className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[12px] text-sidebar-foreground/60">
                                     <span>{tr(subLabel)}</span>
-                                    <Lock className="size-3 text-sidebar-foreground/32" />
+                                    <Lock className="size-3 text-sidebar-foreground/60" />
                                   </span>
                                 </li>
                               );
@@ -780,7 +780,7 @@ function NavContent({
                                       ? "bg-brand text-brand-foreground"
                                       : accent
                                         ? "text-brand hover:bg-sidebar-accent"
-                                        : "text-sidebar-foreground/58 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                                        : "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                                   )}
                                 >
                                   {SubIcon && (
@@ -818,7 +818,7 @@ function NavContent({
                         "size-4",
                         isActive
                           ? "text-brand-foreground"
-                          : "text-sidebar-foreground/52"
+                          : "text-sidebar-foreground/60"
                       )}
                       strokeWidth={1.6}
                     />
@@ -868,7 +868,7 @@ function NavContent({
         {user ? (
           <>
             <div className="px-4 pt-4 pb-3">
-              <p className="mb-2.5 px-1 font-mono text-[10px] uppercase tracking-[0.16em] text-sidebar-foreground/40">
+              <p className="mb-2.5 px-1 font-mono text-[10px] uppercase tracking-[0.16em] text-sidebar-foreground/60">
                 {tNav("account")}
               </p>
               <Link
@@ -895,7 +895,7 @@ function NavContent({
                   <p className="truncate text-[13px] font-bold leading-tight text-sidebar-foreground">
                     {displayName}
                   </p>
-                  <p className="mt-px truncate text-[11px] tabular-nums text-sidebar-foreground/50">
+                  <p className="mt-px truncate text-[11px] tabular-nums text-sidebar-foreground/60">
                     {user.email}
                   </p>
                 </div>
@@ -1099,7 +1099,7 @@ function SidebarNavInner({
             <span className="text-sidebar-foreground/24" aria-hidden>
               /
             </span>
-            <span className="truncate text-xs font-bold uppercase tracking-[0.14em] text-sidebar-foreground/54">
+            <span className="truncate text-xs font-bold uppercase tracking-[0.14em] text-sidebar-foreground/60">
               {trLabel(activeLabelEs)}
             </span>
           </div>

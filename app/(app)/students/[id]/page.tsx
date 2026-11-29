@@ -345,7 +345,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
               >
                 {tx("alumnos")}
               </Link>
-              <span className="text-[11px] font-black uppercase text-white/25">
+              <span className="text-[11px] font-black uppercase text-white/60">
                 /
               </span>
               <p className="rounded-full bg-[#D6FF38] px-3 py-1 text-[11px] font-black uppercase text-[#050505]">
@@ -415,7 +415,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                   </span>
                 )}
                 {student.email && (
-                  <span className="truncate text-white/50">
+                  <span className="truncate text-white/60">
                     {student.email}
                   </span>
                 )}
@@ -463,7 +463,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 01
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("fichaFisica")}
               </p>
             </div>
@@ -512,7 +512,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
               />
             </dl>
 
-            <p className="mt-6 mb-2 text-[10px] font-black uppercase text-foreground/50">
+            <p className="mt-6 mb-2 text-[10px] font-black uppercase text-foreground/60">
               {tx("altaYBaja")}
             </p>
             <dl className="grid grid-cols-2 divide-x divide-y divide-[#050505]/10 border-y border-[#050505]/10 dark:divide-white/10 dark:border-white/10 md:grid-cols-3">
@@ -554,7 +554,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
             </dl>
             {student.notes && (
               <div className="mt-6">
-                <p className="mb-2 text-[10px] font-black uppercase text-foreground/50">
+                <p className="mb-2 text-[10px] font-black uppercase text-foreground/60">
                   {tx("notasDelEntrenador")}
                 </p>
                 <p className="whitespace-pre-wrap rounded-[20px] border border-brand/20 bg-brand/10 p-4 text-[15px] font-semibold leading-relaxed text-foreground/80">
@@ -569,7 +569,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 02
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("enlaceDePerfil")}
               </p>
             </div>
@@ -579,7 +579,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
             {isOwner ? (
               <GenerateProfileLinkButton studentId={student.id} />
             ) : (
-              <p className="text-[12px] italic text-foreground/40">
+              <p className="text-[12px] italic text-foreground/60">
                 {tx("soloV1PuedeGenerar", { v1: authorName ?? tx("theCoach") })}</p>
             )}
           </aside>
@@ -589,7 +589,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
           <section className="tp-panel p-5 sm:p-6">
             <div className="mb-4 grid grid-cols-[auto_1fr] items-baseline gap-3 border-b border-[#050505]/10 pb-3 dark:border-white/10">
               <Mail className="size-3 text-brand" />
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("contactosParaMensajes")}
               </p>
             </div>
@@ -606,7 +606,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
         <section className="tp-panel p-5 sm:p-6">
           <div className="mb-4 grid grid-cols-[auto_1fr] items-baseline gap-3 border-b border-[#050505]/10 pb-3 dark:border-white/10">
             <Camera className="size-3 text-brand" />
-            <p className="text-[10px] font-black uppercase text-foreground/50">
+            <p className="text-[10px] font-black uppercase text-foreground/60">
               {tImage("title")}
             </p>
           </div>
@@ -627,18 +627,18 @@ export default async function StudentDetailPage({ params }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 03
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("fiabilidadAsistencia")}
               </p>
             </div>
             {pastWithAttendanceCount === 0 ? (
-              <p className="text-[13px] text-foreground/55 mt-4">
+              <p className="text-[13px] text-foreground/60 mt-4">
                 {tx("registraLaAsistenciaEn")}
               </p>
             ) : (
               <div className="mt-5 space-y-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-[10px] font-black uppercase text-foreground/55">
+                  <span className="text-[10px] font-black uppercase text-foreground/60">
                     {tx("asistencia")}
                   </span>
                   <span className="text-3xl font-black tabular-nums text-foreground">
@@ -660,7 +660,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                     }}
                   />
                 </div>
-                <p className="text-[11px] text-foreground/50 tabular-nums">
+                <p className="text-[11px] text-foreground/60 tabular-nums">
                   {attendedCount}{" "}{tx("de")}{" "}{pastWithAttendanceCount}{" "}{tx("sesionesConRegistro")}{" "}
                   {isReliable
                     ? "Cliente fiable"
@@ -677,13 +677,13 @@ export default async function StudentDetailPage({ params }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 04
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("proyeccionRitmo")}
               </p>
             </div>
             <div className="grid grid-cols-3 gap-4 mt-5">
               <div>
-                <p className="mb-1 text-[9px] font-black uppercase text-foreground/45">
+                <p className="mb-1 text-[9px] font-black uppercase text-foreground/60">
                   {tx("proxima")}
                 </p>
                 {nextSession ? (
@@ -694,33 +694,33 @@ export default async function StudentDetailPage({ params }: PageProps) {
                     <p className="truncate text-[14px] font-black leading-tight text-foreground transition-colors group-hover:text-brand">
                       {nextSession.title}
                     </p>
-                    <p className="text-[11px] text-foreground/50 mt-0.5 tabular-nums">
+                    <p className="text-[11px] text-foreground/60 mt-0.5 tabular-nums">
                       {fmtDate(new Date(nextSession.scheduledAt), intlLocale)}
                     </p>
                   </Link>
                 ) : (
-                  <p className="text-[13px] text-foreground/50">{tx("ninguna")}</p>
+                  <p className="text-[13px] text-foreground/60">{tx("ninguna")}</p>
                 )}
               </div>
               <div>
-                <p className="mb-1 text-[9px] font-black uppercase text-foreground/45">
+                <p className="mb-1 text-[9px] font-black uppercase text-foreground/60">
                   {tx("ritmo")}
                 </p>
                 <p className="text-3xl font-black tabular-nums leading-none text-foreground">
                   {sessionsPerWeek}
                 </p>
-                <p className="text-[11px] text-foreground/50 mt-1">
+                <p className="text-[11px] text-foreground/60 mt-1">
                   {tx("sesSemana30d")}
                 </p>
               </div>
               <div>
-                <p className="mb-1 text-[9px] font-black uppercase text-foreground/45">
+                <p className="mb-1 text-[9px] font-black uppercase text-foreground/60">
                   {tx("acumuladas")}
                 </p>
                 <p className="text-3xl font-black tabular-nums leading-none text-foreground">
                   {formatHours(playedMinutes)}
                 </p>
-                <p className="text-[11px] text-foreground/50 mt-1">
+                <p className="text-[11px] text-foreground/60 mt-1">
                   {tx("entrenadas2")}
                 </p>
               </div>
@@ -736,10 +736,10 @@ export default async function StudentDetailPage({ params }: PageProps) {
                 05
               </p>
               <Video className="size-3 self-center text-brand" />
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("videos")}
               </p>
-              <p className="text-[10px] font-black tabular-nums text-foreground/40">
+              <p className="text-[10px] font-black tabular-nums text-foreground/60">
                 {videos.length}
               </p>
             </div>
@@ -764,10 +764,10 @@ export default async function StudentDetailPage({ params }: PageProps) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 06
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("objetivosPorEtapa")}
               </p>
-              <p className="text-[10px] font-black tabular-nums text-foreground/40">
+              <p className="text-[10px] font-black tabular-nums text-foreground/60">
                 {objectives.filter((o) => !o.hidden && o.achieved).length}/
                 {objectives.filter((o) => !o.hidden).length}
               </p>
@@ -788,10 +788,10 @@ export default async function StudentDetailPage({ params }: PageProps) {
         <section className="tp-panel p-5 sm:p-6">
           <div className="grid grid-cols-[auto_1fr_auto] items-baseline gap-3 border-b border-[#050505]/10 pb-3 dark:border-white/10">
             <p className="text-[10px] font-black tabular-nums text-brand">07</p>
-            <p className="text-[10px] font-black uppercase text-foreground/50">
+            <p className="text-[10px] font-black uppercase text-foreground/60">
               {tx("proximasSesiones")}
             </p>
-            <p className="text-[10px] font-black tabular-nums text-foreground/40">
+            <p className="text-[10px] font-black tabular-nums text-foreground/60">
               {upcomingCount}
             </p>
           </div>
@@ -812,15 +812,15 @@ export default async function StudentDetailPage({ params }: PageProps) {
         <section className="tp-panel p-5 sm:p-6">
           <div className="grid grid-cols-[auto_1fr_auto] items-baseline gap-3 border-b border-[#050505]/10 pb-3 dark:border-white/10">
             <p className="text-[10px] font-black tabular-nums text-brand">08</p>
-            <p className="text-[10px] font-black uppercase text-foreground/50">
+            <p className="text-[10px] font-black uppercase text-foreground/60">
               {tx("historialYFeedback")}
             </p>
-            <p className="text-[10px] font-black tabular-nums text-foreground/40">
+            <p className="text-[10px] font-black tabular-nums text-foreground/60">
               {pastCount}
             </p>
           </div>
           {past.length === 0 ? (
-            <p className="text-[13px] text-foreground/55 mt-6">
+            <p className="text-[13px] text-foreground/60 mt-6">
               {tx("todaviaNoHaySesiones2")}
             </p>
           ) : (
@@ -831,7 +831,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                   className="py-5 grid grid-cols-1 lg:grid-cols-[auto_1fr_1fr] gap-5 items-start"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/35 w-8 pt-1">
+                    <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 w-8 pt-1">
                       {String(idx + 1).padStart(3, "0")}
                     </span>
                     <div className="size-9 border border-foreground/20 flex items-center justify-center shrink-0">
@@ -848,7 +848,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                     >
                       {s.title}
                     </Link>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 mt-1 text-[11px] text-foreground/55 tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 mt-1 text-[11px] text-foreground/60 tabular-nums">
                       <span>{fmtDate(new Date(s.scheduledAt), intlLocale)}</span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="size-3" strokeWidth={1.6} />{" "}
@@ -862,7 +862,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                       )}
                     </div>
                     {s.objective && (
-                      <p className="text-[12px] text-foreground/55 italic mt-1 truncate">
+                      <p className="text-[12px] text-foreground/60 italic mt-1 truncate">
                         {s.objective}
                       </p>
                     )}
@@ -877,7 +877,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                         initialFeedback={s.feedback}
                       />
                     ) : (
-                      <p className="text-[12px] italic text-foreground/40">
+                      <p className="text-[12px] italic text-foreground/60">
                         {s.attended == null
                           ? tx("sinRegistroDeAsistencia")
                           : s.attended
@@ -893,8 +893,8 @@ export default async function StudentDetailPage({ params }: PageProps) {
           )}
         </section>
 
-        <footer className="grid gap-3 pt-2 text-[11px] text-foreground/45 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-4">
-          <p className="max-w-md text-[13px] font-semibold text-foreground/55">
+        <footer className="grid gap-3 pt-2 text-[11px] text-foreground/60 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-4">
+          <p className="max-w-md text-[13px] font-semibold text-foreground/60">
             {tx("entrenarEsAcompanarCada")}
           </p>
           <p className="font-black uppercase tabular-nums">
@@ -917,7 +917,7 @@ function StatCell({
 }) {
   return (
     <div className="border-l border-[#050505]/10 px-4 py-5 first:border-l-0 dark:border-white/10">
-      <p className="mb-1.5 text-[9px] font-black uppercase text-foreground/45">
+      <p className="mb-1.5 text-[9px] font-black uppercase text-foreground/60">
         {label}
       </p>
       <p
@@ -946,7 +946,7 @@ function formatDay(isoDate: string | null, loc: string = "es-ES") {
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="px-4 py-4">
-      <p className="mb-1 text-[9px] font-black uppercase text-foreground/45">
+      <p className="mb-1 text-[9px] font-black uppercase text-foreground/60">
         {label}
       </p>
       <p className="text-[14px] text-foreground">{value}</p>

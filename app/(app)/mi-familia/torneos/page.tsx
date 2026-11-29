@@ -132,7 +132,7 @@ export default async function FamilyTournamentsPage({ searchParams }: Props) {
                               : t(`entryStatus.${m.status}`)}
                           </span>
                         ))}
-                        <ChevronRight className="ml-auto size-4 text-foreground/40" />
+                        <ChevronRight className="ml-auto size-4 text-foreground/60" />
                       </div>
                     </Link>
                   </li>

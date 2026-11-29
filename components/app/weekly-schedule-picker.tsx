@@ -128,7 +128,7 @@ export function WeeklySchedulePicker({
                 </span>
               </label>
               {slot && (
-                <div className="flex items-center gap-2 text-xs text-foreground/55">
+                <div className="flex items-center gap-2 text-xs text-foreground/60">
                   <input
                     type="time"
                     aria-label={`Hora de inicio del ${label}`}

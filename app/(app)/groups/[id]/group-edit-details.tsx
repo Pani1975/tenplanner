@@ -95,7 +95,7 @@ export function GroupEditDetails({
           maxLength={255}
           required
           autoFocus
-          className="h-11 w-full rounded-full border border-white/15 bg-black/30 px-4 text-sm font-medium text-white outline-none placeholder:text-white/30 focus:border-[#D6FF38]"
+          className="h-11 w-full rounded-full border border-white/15 bg-black/30 px-4 text-sm font-medium text-white outline-none placeholder:text-white/60 focus:border-[#D6FF38]"
         />
       </div>
       <div className="space-y-1.5">
@@ -111,7 +111,7 @@ export function GroupEditDetails({
           onChange={(e) => setDescriptionValue(e.target.value)}
           placeholder={tx("nivelHorarioPista")}
           maxLength={255}
-          className="h-11 w-full rounded-full border border-white/15 bg-black/30 px-4 text-sm font-medium text-white outline-none placeholder:text-white/30 focus:border-[#D6FF38]"
+          className="h-11 w-full rounded-full border border-white/15 bg-black/30 px-4 text-sm font-medium text-white outline-none placeholder:text-white/60 focus:border-[#D6FF38]"
         />
       </div>
       {error && <p className="text-xs font-semibold text-red-300">{error}</p>}

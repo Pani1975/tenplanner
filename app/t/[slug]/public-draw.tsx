@@ -156,7 +156,7 @@ export function PublicDraw({
         <div className="tp-card overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] uppercase text-foreground/55">
+              <tr className="text-left text-[11px] uppercase text-foreground/60">
                 <th className="px-4 py-2">#</th>
                 <th className="py-2">{t("public.player")}</th>
                 <th className="px-2 py-2 text-center">{t("public.won")}</th>
@@ -216,7 +216,7 @@ function Side({
       className={cn(
         "truncate",
         won ? "font-bold text-[var(--brand-ink)]" : "text-foreground/85",
-        !name && "italic text-foreground/40"
+        !name && "italic text-foreground/60"
       )}
     >
       {name ?? (bye ? t("bye") : t("tbd"))}

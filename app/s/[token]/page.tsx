@@ -61,7 +61,7 @@ export default async function StudentProfilePage({ params }: PageProps) {
               {tx("ten")}<span className="text-brand">{tx("planner")}</span>
             </span>
           </div>
-          <span className="rounded-full border border-[#050505]/10 px-3 py-1 text-[11px] font-black uppercase text-foreground/55 dark:border-white/10">
+          <span className="rounded-full border border-[#050505]/10 px-3 py-1 text-[11px] font-black uppercase text-foreground/60 dark:border-white/10">
             {tx("perfilSeguro")}
           </span>
         </div>
@@ -98,7 +98,7 @@ export default async function StudentProfilePage({ params }: PageProps) {
           )}
         </div>
 
-        <p className="mt-5 text-center text-[11px] leading-5 text-foreground/50">
+        <p className="mt-5 text-center text-[11px] leading-5 text-foreground/60">
           Este enlace expira en 7 días y es de uso exclusivo para ti. Al
           enviarlo aceptas la{" "}
           <Link

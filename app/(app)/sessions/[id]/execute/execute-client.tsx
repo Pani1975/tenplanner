@@ -141,7 +141,7 @@ function StarRating({
               size === "lg" ? "size-9" : "size-6",
               n <= value
                 ? "fill-amber-400 text-amber-400"
-                : "text-muted-foreground/35"
+                : "text-muted-foreground"
             )}
           />
         </button>
@@ -1043,7 +1043,7 @@ export function ExecuteSessionClient({
     return (
       <div className="tp-page flex min-h-screen flex-col items-center justify-center p-6 text-center">
         <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-brand/15">
-          <Dumbbell className="size-7 text-foreground/45" />
+          <Dumbbell className="size-7 text-foreground/60" />
         </div>
         <p className="mb-2 text-2xl font-black text-foreground/70">
           {tx("estaSesionNoTiene")}
@@ -1241,7 +1241,7 @@ export function ExecuteSessionClient({
                   title="Empezar por este ejercicio"
                   className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-muted/60 active:bg-muted"
                 >
-                  <span className="text-[10px] font-mono text-muted-foreground/50 w-4 shrink-0 text-right">
+                  <span className="text-[10px] font-mono text-muted-foreground w-4 shrink-0 text-right">
                     {idx + 1}
                   </span>
                   <div
@@ -1274,7 +1274,7 @@ export function ExecuteSessionClient({
                     <span className="text-xs text-muted-foreground shrink-0 tabular-nums">
                       {tx("v1Min", { v1: ex.durationMinutes })}</span>
                   )}
-                  <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" />
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                 </button>
               ))}
             </div>

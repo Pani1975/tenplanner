@@ -496,7 +496,7 @@ export default function RegisterPage() {
         <button
           type="button"
           onClick={() => setStep("choice")}
-          className="mb-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-foreground/50 transition-colors hover:text-foreground"
+          className="mb-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-foreground/60 transition-colors hover:text-foreground"
         >
           <ChevronLeft className="size-3.5" />
           {t("changeType")}
@@ -624,7 +624,7 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="clubAddress">
                 {t("address")}{" "}
-                <span className="font-normal text-foreground/50">
+                <span className="font-normal text-foreground/60">
                   {t("optional")}
                 </span>
               </Label>
@@ -639,7 +639,7 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="clubPhone">
                 {t("phone")}{" "}
-                <span className="font-normal text-foreground/50">
+                <span className="font-normal text-foreground/60">
                   {t("optional")}
                 </span>
               </Label>
@@ -655,7 +655,7 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="clubWebsite">
                 {t("website")}{" "}
-                <span className="font-normal text-foreground/50">
+                <span className="font-normal text-foreground/60">
                   {t("optional")}
                 </span>
               </Label>
@@ -672,7 +672,7 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="clubSeats">
                 {t("plannedCoaches")}{" "}
-                <span className="font-normal text-foreground/50">
+                <span className="font-normal text-foreground/60">
                   {t("optionalInfo")}
                 </span>
               </Label>

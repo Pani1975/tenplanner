@@ -654,14 +654,14 @@ export function SessionForm({
                               CATEGORY_BAR[ex.category] ?? "bg-muted"
                             )}
                           />
-                          <GripVertical className="size-4 text-muted-foreground/30 group-hover:text-muted-foreground shrink-0 transition-colors" />
+                          <GripVertical className="size-4 text-muted-foreground group-hover:text-muted-foreground shrink-0 transition-colors" />
 
                           {/* Time marker */}
                           <div className="flex flex-col items-center shrink-0 w-10 text-center">
-                            <span className="text-[10px] font-mono text-muted-foreground/50">
+                            <span className="text-[10px] font-mono text-muted-foreground">
                               {cumulativeStart}m
                             </span>
-                            <span className="text-[10px] font-bold text-muted-foreground/30">
+                            <span className="text-[10px] font-bold text-muted-foreground">
                               ▼
                             </span>
                           </div>
@@ -857,7 +857,7 @@ export function SessionForm({
                       CATEGORY_BAR[ex.category] ?? "bg-muted"
                     )}
                   />
-                  <GripVertical className="size-3.5 text-muted-foreground/30 group-hover:text-muted-foreground shrink-0 transition-colors" />
+                  <GripVertical className="size-3.5 text-muted-foreground group-hover:text-muted-foreground shrink-0 transition-colors" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-foreground truncate leading-snug">
                       {ex.name}

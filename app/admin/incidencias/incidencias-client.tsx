@@ -238,7 +238,7 @@ export function IncidenciasClient({
                 ? "Todavía no hay incidencias"
                 : "Nada con este filtro"}
             </p>
-            <p className="text-xs text-foreground/52">
+            <p className="text-xs text-foreground/60">
               {tasks.length === 0
                 ? "Crea la primera para empezar a seguirle la pista."
                 : "Prueba a cambiar el filtro de estado o persona."}
@@ -257,7 +257,7 @@ export function IncidenciasClient({
                   className={cn(
                     "min-w-0 font-heading text-sm font-semibold text-foreground",
                     task.status === "resuelto" &&
-                      "text-foreground/45 line-through"
+                      "text-foreground/60 line-through"
                   )}
                 >
                   {task.title}
@@ -276,7 +276,7 @@ export function IncidenciasClient({
               <p className="line-clamp-2 text-xs leading-5 text-foreground/60">
                 {task.description}
               </p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/48">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-foreground/60">
                 <span className="font-semibold text-foreground/70">
                   {DEV_TASK_ASSIGNEE_LABELS[task.assignedTo]}
                 </span>
@@ -455,7 +455,7 @@ function StatTile({
 }) {
   return (
     <div className={cn(adminPanelClass, "p-4")}>
-      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/42">
+      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/60">
         {label}
       </p>
       <p
@@ -548,7 +548,7 @@ function Field({
         {label}
         {required && <span className="text-destructive"> *</span>}
         {hint && (
-          <span className="ml-1 font-normal normal-case text-foreground/40">
+          <span className="ml-1 font-normal normal-case text-foreground/60">
             ({hint})
           </span>
         )}

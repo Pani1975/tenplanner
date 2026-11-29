@@ -70,10 +70,10 @@ export function SessionDraftsPanel({ showEmptyState = false }: Props) {
           <FileX className="size-6 text-foreground/20" />
         </div>
         <div>
-          <p className="text-base font-semibold text-foreground/40">
+          <p className="text-base font-semibold text-foreground/60">
             {tx("sinBorradores")}
           </p>
-          <p className="text-sm text-foreground/30 mt-1">
+          <p className="text-sm text-foreground/60 mt-1">
             {tx("lasSesionesQueGuardes")}
           </p>
         </div>
@@ -90,7 +90,7 @@ export function SessionDraftsPanel({ showEmptyState = false }: Props) {
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/40">
+        <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-foreground/60">
           {tx("borradoresV1", { v1: drafts.length.toString().padStart(2, "0") })}
         </p>
       </div>
@@ -100,14 +100,14 @@ export function SessionDraftsPanel({ showEmptyState = false }: Props) {
             key={draft.id}
             className="flex items-start gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.02] px-4 py-3"
           >
-            <span className="font-sans text-[9px] tabular-nums text-foreground/30 shrink-0">
+            <span className="font-sans text-[9px] tabular-nums text-foreground/60 shrink-0">
               {(i + 1).toString().padStart(2, "0")}
             </span>
             <div className="flex-1 min-w-0 space-y-0.5">
               <p className="text-[14px] font-heading text-foreground truncate">
                 {draft.title || tx("sesionSinTitulo")}
               </p>
-              <p className="flex items-center gap-1.5 text-[11px] text-foreground/45">
+              <p className="flex items-center gap-1.5 text-[11px] text-foreground/60">
                 <Clock3 className="size-3" />
                 {formatUpdatedAt(draft.updatedAt, intlLocale)}
               </p>
@@ -133,7 +133,7 @@ export function SessionDraftsPanel({ showEmptyState = false }: Props) {
               <button
                 type="button"
                 onClick={() => void handleRemove(draft.id)}
-                className="inline-flex items-center gap-1 rounded-lg border border-foreground/15 px-2 py-1.5 text-[12px] text-foreground/50 hover:border-red-500/30 hover:text-red-500 transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg border border-foreground/15 px-2 py-1.5 text-[12px] text-foreground/60 hover:border-red-500/30 hover:text-red-500 transition-colors"
               >
                 <Trash2 className="size-3" />
               </button>

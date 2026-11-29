@@ -178,7 +178,7 @@ export function ScoreEditor({
         {type !== "walkover" && (
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-[11px] uppercase text-foreground/55">
+              <tr className="text-[11px] uppercase text-foreground/60">
                 <th className="text-left font-bold">{t("player")}</th>
                 {rows.map((_, i) => (
                   <th key={i} className="w-14 font-bold">

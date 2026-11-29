@@ -447,7 +447,7 @@ export function MediaUploader({
                     <p className="text-sm text-muted-foreground">
                       {tx("buscaFotosGratuitasDe")}
                     </p>
-                    <p className="text-xs text-muted-foreground/60 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       {tx("anade")}{" "}
                       <code className="bg-muted px-1 rounded">
                         {tx("pexelsApiKey")}

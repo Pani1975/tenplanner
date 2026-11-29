@@ -43,7 +43,7 @@ export async function AiInsightsWidget({ coachId }: { coachId: string }) {
           </span>
           <h2
             id="ai-insights-heading"
-            className="font-mono text-[10px] uppercase text-foreground/55"
+            className="font-mono text-[10px] uppercase text-foreground/60"
           >
             {tx("insightsDeIa")}
           </h2>
@@ -90,7 +90,7 @@ export async function AiInsightsWidget({ coachId }: { coachId: string }) {
           <div className="border border-foreground/12 bg-card/75 p-4">
             <div className="flex items-center gap-2">
               <Activity className="size-3.5 text-brand" strokeWidth={1.6} />
-              <p className="font-mono text-[9px] uppercase text-foreground/55">
+              <p className="font-mono text-[9px] uppercase text-foreground/60">
                 {tx("estado")}
               </p>
             </div>
@@ -106,7 +106,7 @@ export async function AiInsightsWidget({ coachId }: { coachId: string }) {
         <div className="border border-foreground/12 bg-card/75 p-4">
           <div className="flex items-center gap-2">
             <TrendingUp className="size-3.5 text-brand" strokeWidth={1.6} />
-            <p className="font-mono text-[9px] uppercase text-foreground/55">
+            <p className="font-mono text-[9px] uppercase text-foreground/60">
               {tx("actividad")}
             </p>
           </div>
@@ -119,7 +119,7 @@ export async function AiInsightsWidget({ coachId }: { coachId: string }) {
                 "pb-1 font-mono text-[10px] tabular-nums",
                 sessionDelta > 0 && "text-brand",
                 sessionDelta < 0 && "text-destructive",
-                sessionDelta === 0 && "text-foreground/50"
+                sessionDelta === 0 && "text-foreground/60"
               )}
             >
               {tx("v1MesAnt", { v1: deltaLabel })}</span>
@@ -133,7 +133,7 @@ export async function AiInsightsWidget({ coachId }: { coachId: string }) {
         <div className="border border-foreground/12 bg-card/75 p-4">
           <div className="flex items-center gap-2">
             <Flame className="size-3.5 text-brand" strokeWidth={1.6} />
-            <p className="font-mono text-[9px] uppercase text-foreground/55">
+            <p className="font-mono text-[9px] uppercase text-foreground/60">
               {tx("masUsado")}
             </p>
           </div>

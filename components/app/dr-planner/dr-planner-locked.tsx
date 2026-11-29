@@ -7,17 +7,17 @@ export function DrPlannerLocked({ isAdmin = false }: { isAdmin?: boolean }) {
   return (
     <div className="relative px-4 py-10 sm:px-6 md:px-10">
       <div className="mx-auto flex min-h-[52vh] max-w-2xl flex-col items-center justify-center gap-6 text-center">
-        <div className="flex size-16 items-center justify-center rounded-xl border border-foreground/12 bg-card text-foreground/45">
+        <div className="flex size-16 items-center justify-center rounded-xl border border-foreground/12 bg-card text-foreground/60">
           <Lock className="size-7" strokeWidth={1.6} />
         </div>
         <div>
-          <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-foreground/40">
+          <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-foreground/60">
             {tx("drPlanner")}
           </p>
           <h1 className="mt-2 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
             {tx("iaProximamente")}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-foreground/58">
+          <p className="mt-3 text-sm leading-relaxed text-foreground/60">
             {tx("elAsistenteEstaDesactivado")}
           </p>
         </div>

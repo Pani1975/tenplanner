@@ -54,7 +54,7 @@ function StepList({ steps }: { steps: Step[] }) {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <step.icon
-                className="size-4 shrink-0 text-foreground/50"
+                className="size-4 shrink-0 text-foreground/60"
                 strokeWidth={1.8}
               />
               <p className="text-sm font-black text-foreground">{term(step.title)}</p>
@@ -93,7 +93,7 @@ function SectionList({ sections }: { sections: Section[] }) {
             <span className="flex-1 text-sm font-black text-foreground">
               {term(section.title)}
             </span>
-            <span className="text-foreground/40 transition-transform group-open:rotate-90">
+            <span className="text-foreground/60 transition-transform group-open:rotate-90">
               ›
             </span>
           </summary>

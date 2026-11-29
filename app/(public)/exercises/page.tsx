@@ -757,7 +757,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                   <p className="font-heading text-2xl leading-none text-[#D6FF38]">
                     {tabCounts.all}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/60">
                     {tx("total")}
                   </p>
                 </div>
@@ -765,7 +765,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                   <p className="font-heading text-2xl leading-none text-white">
                     {tabCounts.global}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/60">
                     {tx("global")}
                   </p>
                 </div>
@@ -773,7 +773,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                   <p className="font-heading text-2xl leading-none text-white">
                     {tabCounts.favorites}
                   </p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/60">
                     {tx("listas")}
                   </p>
                 </div>
@@ -802,7 +802,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                     </Link>
                   </div>
                 ) : user ? (
-                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 text-[13px] font-semibold text-white/45">
+                  <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 text-[13px] font-semibold text-white/60">
                     <Lock className="size-4" />
                     {tx("bloqueado")}
                   </span>
@@ -839,7 +839,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                     <Link
                       key={t}
                       href="/login"
-                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-foreground/35 transition-colors hover:bg-[#050505]/5 hover:text-foreground/55 dark:hover:bg-white/8"
+                      className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-foreground/60 transition-colors hover:bg-[#050505]/5 hover:text-foreground/60 dark:hover:bg-white/8"
                     >
                       <Lock className="size-3" strokeWidth={1.8} />
                       {term(TAB_LABELS[t])}
@@ -900,7 +900,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           >
                             <div className="flex items-baseline justify-between">
                               <p
-                                className={`font-sans text-[10px] uppercase tracking-[0.2em] ${isActive ? "text-[#050505]/70" : "text-foreground/45"}`}
+                                className={`font-sans text-[10px] uppercase tracking-[0.2em] ${isActive ? "text-[#050505]/70" : "text-foreground/60"}`}
                               >
                                 {term(code)} · {term(label)}
                               </p>
@@ -938,7 +938,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                         name="q"
                         placeholder={tx("buscarPorNombreO")}
                         defaultValue={searchTerm}
-                        className="h-11 w-full rounded-full border border-[#050505]/12 bg-[#F4F4F1] pl-9 pr-4 text-[13px] text-foreground transition-colors placeholder:text-foreground/40 focus:border-[#D6FF38] focus:outline-none focus:ring-2 focus:ring-[#D6FF38]/40 dark:border-white/10 dark:bg-[#050505]"
+                        className="h-11 w-full rounded-full border border-[#050505]/12 bg-[#F4F4F1] pl-9 pr-4 text-[13px] text-foreground transition-colors placeholder:text-foreground/60 focus:border-[#D6FF38] focus:outline-none focus:ring-2 focus:ring-[#D6FF38]/40 dark:border-white/10 dark:bg-[#050505]"
                       />
                       {activeCategory !== "all" && (
                         <input
@@ -1080,7 +1080,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
 
                   {/* ─── Orden ─── */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/40">
+                    <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/60">
                       {tx("ordenarPor")}
                     </span>
                     {EXERCISE_SORTS.map((s) => {
@@ -1098,7 +1098,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           className={`whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-sans font-semibold tracking-[0.08em] transition-colors ${
                             isActive
                               ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-                              : "border-foreground/15 text-foreground/55 hover:border-foreground/30 hover:text-foreground"
+                              : "border-foreground/15 text-foreground/60 hover:border-foreground/30 hover:text-foreground"
                           }`}
                         >
                           {term(SORT_LABELS[s])}
@@ -1109,7 +1109,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
 
                   {/* ─── Niveles (etapas) con edad y color ─── */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/40">
+                    <span className="shrink-0 px-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground/60">
                       {tx("nivel")}
                     </span>
                     <Link
@@ -1123,7 +1123,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                       className={`whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-sans font-semibold tracking-[0.08em] transition-colors ${
                         activeNivel.length === 0
                           ? "border-[#D6FF38] bg-[#D6FF38] text-[#050505]"
-                          : "border-foreground/15 text-foreground/55 hover:border-foreground/30 hover:text-foreground"
+                          : "border-foreground/15 text-foreground/60 hover:border-foreground/30 hover:text-foreground"
                       }`}
                     >
                       {tx("todos")}
@@ -1158,7 +1158,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           {term(n.label)}
                           {n.edad && (
                             <span
-                              className={`font-normal ${isActive ? "opacity-70" : "text-foreground/45"}`}
+                              className={`font-normal ${isActive ? "opacity-70" : "text-foreground/60"}`}
                             >
                               {term(n.edad)}
                             </span>
@@ -1352,7 +1352,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                           location: undefined,
                           autoria: undefined,
                         })}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-sans tracking-[0.08em] text-foreground/50 hover:text-foreground border border-foreground/15 rounded transition-colors"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-sans tracking-[0.08em] text-foreground/60 hover:text-foreground border border-foreground/15 rounded transition-colors"
                       >
                         {tx("limpiarFiltros")}
                       </Link>
@@ -1362,7 +1362,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
 
                 {filtered.length > 0 && (
                   <div className="flex items-center justify-between">
-                    <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/40">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60">
                       {tx("v1ResultadoV2", { v1: resultCount, v2: resultCount !== 1 ? "s" : "" })}
                     </p>
                     <div className="flex flex-wrap items-center justify-end gap-2">
@@ -1391,7 +1391,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                     <p className="text-[15px] font-medium text-foreground mb-2">
                       {tx("sinCoincidencias")}
                     </p>
-                    <p className="text-[13px] text-foreground/55 max-w-sm mx-auto mb-4">
+                    <p className="text-[13px] text-foreground/60 max-w-sm mx-auto mb-4">
                       {searchTerm
                         ? tx("noHayEjerciciosPara", { v1: searchTerm })
                         : tx("pruebaConOtraCombinacion")}
@@ -1481,7 +1481,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                                   rel="noopener noreferrer"
                                   title={tx("verVideoDelEjercicio")}
                                   aria-label={tx("verVideoDeV1", { v1: exercise.name })}
-                                  className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold text-white/80 transition-colors hover:border-[#D6FF38] hover:text-[#D6FF38]"
+                                  className="inline-flex min-h-6 items-center gap-1 rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold text-white/80 transition-colors hover:border-[#D6FF38] hover:text-[#D6FF38]"
                                 >
                                   <Play className="size-3" strokeWidth={2} />
                                   {tx("video")}
@@ -1516,10 +1516,10 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                             href={`/exercises/${exercise.id}${navQs ? `?${navQs}` : ""}`}
                             className="group block flex-1 px-4 pb-6 pt-5 transition-colors hover:bg-[#D6FF38]/[0.05] sm:px-6"
                           >
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D7F00] dark:text-[#D6FF38]">
+                            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5F7000] dark:text-[#D6FF38]">
                               {term(catLabel)}
                             </p>
-                            <h3 className="mb-2 font-heading text-[19px] font-semibold leading-snug text-foreground transition-colors group-hover:text-[#6D7F00] dark:group-hover:text-[#D6FF38]">
+                            <h3 className="mb-2 font-heading text-[19px] font-semibold leading-snug text-foreground transition-colors group-hover:text-[#5F7000] dark:group-hover:text-[#D6FF38]">
                               {exercise.name}
                             </h3>
 
@@ -1534,19 +1534,19 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                               exercise.numJugadores) && (
                               <div className="flex flex-wrap gap-1 mb-3">
                                 {formatoLabel && (
-                                  <span className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/50 rounded">
+                                  <span className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/60 rounded">
                                     {formatoLabel}
                                   </span>
                                 )}
                                 {exercise.numJugadores && (
-                                  <span className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/50 rounded">
+                                  <span className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/60 rounded">
                                     {exercise.numJugadores}P
                                   </span>
                                 )}
                                 {actividadLabels.map((label) => (
                                   <span
                                     key={label}
-                                    className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/50 rounded"
+                                    className="px-1.5 py-0.5 text-[9px] font-sans uppercase tracking-[0.12em] bg-muted text-foreground/60 rounded"
                                   >
                                     {label}
                                   </span>
@@ -1565,7 +1565,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                             ) : null}
 
                             <div className="flex justify-end border-t border-foreground/10 pt-4">
-                              <div className="flex items-center gap-3 font-sans text-[10px] tabular-nums text-foreground/50">
+                              <div className="flex items-center gap-3 font-sans text-[10px] tabular-nums text-foreground/60">
                                 <span className="inline-flex items-center gap-1">
                                   <Clock className="size-3" strokeWidth={1.6} />{" "}
                                   {exercise.durationMinutes}{tx("prime")}
@@ -1600,7 +1600,7 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                 {/* ─── Pagination ─── */}
                 {(currentPage > 1 || hasNextPage) && (
                   <footer className="flex flex-col gap-3 rounded-lg border border-[#050505]/10 bg-white/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-white/[0.04]">
-                    <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/45 tabular-nums">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 tabular-nums">
                       {tx("v1PaginaV2", { v1: filtered.length > 0
                         ? `${offset + 1}–${offset + filtered.length}`
                         : "0", v2: currentPage.toString().padStart(2, "0") })}
@@ -1615,12 +1615,12 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                             tab: activeTab,
                             page: String(currentPage - 1),
                           })}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground/70 transition-colors hover:text-[#6D7F00] dark:hover:text-[#D6FF38]"
+                          className="inline-flex items-center gap-1.5 py-1.5 text-[12px] font-semibold text-foreground/70 transition-colors hover:text-[#5F7000] dark:hover:text-[#D6FF38]"
                         >
                           <ArrowLeft className="size-3" />{" "}{tx("anterior")}
                         </Link>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+                        <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                           <ArrowLeft className="size-3" />{" "}{tx("anterior")}
                         </span>
                       )}
@@ -1633,12 +1633,12 @@ export default async function ExercisesPage({ searchParams }: PageProps) {
                             tab: activeTab,
                             page: String(currentPage + 1),
                           })}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground/70 transition-colors hover:text-[#6D7F00] dark:hover:text-[#D6FF38]"
+                          className="inline-flex items-center gap-1.5 py-1.5 text-[12px] font-semibold text-foreground/70 transition-colors hover:text-[#5F7000] dark:hover:text-[#D6FF38]"
                         >
                           {tx("siguiente")}{" "}<ArrowUpRight className="size-3" />
                         </Link>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+                        <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                           {tx("siguiente")}{" "}<ArrowUpRight className="size-3" />
                         </span>
                       )}

@@ -194,10 +194,10 @@ export function GroupDetailClient({
               <Users className="size-5 text-foreground/20" />
             </div>
             <div>
-              <p className="text-sm font-medium text-foreground/40">
+              <p className="text-sm font-medium text-foreground/60">
                 {tx("sinAlumnosTodavia")}
               </p>
-              <p className="text-xs text-foreground/25 mt-0.5">
+              <p className="text-xs text-foreground/60 mt-0.5">
                 {tx("anadeAlumnosDesdeEl")}
               </p>
             </div>
@@ -234,7 +234,7 @@ export function GroupDetailClient({
                       className={cn(
                         "mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold",
                         LEVEL_COLOR[m.playerLevel] ??
-                          "bg-foreground/10 text-foreground/40"
+                          "bg-foreground/10 text-foreground/60"
                       )}
                     >
                       {LEVEL_LABEL[m.playerLevel] ?? m.playerLevel}
@@ -286,7 +286,7 @@ export function GroupDetailClient({
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder={tx("buscarAlumno")}
-                    className="tp-field h-10 w-full pl-8 pr-3 text-[13px] font-medium placeholder:text-foreground/30"
+                    className="tp-field h-10 w-full pl-8 pr-3 text-[13px] font-medium placeholder:text-foreground/60"
                   />
                 </div>
               </div>

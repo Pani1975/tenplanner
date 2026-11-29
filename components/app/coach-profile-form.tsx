@@ -64,7 +64,7 @@ function emptyRow(): ExperienceRow {
 function Optional() {
   const tx = useTranslations("ui.s_app_coachprofileform");
   return (
-    <span className="font-normal text-foreground/50"> {tx("optionalLower")}</span>
+    <span className="font-normal text-foreground/60"> {tx("optionalLower")}</span>
   );
 }
 
@@ -219,7 +219,7 @@ export function CoachProfileForm({
             className={lockEmail ? "bg-muted text-muted-foreground" : undefined}
           />
           {lockEmail && (
-            <p className="text-xs text-foreground/50">
+            <p className="text-xs text-foreground/60">
               {tx("esElCorreoAl")}
             </p>
           )}
@@ -286,7 +286,7 @@ export function CoachProfileForm({
           {DAY_BLOCKS.map((block) => (
             <span
               key={block.id}
-              className="text-center text-[11px] font-black uppercase text-foreground/50"
+              className="text-center text-[11px] font-black uppercase text-foreground/60"
             >
               {term(block.label)}
             </span>
@@ -508,7 +508,7 @@ function DayRow({
       <button
         type="button"
         onClick={onToggleDay}
-        className="h-9 rounded-lg text-[11px] font-black uppercase text-foreground/55 transition-colors hover:bg-muted hover:text-foreground"
+        className="h-9 rounded-lg text-[11px] font-black uppercase text-foreground/60 transition-colors hover:bg-muted hover:text-foreground"
       >
         {term(full ? "Quitar" : "Todos")}
       </button>

@@ -186,7 +186,7 @@ export function CourtHoursPicker({
                     />
                   </>
                 ) : (
-                  <span className="text-sm text-foreground/50">
+                  <span className="text-sm text-foreground/60">
                     {t("noPlay")}
                   </span>
                 )}

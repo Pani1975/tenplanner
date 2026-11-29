@@ -153,7 +153,7 @@ function PhaseTargetsCard({ analytics }: { analytics: SessionAnalytics }) {
                   </div>
                   <div className="flex items-center gap-2 font-mono text-muted-foreground">
                     <span>{Math.round(t.actualPct)}%</span>
-                    <span className="text-muted-foreground/50">
+                    <span className="text-muted-foreground">
                       {tx("objetivoV1", { v1: t.targetPct })}</span>
                     <span
                       className={cn(

@@ -200,7 +200,7 @@ export function AdminUsersClient({
     <div className="space-y-4">
       {/* Search */}
       <form onSubmit={handleSearchSubmit} className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-foreground/40" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-foreground/60" />
         <input
           type="text"
           placeholder="Buscar por nombre o email…"
@@ -220,13 +220,13 @@ export function AdminUsersClient({
               "px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors whitespace-nowrap",
               filter === f
                 ? "bg-[#D6FF38] text-[#050505]"
-                : "bg-card text-foreground/55 ring-1 ring-foreground/10 hover:text-foreground"
+                : "bg-card text-foreground/60 ring-1 ring-foreground/10 hover:text-foreground"
             )}
           >
             {label}
           </Link>
         ))}
-        <span className="ml-auto text-[11px] text-foreground/35 tabular-nums">
+        <span className="ml-auto text-[11px] text-foreground/60 tabular-nums">
           {total.toLocaleString("es-ES")} total
         </span>
         <button
@@ -242,7 +242,7 @@ export function AdminUsersClient({
       {/* Mobile cards */}
       <div className="grid gap-3 md:hidden">
         {users.length === 0 && (
-          <div className="rounded-lg border border-foreground/12 bg-card/80 px-4 py-10 text-center text-sm text-foreground/40">
+          <div className="rounded-lg border border-foreground/12 bg-card/80 px-4 py-10 text-center text-sm text-foreground/60">
             No hay usuarios
           </div>
         )}
@@ -270,20 +270,20 @@ export function AdminUsersClient({
                 </div>
                 <button
                   onClick={() => void copyEmail(u.email)}
-                  className="mt-1 flex max-w-full items-center gap-1 text-left text-[11px] text-foreground/45 transition-colors hover:text-foreground/70"
+                  className="mt-1 flex max-w-full items-center gap-1 text-left text-[11px] text-foreground/60 transition-colors hover:text-foreground/70"
                 >
                   <span className="truncate">{u.email}</span>
                   <Copy className="size-2.5 shrink-0" />
                 </button>
               </div>
-              <span className="shrink-0 text-[11px] tabular-nums text-foreground/35">
+              <span className="shrink-0 text-[11px] tabular-nums text-foreground/60">
                 {new Date(u.createdAt).toLocaleDateString("es-ES")}
               </span>
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2 border-y border-foreground/10 py-3">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/35">
+                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/60">
                   Ejerc.
                 </p>
                 <p className="mt-1 text-sm tabular-nums text-foreground/75">
@@ -291,7 +291,7 @@ export function AdminUsersClient({
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/35">
+                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/60">
                   Global
                 </p>
                 <p className="mt-1 text-sm tabular-nums text-brand">
@@ -299,7 +299,7 @@ export function AdminUsersClient({
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/35">
+                <p className="text-[10px] uppercase tracking-[0.14em] text-foreground/60">
                   Sesiones
                 </p>
                 <p className="mt-1 text-sm tabular-nums text-foreground/75">
@@ -347,7 +347,7 @@ export function AdminUsersClient({
               <TableHead className="w-10">
                 <button
                   onClick={toggleSelectAll}
-                  className="text-foreground/40 hover:text-foreground transition-colors"
+                  className="text-foreground/60 hover:text-foreground transition-colors"
                 >
                   {allSelected ? (
                     <CheckSquare className="size-4" />
@@ -356,22 +356,22 @@ export function AdminUsersClient({
                   )}
                 </button>
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium">
+              <TableHead className="text-foreground/60 font-medium">
                 Usuario
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium">
+              <TableHead className="text-foreground/60 font-medium">
                 Rol
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium text-center">
+              <TableHead className="text-foreground/60 font-medium text-center">
                 Ejercicios
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium text-center">
+              <TableHead className="text-foreground/60 font-medium text-center">
                 Sesiones
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium">
+              <TableHead className="text-foreground/60 font-medium">
                 Registro
               </TableHead>
-              <TableHead className="text-foreground/50 font-medium text-right">
+              <TableHead className="text-foreground/60 font-medium text-right">
                 Acciones
               </TableHead>
             </TableRow>
@@ -381,7 +381,7 @@ export function AdminUsersClient({
               <TableRow>
                 <TableCell
                   colSpan={7}
-                  className="text-center text-foreground/40 py-10"
+                  className="text-center text-foreground/60 py-10"
                 >
                   No hay usuarios
                 </TableCell>
@@ -398,7 +398,7 @@ export function AdminUsersClient({
                 <TableCell>
                   <button
                     onClick={() => toggleSelect(u.id)}
-                    className="text-foreground/40 hover:text-brand transition-colors"
+                    className="text-foreground/60 hover:text-brand transition-colors"
                   >
                     {selected.has(u.id) ? (
                       <CheckSquare className="size-4 text-brand" />
@@ -421,7 +421,7 @@ export function AdminUsersClient({
                     </div>
                     <button
                       onClick={() => void copyEmail(u.email)}
-                      className="flex items-center gap-1 text-[11px] text-foreground/40 hover:text-foreground/70 transition-colors group"
+                      className="flex items-center gap-1 text-[11px] text-foreground/60 hover:text-foreground/70 transition-colors group"
                     >
                       <span>{u.email}</span>
                       <Copy className="size-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -434,7 +434,7 @@ export function AdminUsersClient({
                       {u.role}
                     </Badge>
                   ) : (
-                    <span className="text-foreground/30 text-xs">—</span>
+                    <span className="text-foreground/60 text-xs">—</span>
                   )}
                 </TableCell>
                 <TableCell className="text-center">
@@ -444,7 +444,7 @@ export function AdminUsersClient({
                         "text-xs tabular-nums flex items-center gap-1",
                         u.exerciseCount > 0
                           ? "text-foreground/70"
-                          : "text-foreground/25"
+                          : "text-foreground/60"
                       )}
                     >
                       <Dumbbell className="size-3" /> {u.exerciseCount}
@@ -463,13 +463,13 @@ export function AdminUsersClient({
                       "text-xs tabular-nums flex items-center justify-center gap-1",
                       u.sessionCount > 0
                         ? "text-foreground/70"
-                        : "text-foreground/25"
+                        : "text-foreground/60"
                     )}
                   >
                     <ClipboardList className="size-3" /> {u.sessionCount}
                   </span>
                 </TableCell>
-                <TableCell className="text-xs text-foreground/40 tabular-nums">
+                <TableCell className="text-xs text-foreground/60 tabular-nums">
                   {new Date(u.createdAt).toLocaleDateString("es-ES")}
                 </TableCell>
                 <TableCell className="text-right">
@@ -482,7 +482,7 @@ export function AdminUsersClient({
                         "p-1.5 rounded-lg transition-colors disabled:opacity-40",
                         u.isAdmin
                           ? "text-brand hover:text-foreground/60 hover:bg-foreground/8"
-                          : "text-foreground/40 hover:text-brand hover:bg-brand/10"
+                          : "text-foreground/60 hover:text-brand hover:bg-brand/10"
                       )}
                     >
                       {u.isAdmin ? (
@@ -497,7 +497,7 @@ export function AdminUsersClient({
                       }
                       disabled={busy === u.id}
                       title="Eliminar usuario"
-                      className="p-1.5 rounded-lg text-foreground/40 hover:text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-40"
+                      className="p-1.5 rounded-lg text-foreground/60 hover:text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-40"
                     >
                       <Trash2 className="size-4" />
                     </button>
@@ -512,7 +512,7 @@ export function AdminUsersClient({
       {/* Pagination */}
       {totalPages > 1 && (
         <footer className="flex items-center justify-between pt-1">
-          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/45 tabular-nums">
+          <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-foreground/60 tabular-nums">
             Pág. {page} / {totalPages}
           </p>
           <div className="flex items-center gap-4">
@@ -524,7 +524,7 @@ export function AdminUsersClient({
                 <ArrowLeft className="size-3" /> Anterior
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                 <ArrowLeft className="size-3" /> Anterior
               </span>
             )}
@@ -536,7 +536,7 @@ export function AdminUsersClient({
                 Siguiente <ArrowRight className="size-3" />
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/25">
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-foreground/30" aria-disabled="true">
                 Siguiente <ArrowRight className="size-3" />
               </span>
             )}

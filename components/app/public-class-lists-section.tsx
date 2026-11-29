@@ -86,7 +86,7 @@ export function PublicClassListsSection({
 
   return (
     <section className="space-y-2">
-      <p className="flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.24em] text-foreground/45">
+      <p className="flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.24em] text-foreground/60">
         <ListChecks className="size-3.5" />{" "}{tx("listasDeLaBiblioteca")}
       </p>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -110,13 +110,13 @@ export function PublicClassListsSection({
                     <span className="block truncate font-heading text-[15px] text-foreground">
                       {list.name}
                     </span>
-                    <span className="text-[11px] tabular-nums text-foreground/50">
+                    <span className="text-[11px] tabular-nums text-foreground/60">
                       {tx("v1ClaseV2", { v1: list.items.length, v2: list.items.length !== 1 ? "s" : "" })}
                     </span>
                   </span>
                   <ChevronDown
                     className={cn(
-                      "size-4 shrink-0 text-foreground/40 transition-transform",
+                      "size-4 shrink-0 text-foreground/60 transition-transform",
                       open && "rotate-180"
                     )}
                   />
@@ -150,11 +150,11 @@ export function PublicClassListsSection({
                           {item.name}
                         </span>
                         {item.nivel && (
-                          <span className="shrink-0 text-[10px] text-foreground/45">
+                          <span className="shrink-0 text-[10px] text-foreground/60">
                             {term(nivelLabel(item.nivel))}
                           </span>
                         )}
-                        <span className="shrink-0 text-[10px] tabular-nums text-foreground/45">
+                        <span className="shrink-0 text-[10px] tabular-nums text-foreground/60">
                           {item.duracionMinutes}′
                         </span>
                       </Link>

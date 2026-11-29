@@ -25,7 +25,7 @@ export default function LegalLayout({
               </div>
               <span className="font-heading text-lg font-semibold">
                 ten
-                <span className="italic text-[#6D7F00] dark:text-[#D6FF38]">
+                <span className="italic text-[#5F7000] dark:text-[#D6FF38]">
                   planner
                 </span>
               </span>
@@ -61,7 +61,7 @@ export default function LegalLayout({
   
             <div className="grid items-start gap-8 lg:grid-cols-[240px_1fr] lg:gap-14">
               <aside className="lg:sticky lg:top-24">
-                <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/50">
+                <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
                   Información legal
                 </p>
                 <nav className="space-y-2">
@@ -71,14 +71,14 @@ export default function LegalLayout({
                       href={item.href}
                       className="group grid grid-cols-[auto_1fr] items-baseline gap-3 rounded-lg border border-[#050505]/10 bg-white/60 px-3 py-3 text-[13px] text-foreground/75 transition-colors hover:border-[#D6FF38] hover:bg-white dark:border-white/10 dark:bg-white/[0.04]"
                     >
-                      <span className="font-sans text-[10px] tabular-nums tracking-[0.2em] text-foreground/40 group-hover:text-[#6D7F00] dark:group-hover:text-[#D6FF38]">
+                      <span className="font-sans text-[10px] tabular-nums tracking-[0.2em] text-foreground/60 group-hover:text-[#5F7000] dark:group-hover:text-[#D6FF38]">
                         {item.code}
                       </span>
                       <span>{item.label}</span>
                     </Link>
                   ))}
                 </nav>
-                <p className="mt-8 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/40">
+                <p className="mt-8 font-sans text-[10px] uppercase tracking-[0.22em] text-foreground/60">
                   Jurisdicción
                 </p>
                 <p className="mt-2 text-[12px] leading-relaxed text-foreground/60">
@@ -95,7 +95,7 @@ export default function LegalLayout({
         </div>
   
         <footer className="mt-16 border-t border-[#050505]/10 dark:border-white/10">
-          <div className="mx-auto max-w-[1180px] px-5 py-8 text-[12px] text-foreground/55 lg:px-10">
+          <div className="mx-auto max-w-[1180px] px-5 py-8 text-[12px] text-foreground/60 lg:px-10">
             © {new Date().getFullYear()} TenPlanner · Autoridad de control:{" "}
             <a
               href="https://www.aepd.es"

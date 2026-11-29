@@ -127,7 +127,7 @@ export function ClassDatesCalendar({
           type="button"
           onClick={() => changeMonth(-1)}
           aria-label={tx("mesAnterior")}
-          className="flex size-8 items-center justify-center rounded-lg text-foreground/50 hover:bg-foreground/10 hover:text-foreground"
+          className="flex size-8 items-center justify-center rounded-lg text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -138,14 +138,14 @@ export function ClassDatesCalendar({
           type="button"
           onClick={() => changeMonth(1)}
           aria-label={tx("mesSiguiente")}
-          className="flex size-8 items-center justify-center rounded-lg text-foreground/50 hover:bg-foreground/10 hover:text-foreground"
+          className="flex size-8 items-center justify-center rounded-lg text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
         >
           <ChevronRight className="size-4" />
         </button>
       </div>
 
       <div>
-        <div className="mb-1 grid grid-cols-7 text-center text-[10px] font-bold uppercase text-foreground/35">
+        <div className="mb-1 grid grid-cols-7 text-center text-[10px] font-bold uppercase text-foreground/60">
           {WEEKDAY_HEADERS.map((h) => (
             <span key={h}>{h}</span>
           ))}
@@ -169,7 +169,7 @@ export function ClassDatesCalendar({
                   inMonth &&
                     !isSelected &&
                     "text-foreground/80 hover:bg-foreground/10",
-                  isPast && inMonth && !isSelected && "text-foreground/35",
+                  isPast && inMonth && !isSelected && "text-foreground/60",
                   isSelected && "bg-[#D6FF38] text-[#050505]"
                 )}
               >
@@ -198,7 +198,7 @@ export function ClassDatesCalendar({
       </div>
 
       {schedule.length > 0 && (
-        <p className="text-[11px] text-foreground/45">
+        <p className="text-[11px] text-foreground/60">
           <span className="mr-1 inline-block size-1.5 rounded-full bg-brand" />
           {term("Días habituales de este grupo:")}{" "}
           {sortSchedule(schedule)

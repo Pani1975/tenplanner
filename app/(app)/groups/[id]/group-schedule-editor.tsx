@@ -110,7 +110,7 @@ export function GroupScheduleEditor({
           <div className="relative w-full overflow-hidden rounded-t-3xl border border-foreground/15 bg-background shadow-2xl sm:max-w-md sm:rounded-3xl">
             <div className="flex items-center justify-between border-b border-foreground/10 px-5 pb-4 pt-5">
               <div className="min-w-0">
-                <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/40">
+                <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/60">
                   {tx("horarioHabitual")}
                 </p>
                 <h2 className="truncate text-lg font-black text-foreground">
@@ -121,14 +121,14 @@ export function GroupScheduleEditor({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={tx("cerrar")}
-                className="flex size-8 items-center justify-center rounded-xl text-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+                className="flex size-8 items-center justify-center rounded-xl text-foreground/60 hover:bg-foreground/10 hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
             </div>
 
             <div className="max-h-[60vh] space-y-2 overflow-y-auto p-4">
-              <p className="mb-1 text-xs text-foreground/50">
+              <p className="mb-1 text-xs text-foreground/60">
                 {tx("eligeLosDiasEn")}
               </p>
               <WeeklySchedulePicker value={schedule} onChange={setSchedule} />

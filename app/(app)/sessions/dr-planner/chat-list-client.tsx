@@ -75,14 +75,14 @@ export function ChatListClient({ chats: initialChats }: { chats: ChatItem[] }) {
               >
                 {tx("sesiones")}
               </Link>
-              <span className="text-[11px] font-black uppercase text-white/25">
+              <span className="text-[11px] font-black uppercase text-white/60">
                 /
               </span>
               <p className="rounded-full bg-[#D6FF38] px-3 py-1 text-[11px] font-black uppercase text-[#050505]">
                 {tx("drPlannerIa")}
               </p>
             </div>
-            <p className="rounded-full border border-white/12 px-3 py-1 text-[11px] font-black tabular-nums text-white/45">
+            <p className="rounded-full border border-white/12 px-3 py-1 text-[11px] font-black tabular-nums text-white/60">
               № {String(chats.length).padStart(3, "0")}
             </p>
           </div>
@@ -117,7 +117,7 @@ export function ChatListClient({ chats: initialChats }: { chats: ChatItem[] }) {
             <h2 className="mb-3 text-3xl font-black text-foreground">
               {tx("aunNoHasHablado")}
             </h2>
-            <p className="text-[13px] text-foreground/55 max-w-md mx-auto mb-6">
+            <p className="text-[13px] text-foreground/60 max-w-md mx-auto mb-6">
               {tx("iniciaUnaConversacionPara")}
             </p>
             <button
@@ -139,10 +139,10 @@ export function ChatListClient({ chats: initialChats }: { chats: ChatItem[] }) {
               <p className="text-[10px] font-black tabular-nums text-brand">
                 01
               </p>
-              <p className="text-[10px] font-black uppercase text-foreground/50">
+              <p className="text-[10px] font-black uppercase text-foreground/60">
                 {tx("historialOrdenadasPorUltima")}
               </p>
-              <p className="text-[10px] font-black tabular-nums text-foreground/40">
+              <p className="text-[10px] font-black tabular-nums text-foreground/60">
                 {chats.length}
               </p>
             </div>
@@ -157,25 +157,25 @@ export function ChatListClient({ chats: initialChats }: { chats: ChatItem[] }) {
                       href={`/sessions/dr-planner/${chat.id}`}
                       className="grid grid-cols-[auto_1fr_auto] items-center gap-5 px-4 py-4 transition-colors hover:bg-brand/[0.025]"
                     >
-                      <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/35 w-8">
+                      <span className="font-sans text-[10px] tabular-nums tracking-[0.18em] text-foreground/60 w-8">
                         {String(idx + 1).padStart(3, "0")}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-[17px] font-black text-foreground transition-colors group-hover:text-brand">
                           {chat.title}
                         </p>
-                        <p className="text-[11px] text-foreground/45 mt-0.5 tabular-nums tracking-wide">
+                        <p className="text-[11px] text-foreground/60 mt-0.5 tabular-nums tracking-wide">
                           {formatRelative(chat.updatedAt, intlLocale)}
                         </p>
                       </div>
-                      <span className="pr-10 text-[11px] font-black text-foreground/40 transition-colors group-hover:text-brand">
+                      <span className="pr-10 text-[11px] font-black text-foreground/60 transition-colors group-hover:text-brand">
                         →
                       </span>
                     </Link>
                     <button
                       onClick={(e) => handleDelete(chat.id, e)}
                       disabled={deletingId === chat.id}
-                      className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center text-foreground/35 transition-colors hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100"
+                      className="absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center text-foreground/60 transition-colors hover:text-destructive sm:opacity-0 sm:group-hover:opacity-100"
                       aria-label={tx("eliminar")}
                     >
                       {deletingId === chat.id ? (
@@ -191,8 +191,8 @@ export function ChatListClient({ chats: initialChats }: { chats: ChatItem[] }) {
           </section>
         )}
 
-        <footer className="grid gap-3 pt-2 text-[11px] text-foreground/45 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-4">
-          <p className="max-w-md text-[13px] font-semibold text-foreground/55">
+        <footer className="grid gap-3 pt-2 text-[11px] text-foreground/60 sm:grid-cols-[1fr_auto] sm:items-end sm:gap-4">
+          <p className="max-w-md text-[13px] font-semibold text-foreground/60">
             {tx("laMejorSesionEmpieza")}
           </p>
           <p className="font-black uppercase tabular-nums">{tx("tenplannerIa")}</p>

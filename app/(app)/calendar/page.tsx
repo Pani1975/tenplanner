@@ -369,7 +369,7 @@ export default async function CalendarPage({ searchParams }: PageProps) {
         </header>
         {clubMembers.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 shadow-[0_12px_40px_rgba(5,5,5,0.04)] dark:border-white/10 dark:bg-white/[0.045]">
-            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/45">
+            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
               {tx("monitor")}
             </span>
             <Link
