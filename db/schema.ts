@@ -3069,3 +3069,28 @@ export const playerTasks = pgTable(
   },
   (t) => [index("player_tasks_user_idx").on(t.userId, t.dueDate)]
 );
+
+/**
+ * Consultas del formulario de dudas del Centro de ayuda (monitores, clubes,
+ * jugadores y zona general). Solo las ve el administrador.
+ */
+export const supportInquiries = pgTable(
+  "support_inquiries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    /** monitor | club | jugador | general */
+    audience: varchar("audience", { length: 20 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull(),
+    message: text("message").notNull(),
+    /** Cuenta que la envió, si tenía sesión iniciada. */
+    userId: uuid("user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    handledAt: timestamp("handled_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("support_inquiries_created_idx").on(t.createdAt)]
+);

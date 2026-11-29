@@ -36,6 +36,7 @@ const PUBLIC_PREFIXES = [
   "/ficha-monitor/",
   "/api/cron/",
   "/api/public/sport",
+  "/api/public/consultas",
   "/api/public/reservas/",
   "/reservar/",
   "/t/",
