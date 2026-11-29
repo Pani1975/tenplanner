@@ -3030,6 +3030,8 @@ export const playerProfiles = pgTable(
     lastName: varchar("last_name", { length: 120 }).notNull(),
     birthDate: date("birth_date"),
     showPhoto: boolean("show_photo").default(false).notNull(),
+    // "gallery:<id>" (dibujo de la galería) o URL pública de una foto.
+    avatar: text("avatar"),
     clubName: varchar("club_name", { length: 120 }),
     dominantHand: varchar("dominant_hand", { length: 10 }), // "right" | "left"
     favoriteShot: varchar("favorite_shot", { length: 20 }),

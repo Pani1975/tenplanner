@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CoachAvatar } from "@/components/app/coach-avatar";
 import { notFound } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { dmSans } from "@/app/fonts/dm-sans";
@@ -51,12 +52,12 @@ export default async function PublicPlayerPage({ params }: Props) {
     <div className={`${dmSans.variable} min-h-[100dvh] bg-background text-foreground`}>
       <header className="bg-[#050505] px-5 pb-10 pt-6 text-white">
         <div className="mx-auto flex max-w-3xl flex-col gap-5 sm:flex-row sm:items-center">
-          {p.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={p.photoUrl}
-              alt={p.name}
-              className="size-24 shrink-0 rounded-full object-cover ring-4 ring-[#D6FF38]"
+          {p.avatar || p.photoUrl ? (
+            <CoachAvatar
+              avatar={p.avatar}
+              fallbackImage={p.photoUrl}
+              name={p.name}
+              className="size-24 ring-4 ring-[#D6FF38]"
             />
           ) : (
             <div className="grid size-24 shrink-0 place-items-center rounded-full bg-[#D6FF38] text-3xl font-black text-[#050505]">

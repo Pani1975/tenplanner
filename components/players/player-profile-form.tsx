@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CoachAvatarPicker } from "@/components/app/coach-avatar-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ export interface ProfileFormValues {
   lastName: string;
   birthDate: string;
   showPhoto: boolean;
+  avatar: string | null;
   clubName: string;
   dominantHand: string;
   startedAge: string;
@@ -208,40 +209,29 @@ export function PlayerProfileForm({
       </section>
 
       <section className="tp-panel space-y-4 p-4 sm:p-6">
-        <h2 className="text-base font-black text-foreground">Foto</h2>
-        <div className="flex items-center gap-4">
-          {photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={photoUrl}
-              alt=""
-              className="size-16 shrink-0 rounded-full object-cover"
-            />
-          ) : (
-            <div className="grid size-16 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-lg font-black text-foreground/50">
-              {(values.firstName[0] ?? "") + (values.lastName[0] ?? "")}
-            </div>
-          )}
-          <div className="space-y-2 text-sm">
-            <label className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                checked={values.showPhoto}
-                disabled={!photoUrl}
-                onChange={(e) => set("showPhoto", e.target.checked)}
-                className="mt-1 size-4"
-              />
-              <span>Mostrar mi foto en el perfil público</span>
-            </label>
-            <p className="text-xs text-muted-foreground">
-              Es la foto de tu cuenta. Puedes cambiarla en{" "}
-              <Link href="/profile" className="font-semibold underline">
-                Cuenta
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+        <h2 className="text-base font-black text-foreground">Foto o avatar</h2>
+        <CoachAvatarPicker
+          value={values.avatar}
+          onChange={(v) => set("avatar", v)}
+          name={`${values.firstName} ${values.lastName}`}
+          allowUpload
+        />
+        {!values.avatar && photoUrl && (
+          <p className="text-xs text-muted-foreground">
+            Si no eliges nada, se usa la foto de tu cuenta.
+          </p>
+        )}
+        <FieldError id="avatar-error" message={errors.avatar} />
+        <label className="flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={values.showPhoto}
+            disabled={!values.avatar && !photoUrl}
+            onChange={(e) => set("showPhoto", e.target.checked)}
+            className="mt-1 size-4"
+          />
+          <span>Mostrar mi foto o avatar en el perfil público</span>
+        </label>
       </section>
 
       <section className="tp-panel space-y-3 p-4 sm:p-6">

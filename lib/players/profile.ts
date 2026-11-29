@@ -1,4 +1,5 @@
 import { isAdult } from "@/lib/age";
+import { isAllowedAvatar } from "@/lib/coach-avatars";
 
 /**
  * Perfil del jugador: validación (formulario y API) y lo que se publica.
@@ -18,6 +19,7 @@ export interface ProfileInput {
   lastName?: unknown;
   birthDate?: unknown;
   showPhoto?: unknown;
+  avatar?: unknown;
   clubName?: unknown;
   dominantHand?: unknown;
   startedAge?: unknown;
@@ -31,6 +33,7 @@ export interface ProfileData {
   lastName: string;
   birthDate: string | null;
   showPhoto: boolean;
+  avatar: string | null;
   clubName: string | null;
   dominantHand: string | null;
   startedAge: number | null;
@@ -127,6 +130,13 @@ export function validateProfile(
       errors.isPublic = "Los menores de 18 años no pueden tener perfil público.";
   }
 
+  const avatar =
+    typeof input.avatar === "string" && input.avatar.trim()
+      ? input.avatar.trim()
+      : null;
+  if (avatar && (avatar.length > 1000 || !isAllowedAvatar(avatar)))
+    errors.avatar = "Imagen no válida.";
+
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   return {
@@ -136,6 +146,7 @@ export function validateProfile(
       lastName,
       birthDate,
       showPhoto: input.showPhoto === true,
+      avatar,
       clubName,
       dominantHand: hand || null,
       startedAge,
