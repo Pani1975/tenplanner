@@ -53,6 +53,23 @@ const ok = (data: unknown = { ok: true }) => NextResponse.json({ data });
 const fail = (error: string, status = 400) =>
   NextResponse.json({ error }, { status });
 
+// Eventos del registro en los registros de Vercel. Nunca correo, nombre ni
+// contraseña: solo tipo de cuenta y códigos.
+function logRegisterEvent(
+  event: "register_started" | "register_failed" | "register_completed",
+  accountType: string,
+  extra: Record<string, string | boolean> = {}
+) {
+  console.log(
+    JSON.stringify({
+      event,
+      accountType,
+      ...extra,
+      timestamp: new Date().toISOString(),
+    })
+  );
+}
+
 async function readJson(request: Request): Promise<unknown> {
   try {
     return await request.json();
@@ -98,8 +115,13 @@ export async function POST(request: Request, ctx: Ctx) {
       const tooMany = await limited(request, "sign-up", 10);
       if (tooMany) return tooMany;
       const parsed = signUpSchema.safeParse(body);
-      if (!parsed.success) return fail("invalid");
+      if (!parsed.success) {
+        logRegisterEvent("register_failed", "desconocido", { code: "invalid" });
+        return fail("invalid");
+      }
       const v = parsed.data;
+      const accountType = v.club ? "club" : (v.accountType ?? "monitor");
+      logRegisterEvent("register_started", accountType);
       const { data, error } = await supabase.auth.signUp({
         email: v.email,
         password: v.password,
@@ -124,8 +146,18 @@ export async function POST(request: Request, ctx: Ctx) {
           },
         },
       });
-      if (error) return fail(error.message);
+      if (error) {
+        logRegisterEvent("register_failed", accountType, {
+          code: error.code ?? "unknown",
+        });
+        return fail(error.message);
+      }
       const identities = data.user?.identities;
+      // Supabase no da error si el correo ya existe: se marca aparte.
+      logRegisterEvent("register_completed", accountType, {
+        needsEmailConfirmation: !data.session,
+        alreadyRegistered: Array.isArray(identities) && identities.length === 0,
+      });
       return ok({
         userId: data.user?.id ?? null,
         email: data.user?.email ?? null,
