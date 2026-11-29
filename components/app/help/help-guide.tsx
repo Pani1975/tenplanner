@@ -194,7 +194,7 @@ const coachSteps: Step[] = [
   {
     title: "Si trabajas en un club",
     description:
-      "Acepta la invitación del club desde Mi club. Verás su contenido (Ejercicios club, Clases club, Sesiones club) junto al tuyo, y podrás elegir las pistas del club al montar una sesión. Cada monitor conserva su propio panel.",
+      "Acepta la invitación del club desde Mi club. Después cambias de modo con el selector (barra superior en el móvil, barra lateral en el ordenador): en Modo club entras en el entorno compartido del club (Ejercicios club, Clases club, Sesiones club y sus pistas) y en Modo particular, en tu espacio particular.",
     icon: Building2,
   },
 ];
@@ -293,7 +293,7 @@ const clubSteps: Step[] = [
   {
     title: "Elige tu modo de trabajo",
     description:
-      "Cambias entre el Modo club (ejercicios, clases y sesiones del club) y el Modo gestión (panel, informes, monitores, calendario, alumnos, grupos, reservas y mensajes). En el móvil el selector está en la barra superior; en el ordenador, en la barra lateral.",
+      "Cambias entre el Modo club (ejercicios, clases y sesiones del club) y el Modo gestión (panel, informes, monitores, calendario, alumnos, grupos, reservas y mensajes). En el móvil el selector está en la barra superior; en el ordenador, en la barra lateral. Los monitores del club, en cambio, alternan entre el Modo club (el entorno compartido del club) y el Modo particular (su espacio particular).",
     icon: LayoutDashboard,
   },
   {
@@ -474,7 +474,7 @@ const coachSections: Section[] = [
     icon: Building2,
     items: [
       "En Mi club ves a cuál perteneces y aceptas las invitaciones. Cuando aceptas, el club obtiene acceso compartido a tus sesiones, alumnos, grupos y calendario, y tú sigues con tu propio panel.",
-      "Verás el contenido del club en las entradas Ejercicios club, Clases club y Sesiones club, junto al tuyo.",
+      "Con el selector de modo (barra superior en el móvil, barra lateral en el ordenador) eliges dónde trabajas: en Modo club accedes al entorno compartido del club (Ejercicios club, Clases club y Sesiones club); en Modo particular, a tu espacio particular, que solo ves tú.",
       "Al montar una sesión puedes elegir las pistas del club; así aparece en las Reservas del club y se evitan coincidencias. Si no eliges pista, la app te lo avisa.",
       "De los alumnos del club solo ves los datos principales; la ficha completa solo la ve el club, en Modo gestión.",
       "Los datos de contacto de los inscritos en los torneos del club solo los ve el administrador del club.",
@@ -646,6 +646,7 @@ const clubSections: Section[] = [
     items: [
       "Cambias de modo con el selector: en el móvil está en la barra superior y en el ordenador, en la barra lateral. El Modo club es el contenido del club: Ejercicios, Clases, Sesiones, Objetivos y Mi club.",
       "El Modo gestión es para administrar: Panel, Informes, Monitores, Calendario, Torneos, Alumnos, Grupos, Reservas de pistas y Mensajes. Los Mensajes privados solo están en este modo.",
+      "Los monitores del club tienen otro selector: en Modo club acceden al entorno compartido del club y en Modo particular, a su espacio particular.",
     ],
   },
   {
