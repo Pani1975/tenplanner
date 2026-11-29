@@ -68,6 +68,38 @@ function StepList({ steps }: { steps: Step[] }) {
   );
 }
 
+/** Vídeo vertical de la guía rápida (con música; solo se descarga al darle a play). */
+function GuideVideo({
+  src,
+  poster,
+  title,
+}: {
+  src: string;
+  poster: string;
+  title: string;
+}) {
+  return (
+    <figure className="mb-4 flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-6">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={poster}
+        aria-label={title}
+        className="aspect-[9/16] w-full max-w-[300px] rounded-2xl border border-[#050505]/10 bg-[#050505] dark:border-white/10"
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <figcaption className="text-center text-sm leading-6 text-foreground/66 sm:text-left">
+        <span className="block font-black text-foreground">
+          La guía en un minuto
+        </span>
+        Mira el vídeo o sigue los pasos de abajo.
+      </figcaption>
+    </figure>
+  );
+}
+
 interface Section {
   title: string;
   icon: React.ElementType;
@@ -176,7 +208,7 @@ const coachSteps: Step[] = [
   {
     title: "Informes y mensajes",
     description:
-      "En Informes puedes crear informes personalizados de tus alumnos. En Mensajes te comunicas con tu club y con tus alumnos.",
+      "Desde la ficha de cada alumno generas un informe en PDF del periodo que elijas. En Mensajes te comunicas con tu club y con tus alumnos.",
     icon: FileText,
   },
   {
@@ -388,7 +420,7 @@ const coachSections: Section[] = [
     title: "Informes y mensajes",
     icon: FileText,
     items: [
-      "En Informes puedes crear informes personalizados de tus alumnos.",
+      "Desde la ficha de cada alumno (botón «Informe PDF») generas un informe del periodo que elijas.",
       "En Mensajes te comunicas con tu club y con tus alumnos.",
     ],
   },
@@ -790,7 +822,16 @@ export function HelpGuide({
         {(["coach", "club", "player"] as const).map((key) => (
           <TabsContent key={key} value={key} className="mt-4 w-full">
             {level === "quick" ? (
-              <StepList steps={stepsByTab[key]} />
+              <>
+                {key === "coach" && (
+                  <GuideVideo
+                    src="/ayuda/guia-rapida-monitores.mp4"
+                    poster="/ayuda/guia-rapida-monitores.jpg"
+                    title="Vídeo: guía rápida para monitores"
+                  />
+                )}
+                <StepList steps={stepsByTab[key]} />
+              </>
             ) : (
               <SectionList sections={sectionsByTab[key]} />
             )}
