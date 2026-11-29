@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { getSiteUrl } from "@/lib/email";
+import { notifyAdminsOfInquiry } from "@/lib/support/notify";
 import { z } from "zod";
 import { db } from "@/db";
 import { supportInquiries } from "@/db/schema";
@@ -49,6 +51,8 @@ export async function POST(request: Request) {
 
   try {
     await db.insert(supportInquiries).values({ ...data, userId });
+    const siteUrl = getSiteUrl(request.url);
+    after(() => notifyAdminsOfInquiry(data, siteUrl));
     return NextResponse.json(
       { data: { ok: true } },
       { headers: { "Cache-Control": "no-store" } }
