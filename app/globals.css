@@ -623,3 +623,40 @@
   outline: 2px solid #5f7000;
   outline-offset: 2px;
 }
+
+/* Apariciones de la portada (components/landing/landing-reveal.tsx y
+   library-tabs.tsx), sin librería de animación. */
+.tp-reveal,
+.tp-reveal-item {
+  opacity: 0;
+  transform: translateY(var(--tp-y, 22px));
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tp-reveal[data-shown],
+.tp-stagger[data-shown] .tp-reveal-item,
+.tp-rise {
+  opacity: 1;
+  transform: none;
+}
+.tp-rise {
+  animation: tp-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-reveal,
+  .tp-reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tp-rise {
+    animation: none;
+  }
+}

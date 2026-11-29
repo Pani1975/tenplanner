@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "motion/react";
 import {
   ClipboardList,
   Clock3,
@@ -45,7 +44,6 @@ type LibraryPreview = {
 
 type Tab = "exercises" | "classes";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 const tabs: Array<{
   id: Tab;
@@ -166,7 +164,6 @@ export function LibrarySection({
 }) {
   const t = useTranslations("landing.library");
   const [tab, setTab] = useState<Tab>("exercises");
-  const reduced = useReducedMotion();
 
   const items =
     tab === "exercises"
@@ -215,34 +212,17 @@ export function LibrarySection({
         </div>
 
         {items.length > 0 ? (
-          <motion.div
-            key={tab}
-            initial={reduced ? false : "hidden"}
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: 0.07, delayChildren: 0.05 },
-              },
-            }}
-            className="mt-9 grid gap-4 md:grid-cols-3"
-          >
-            {items.map((item) => (
-              <motion.div
+          <div key={tab} className="mt-9 grid gap-4 md:grid-cols-3">
+            {items.map((item, i) => (
+              <div
                 key={item.href}
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.5, ease },
-                  },
-                }}
+                className="tp-rise"
+                style={{ animationDelay: `${0.05 + i * 0.07}s` }}
               >
                 <PreviewCard item={item} />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         ) : (
           <div className="mt-9 rounded-xl border border-white/10 bg-white/[0.045] px-5 py-8 text-sm font-semibold text-white/55">
             {t("empty")}

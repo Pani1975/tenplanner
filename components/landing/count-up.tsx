@@ -1,12 +1,12 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 
 /**
  * Número que sube desde 0 al entrar en pantalla. El HTML del servidor ya
- * lleva el valor final (para buscadores y sin JavaScript).
+ * lleva el valor final (para buscadores y sin JavaScript). Sin librerías:
+ * IntersectionObserver + requestAnimationFrame.
  */
 export function CountUp({
   value,
@@ -17,19 +17,36 @@ export function CountUp({
 }) {
   const intlLocale = useLocale() === "en" ? "en-GB" : "es-ES";
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduced = useReducedMotion();
   const [shown, setShown] = useState(value);
 
   useEffect(() => {
-    if (!inView || reduced) return;
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setShown(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, reduced, value]);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const start = performance.now();
+        const duration = 1800;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          // Curva parecida a cubic-bezier(0.16, 1, 0.3, 1): rápida y frena.
+          const eased = 1 - Math.pow(1 - t, 4);
+          setShown(Math.round(value * eased));
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
 
   return (
     <span ref={ref} className={className}>

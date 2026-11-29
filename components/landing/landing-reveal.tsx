@@ -1,9 +1,38 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+/**
+ * Aparición suave al entrar en pantalla, solo con CSS (clases `tp-reveal*`
+ * de globals.css) y un IntersectionObserver. Antes usaba la librería
+ * `motion`, que añadía ~55 KB comprimidos a la portada.
+ * Con «reducir movimiento» del sistema se ve todo sin animación.
+ */
+function useShownOnce<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || shown) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      // Umbral 0 con margen: también sirve para bloques más altos que la pantalla.
+      { threshold: 0, rootMargin: "0px 0px -12% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shown]);
+  return [ref, shown] as const;
+}
 
 export function Reveal({
   children,
@@ -16,19 +45,21 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-
+  const [ref, shown] = useShownOnce<HTMLDivElement>();
   return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease, delay }}
-      className={className}
+    <div
+      ref={ref}
+      data-shown={shown || undefined}
+      className={className ? `tp-reveal ${className}` : "tp-reveal"}
+      style={
+        {
+          "--tp-y": `${y}px`,
+          transitionDelay: delay ? `${delay}s` : undefined,
+        } as React.CSSProperties
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -41,24 +72,22 @@ export function RevealStagger({
   className?: string;
   stagger?: number;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-
+  const [ref, shown] = useShownOnce<HTMLDivElement>();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.querySelectorAll<HTMLElement>(".tp-reveal-item").forEach((item, i) => {
+      item.style.transitionDelay = `${0.05 + i * stagger}s`;
+    });
+  }, [ref, stagger]);
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: { staggerChildren: stagger, delayChildren: 0.05 },
-        },
-      }}
-      className={className}
+    <div
+      ref={ref}
+      data-shown={shown || undefined}
+      className={className ? `tp-stagger ${className}` : "tp-stagger"}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -71,18 +100,12 @@ export function RevealItem({
   className?: string;
   y?: number;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) return <div className={className}>{children}</div>;
-
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
-      }}
-      className={className}
+    <div
+      className={className ? `tp-reveal-item ${className}` : "tp-reveal-item"}
+      style={{ "--tp-y": `${y}px` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
