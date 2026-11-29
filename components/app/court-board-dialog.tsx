@@ -24,7 +24,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { createClient } from "@/lib/supabase/client";
+import { uploadFile } from "@/lib/supabase/client";
 import { embedPngText, readPngText } from "@/lib/png-text";
 import { cn } from "@/lib/utils";
 import type { ResourceData } from "@/components/app/resource-form-dialog";
@@ -48,7 +48,7 @@ import {
 } from "@/lib/court-board";
 import { useTranslations } from "next-intl";
 
-const RESOURCES_BUCKET = "resources";
+const RESOURCES_BUCKET = "resources" as const;
 const BOARD_KEY = "tenplanner-board";
 
 type Tool =
@@ -591,16 +591,10 @@ export function CourtBoardDialog({
         { type: "image/png" }
       );
       const base = `${userId}/${DRAWINGS_FOLDER}/${Date.now()}`;
-      const supabase = createClient();
-
-      const { error: pngErr } = await supabase.storage
-        .from(RESOURCES_BUCKET)
-        .upload(`${base}.png`, png, { contentType: "image/png", upsert: true });
-      if (pngErr) throw pngErr;
-
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from(RESOURCES_BUCKET).getPublicUrl(`${base}.png`);
+      const publicUrl = await uploadFile(RESOURCES_BUCKET, `${base}.png`, png, {
+        contentType: "image/png",
+        upsert: true,
+      });
 
       const res = await fetch(
         editing ? `/api/resources/${editing.id}` : "/api/resources",

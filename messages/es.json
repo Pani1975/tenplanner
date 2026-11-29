@@ -355,6 +355,7 @@
       "errEmailExists": "Ya existe una cuenta con este correo. Entra o recupera la contraseña.",
       "errEmailRegistered": "Ese email ya está registrado en TenPlanner.",
       "errResend": "No se pudo reenviar el correo. Prueba de nuevo en unos minutos.",
+      "errTryAgain": "No se pudo completar. Prueba de nuevo en unos minutos.",
       "createdKicker": "Cuenta creada",
       "confirmTitle": "Confirma tu correo",
       "confirmText": "Hemos enviado un enlace de verificación a <b>{email}</b>. Cuando lo confirmes podrás iniciar sesión.",
@@ -3146,7 +3147,8 @@
       "guiaRapida": "Guía rápida",
       "guiaCompleta": "Guía completa",
       "monitores": "Monitores",
-      "clubes": "Clubes"
+      "clubes": "Clubes",
+      "jugadores": "Jugadores"
     },
     "s_app_mediauploader": {
       "noSePudieronCargar": "No se pudieron cargar tus dibujos.",

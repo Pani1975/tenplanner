@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/client";
+import { authAction } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,12 +33,11 @@ export default function ForgotPasswordPage() {
   async function onSubmit(values: Values) {
     setLoading(true);
     setServerError(null);
-    const supabase = createClient();
-    const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+    const { error } = await authAction("forgot-password", {
+      email: values.email,
     });
     if (error) {
-      setServerError(error.message);
+      setServerError(error);
       setLoading(false);
       return;
     }

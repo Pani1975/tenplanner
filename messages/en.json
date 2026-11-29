@@ -355,6 +355,7 @@
       "errEmailExists": "An account with this email already exists. Log in or reset your password.",
       "errEmailRegistered": "That email is already registered on TenPlanner.",
       "errResend": "The email could not be resent. Try again in a few minutes.",
+      "errTryAgain": "Something went wrong. Try again in a few minutes.",
       "createdKicker": "Account created",
       "confirmTitle": "Confirm your email",
       "confirmText": "We have sent a verification link to <b>{email}</b>. Once you confirm it you can log in.",
@@ -3145,7 +3146,8 @@
       "guiaRapida": "Quick guide",
       "guiaCompleta": "Full guide",
       "monitores": "Coaches",
-      "clubes": "Clubs"
+      "clubes": "Clubs",
+      "jugadores": "Players"
     },
     "s_app_mediauploader": {
       "noSePudieronCargar": "Your drawings could not be loaded.",

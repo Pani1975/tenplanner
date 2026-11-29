@@ -6,19 +6,26 @@ import { cn } from "@/lib/utils";
 import {
   Bot,
   Brain,
+  Building2,
+  CalendarCheck,
   CalendarDays,
   ClipboardList,
   Dumbbell,
   FileText,
   GraduationCap,
   Heart,
+  Layers,
   LayoutDashboard,
   MapPin,
+  Medal,
   MessageSquare,
   Palette,
   Settings2,
   ShieldCheck,
   Sparkles,
+  Swords,
+  Trophy,
+  UserRound,
   Users,
   Users2,
   Wrench,
@@ -108,34 +115,40 @@ function SectionList({ sections }: { sections: Section[] }) {
 
 const coachSteps: Step[] = [
   {
-    title: "Elige tu deporte",
-    description:
-      "Arriba del todo puedes cambiar entre tenis, pádel y pickleball. Cada deporte tiene su propia biblioteca, sesiones y calendario.",
-    icon: Sparkles,
-  },
-  {
     title: "Mira tu Biblioteca",
     description:
-      "En Ejercicios y Clases encontrarás contenido ya disponible (de Ten Planner, de tu club o tuyo propio). Puedes crear el tuyo y marcar favoritos para encontrarlo rápido.",
+      "En Ejercicios y Clases encontrarás contenido de tenis ya disponible (de Ten Planner, de tu club o tuyo propio). Filtra por nivel, golpe y objetivo, marca favoritos y crea los tuyos.",
     icon: Dumbbell,
   },
   {
     title: "Da de alta a tus alumnos",
     description:
-      "En Alumnos registra sus fichas. Si entrenas a varios a la vez, crea un Grupo para no repetir el proceso en cada sesión.",
+      "En Alumnos registra sus fichas (puedes guardar enlaces a vídeos de sus partidos). Si entrenas a varios a la vez, crea un Grupo con sus días y su hora de inicio y de fin.",
     icon: Users,
   },
   {
     title: "Crea tu primera sesión",
     description:
-      "Desde Sesiones → Nueva sesión, arma la sesión paso a paso, a partir de una clase de tu biblioteca, o con la creación rápida. El nombre sigue el código AAMMDD_Grupo (p. ej. 260930_Galácticas).",
+      "Desde Sesiones → Nueva sesión. Paso 1: para quién (un grupo, uno o varios alumnos o un alumno nuevo), cuándo, y en qué pista y lugar. Paso 2: cómo montarla — que la diseñe Ten Planner, elegir una clase del catálogo, reutilizar una sesión pasada o crearla desde cero.",
     icon: ClipboardList,
   },
   {
-    title: "Repite sesiones automáticamente",
+    title: "Usa dos pistas si lo necesitas",
     description:
-      "Si una sesión se repite cada semana, márcala como recurrente y elige hasta qué fecha del curso quieres generarla.",
+      "Puedes repartir los ejercicios entre dos pistas, indicar quién dirige cada una, hacer que dos grupos roten de pista o que cada alumno pase por turnos. La sesión ocupa las dos pistas en Reservas.",
+    icon: Layers,
+  },
+  {
+    title: "Nombre y repetición",
+    description:
+      "El nombre sale solo (AAMMDD_Grupo, o AAMMDD_SG si no hay grupo) y puedes cambiarlo. Si la sesión se repite cada semana, márcala como recurrente y elige hasta qué fecha del curso quieres generarla.",
     icon: CalendarDays,
+  },
+  {
+    title: "Da la clase y pasa asistencia",
+    description:
+      "Abre la sesión en modo Ejecutar para seguirla con cronómetro, bloque a bloque. Al terminar, registra la asistencia y cómo fue: todo queda en el historial de cada alumno.",
+    icon: CalendarCheck,
   },
   {
     title: "Guarda tus favoritas",
@@ -144,16 +157,73 @@ const coachSteps: Step[] = [
     icon: Heart,
   },
   {
-    title: "Consulta el Calendario y tus Lugares",
+    title: "Calendario, Lugares y Reservas",
     description:
-      "El Calendario te muestra la semana de un vistazo. En Lugares guarda las pistas o instalaciones donde entrenas habitualmente.",
+      "El Calendario muestra tus sesiones y los torneos que usan pistas. En Lugares guardas las pistas o instalaciones donde entrenas, y en Reservas de pistas ves su ocupación por día, semana, mes o año.",
     icon: MapPin,
+  },
+  {
+    title: "Organiza un torneo",
+    description:
+      "En Torneos creas un torneo individual o de dobles, por eliminatoria o liguilla; compartes el enlace de inscripción, descargas el cartel en PDF y anotas los resultados. Los jugadores sin cuenta pueden apuntarse por el enlace.",
+    icon: Trophy,
+  },
+  {
+    title: "Si trabajas en un club",
+    description:
+      "Acepta la invitación del club desde Mi club. Verás su contenido (Ejercicios club, Clases club, Sesiones club) junto al tuyo, y podrás elegir las pistas del club al montar una sesión. Cada monitor conserva su propio panel.",
+    icon: Building2,
   },
   {
     title: "Apóyate en el Asistente Planner",
     description:
-      "Es un chat aparte de la planificación normal: úsalo cuando quieras ayuda redactando o resolviendo dudas puntuales, no para sustituir los tres métodos de creación de sesiones.",
+      "Es un chat aparte de la planificación normal, para cuando quieras ayuda redactando o resolviendo dudas puntuales. No sustituye al asistente de nueva sesión.",
     icon: GraduationCap,
+  },
+];
+
+const playerSteps: Step[] = [
+  {
+    title: "Regístrate como jugador",
+    description:
+      "Al crear tu cuenta eliges «Como jugador» y confirmas tu edad. Si eres menor, tu familia crea la cuenta («Registrar como familia») y gestiona tu perfil.",
+    icon: UserRound,
+  },
+  {
+    title: "Explora ejercicios y clases",
+    description:
+      "En Ejercicios y Clases tienes la biblioteca de tenis de Ten Planner: filtra por nivel y objetivo y mira cada ejercicio. Si quieres guardar los tuyos, usa Mis recursos.",
+    icon: Dumbbell,
+  },
+  {
+    title: "Vincúlate a tu club o monitor",
+    description:
+      "Cuando tu club o tu monitor te vincula como alumno (por invitación a tu correo), se activan Mis sesiones, Mensajes, Informes y, según el caso, Mi club o Mi monitor.",
+    icon: Building2,
+  },
+  {
+    title: "Consulta tu calendario y tus tareas",
+    description:
+      "El Calendario reúne tus sesiones, los festivos, los eventos del club y tus torneos. Con Mis tareas apuntas lo que tienes que hacer; las que tienen fecha salen en el calendario y solo tú las ves.",
+    icon: CalendarDays,
+  },
+  {
+    title: "Apúntate a torneos",
+    description:
+      "En Torneos ves aquellos en los que estás inscrito (próximos y jugados) y los abiertos para tu categoría en tu club. Los torneos los crean los monitores y los clubes, no los jugadores.",
+    icon: Trophy,
+  },
+  {
+    title: "Registra tus partidos",
+    description:
+      "En Mis partidos anotas cada partido como Torneo federado, Torneo no federado o Entrenamiento, con su ronda y su resultado.",
+    icon: Swords,
+  },
+  {
+    title: "Perfil y palmarés público",
+    description:
+      "Tu perfil público es opcional: solo existe si lo activas, nunca para menores, y no muestra tu fecha de nacimiento (solo tu categoría). En el palmarés solo salen los partidos que tú marques como públicos.",
+    icon: Medal,
   },
 ];
 
@@ -192,28 +262,46 @@ const adminSteps: Step[] = [
 
 const clubSteps: Step[] = [
   {
-    title: "Entiende el modelo",
+    title: "Crea tu club",
     description:
-      "No es un marketplace: tu club aporta ejercicios y clases validados de forma gratuita a la biblioteca pública, y a cambio obtiene visibilidad de marca. Ten Planner no gestiona cobros entre club y plataforma.",
-    icon: Sparkles,
-  },
-  {
-    title: "Crea o gestiona tu club",
-    description:
-      "Desde Mi club puedes dar de alta tu club e invitar por email a los monitores que forman parte de él.",
+      "Al registrarte «Como club» se crea tu club. Desde Mi club completas sus datos, entre ellos su zona horaria, y puedes invitar por email a los monitores que forman parte de él.",
     icon: Users2,
   },
   {
-    title: "Comparte sin perder tu panel",
+    title: "Elige tu modo de trabajo",
     description:
-      "Cuando un monitor acepta la invitación, el club tiene acceso compartido a sus sesiones, alumnos, grupos y calendario de ese deporte — cada monitor conserva su propio panel individual.",
-    icon: ClipboardList,
+      "En el selector de la barra lateral cambias entre el Modo club (ejercicios, clases y sesiones del club) y el Modo gestión (panel, informes, monitores, calendario, alumnos, grupos, reservas y mensajes).",
+    icon: LayoutDashboard,
   },
   {
-    title: "El contenido queda identificado",
+    title: "Empieza por el Panel",
     description:
-      "Lo que aportéis a la biblioteca se etiqueta con la autoría del club, para que se vea de dónde viene ese ejercicio o clase.",
-    icon: Dumbbell,
+      "El Panel del Modo gestión resume tus próximas tareas, las sesiones de hoy, el tiempo, los últimos mensajes y lo de la semana. El Calendario se filtra por Club, Gestión o Ambos, y las tareas con fecha avisan por correo.",
+    icon: CalendarDays,
+  },
+  {
+    title: "Alumnos y grupos del club",
+    description:
+      "En la cuenta del club cada alumno lleva nombre, fecha de nacimiento, nivel, grupos y días; la ficha completa la llevan los monitores. En Grupos defines días, hora de inicio y hora de fin.",
+    icon: Users,
+  },
+  {
+    title: "Reservas de pistas",
+    description:
+      "En Reservas de pistas ves la ocupación por día, semana, mes o año. Las sesiones de los monitores y los torneos ocupan sus pistas, y tus clientes pueden reservar por enlace.",
+    icon: MapPin,
+  },
+  {
+    title: "Torneos del club",
+    description:
+      "Crea torneos públicos o privados (solo para jugadores del club), con orden de juego por día, hora y pista. Al crearlos se avisa si chocan con sesiones ya programadas. Los datos de contacto de los inscritos solo los ve el administrador del club.",
+    icon: Trophy,
+  },
+  {
+    title: "Aporta contenido a la biblioteca",
+    description:
+      "No es un marketplace: tu club puede aportar ejercicios y clases validados de forma gratuita, y a cambio obtiene visibilidad de marca. Lo que aportéis se etiqueta con la autoría del club. Ten Planner no gestiona cobros entre club y plataforma.",
+    icon: Sparkles,
   },
 ];
 
@@ -223,8 +311,8 @@ const coachSections: Section[] = [
     icon: Sparkles,
     open: true,
     items: [
-      "Al entrar eliges tu deporte activo (tenis, pádel o pickleball) en la parte superior de la app. Puedes cambiarlo cuando quieras; cada deporte tiene su propia biblioteca, sesiones y calendario, aunque comparten el mismo tipo de contenido.",
-      "El Dashboard (Inicio) te resume tus próximas sesiones y accesos directos a lo que más usas.",
+      "Ten Planner es un planificador de tenis para monitores, clubes y jugadores. Al entrar aterrizas en Inicio, con tus próximas sesiones y accesos directos a lo que más usas.",
+      "El menú lateral reúne Ejercicios, Clases, Sesiones, Calendario, Torneos, Alumnos, Objetivos, Mensajes, Lugares, Reservas de pistas, Mis recursos, Mi club y Perfil.",
     ],
   },
   {
@@ -232,53 +320,79 @@ const coachSections: Section[] = [
     icon: Dumbbell,
     items: [
       "Ejercicios tiene cuatro vistas: Biblioteca (todo lo disponible — tuyo, de Ten Planner o de tu club), Mis ejercicios (solo los tuyos), Favoritos y Borradores. Desde ahí también creas un ejercicio nuevo.",
-      "Clases sigue la misma estructura: Biblioteca, Mis clases, Listas (clases guardadas para reutilizar) y Borradores. Una clase agrupa varios ejercicios ya organizados en bloques.",
+      "Clases sigue la misma estructura: Biblioteca, Mis clases, Mis listas (clases guardadas para reutilizar) y Borradores. Una clase agrupa varios ejercicios ya organizados en bloques.",
       "Puedes buscar y filtrar por nivel, golpe, fase, duración y objetivo para encontrar lo que necesitas rápido.",
+      "Las clases pueden guardar también el reparto en dos pistas, las rotaciones y los turnos, y se conservan al convertirlas en sesión.",
     ],
   },
   {
     title: "Alumnos y grupos",
     icon: Users,
     items: [
-      "En Alumnos das de alta la ficha de cada uno: asistencia, notas y progreso quedan guardados para que la siguiente sesión arranque con contexto.",
-      "En Grupos agrupas a los alumnos que entrenan juntos para asignarlos de una vez a una sesión, en lugar de seleccionarlos uno a uno cada vez.",
+      "En Alumnos das de alta la ficha de cada uno: asistencia, notas y progreso quedan guardados para que la siguiente sesión arranque con contexto. También puedes guardar enlaces a vídeos de sus partidos (YouTube o Drive), con lugar, torneo y fecha.",
+      "En Grupos agrupas a los alumnos que entrenan juntos para asignarlos de una vez a una sesión. Al crear un grupo indicas los días y la hora de inicio y de fin; de ahí sale la duración que se propone al montar la sesión.",
       "Los grupos son editables después de creados: puedes añadir o quitar alumnos cuando cambie la composición.",
+      "Las familias de tus alumnos menores pueden seguirlos desde su propia cuenta, con calendario, torneos y vídeos.",
     ],
   },
   {
-    title: "Crear una sesión: los 3 métodos",
+    title: "Crear una sesión",
     icon: ClipboardList,
+    open: false,
     items: [
-      "Desde cero: el asistente de nueva sesión tiene 2 pasos — Configuración (título, fecha y hora, duración, objetivo/material/observaciones, a qué alumnos o grupo va dirigida, y si se repite) y Ejercicios (construyes el plan arrastrando ejercicios de tu biblioteca o añadiendo texto libre, organizado por bloques y fases: calentamiento, técnica, táctica, fitness, estaciones o descanso).",
-      "A partir de una clase: eliges una clase ya montada en tu biblioteca como punto de partida y la ajustas para ese día y ese grupo.",
-      "Sesión rápida: crea una sesión mínima con solo el título, para completarla con calma más tarde.",
-      "El nombre puede generarse solo con el código fecha + grupo (AAMMDD_Grupo, p. ej. 260930_Galácticas) o escribirlo tú a mano; en cuanto lo editas manualmente, deja de actualizarse automático.",
+      "Sesiones → Nueva sesión tiene dos pasos. En el Paso 1 eliges para quién es (un grupo, uno o varios alumnos o un alumno nuevo), cuándo es y en qué pista y lugar — con una o dos pistas, cada una con su lugar.",
+      "En el Paso 2 eliges cómo montarla: que la diseñe Ten Planner (te propone un plan según el nivel, los objetivos y la duración, y lo ajustas), elegir una clase o ejercicios del catálogo, reutilizar una sesión pasada o crearla desde cero con texto libre. El plan se organiza por bloques y fases: calentamiento, técnica, táctica, fitness, estaciones o descanso.",
+      "La barra de tiempo te avisa si te pasas o te faltan minutos, y cada ejercicio muestra su foto o esquema cuando lo tiene.",
+      "El nombre puede generarse solo con el código fecha + grupo (AAMMDD_Grupo, p. ej. 260930_Galácticas; AAMMDD_SG si no hay grupo) o escribirlo tú a mano; en cuanto lo editas, deja de actualizarse automático.",
+      "Si necesitas una sesión mínima, puedes guardarla como borrador con solo el título y completarla más tarde.",
+    ],
+  },
+  {
+    title: "Dos pistas, rotaciones y turnos",
+    icon: Layers,
+    items: [
+      "Con dos pistas, cada una tiene su propio contenido: puedes poner varios ejercicios bajo cada pista, sustituir uno, ordenar, fijar los minutos e indicar quién dirige.",
+      "«Los grupos rotan»: dos grupos (A y B) cambian de pista, con los minutos de cada grupo. «Por turnos»: cada alumno pasa X minutos y se calcula el tiempo por alumno.",
+      "La duración de un bloque es la de la pista más larga. La sesión ocupa los dos lugares en Reservas, en el calendario de pistas y en los avisos de coincidencia.",
     ],
   },
   {
     title: "Sesiones recurrentes",
     icon: CalendarDays,
     items: [
-      "Dentro del paso de Configuración puedes activar la repetición: eliges los días de la semana en que se repite y hasta cuándo — una fecha concreta o un número de semanas.",
+      "Dentro del paso de configuración puedes activar la repetición: eliges los días de la semana en que se repite y hasta cuándo — una fecha concreta o un número de semanas.",
       "Por defecto, el fin de curso sugerido es el 30 de junio. Se generan todas las sesiones de golpe (hasta 120 de una vez).",
     ],
   },
   {
     title: "Durante y después del entrenamiento",
-    icon: Dumbbell,
+    icon: CalendarCheck,
     items: [
       "Modo Ejecutar: abre la sesión en pista con un cronómetro (o cuenta atrás) que te guía bloque a bloque y fase a fase.",
+      "Al terminar registras la asistencia y cómo fue; queda en el historial de la sesión y de cada alumno. Si editas una sesión completada sin cambiar su plan, no se reabre.",
       "En Sesiones puedes filtrar entre Próximas, Pasadas, Canceladas y Borradores.",
       "Listas te deja guardar sesiones como plantillas para repetirlas sin volver a montarlas.",
       "Puedes cancelar una sesión sin eliminarla, para que quede constancia de que no se dio.",
+      "Si sales de la edición con cambios sin guardar, la app te avisa antes de perderlos.",
     ],
   },
   {
-    title: "Calendario y Lugares",
+    title: "Calendario, Lugares y Reservas de pistas",
     icon: MapPin,
     items: [
-      "El Calendario te muestra todas tus sesiones programadas de un vistazo.",
+      "El Calendario te muestra tus sesiones programadas, los festivos y los torneos que usan pistas, de un vistazo.",
       "En Lugares guardas las pistas o instalaciones donde entrenas habitualmente; cada lugar muestra cuántas sesiones y minutos has dado allí.",
+      "En Reservas de pistas ves la ocupación por día, semana, mes o año, con tus sesiones y los torneos.",
+    ],
+  },
+  {
+    title: "Torneos",
+    icon: Trophy,
+    items: [
+      "En Torneos creas un torneo individual o de dobles, por eliminatoria o liguilla (la liguilla admite hasta 16 jugadores), con cabezas de serie. Puedes añadir alumnos de tu escuela o jugadores externos.",
+      "Compartes un enlace de inscripción: cualquiera puede apuntarse, hay lista de espera y se pide el consentimiento. Los torneos pueden ser públicos (cualquiera con el enlace) o privados.",
+      "Descargas la ficha y el cartel en PDF, con plantillas de Ten Planner o una imagen propia, y anotas los resultados: el cuadro avanza solo. También puedes añadir noticias y fotos, y agrupar torneos en un circuito con puntos y clasificación.",
+      "Sin cuenta puedes probarlo en tenplanner.com/probar-torneos; al registrarte puedes pasar tus torneos de prueba a tu cuenta.",
     ],
   },
   {
@@ -292,15 +406,82 @@ const coachSections: Section[] = [
     title: "Asistente Planner",
     icon: Bot,
     items: [
-      "Es un chat aparte del flujo normal de planificación — no sustituye a los tres métodos de crear sesión, sino que es un apoyo puntual: pídele ayuda para redactar algo, resolver una duda o darte ideas.",
+      "Es un chat aparte del flujo normal de planificación — no sustituye al asistente de nueva sesión, sino que es un apoyo puntual: pídele ayuda para redactar algo, resolver una duda o darte ideas.",
     ],
   },
   {
-    title: "Mi club y Perfil",
-    icon: Users2,
+    title: "Si trabajas en un club",
+    icon: Building2,
     items: [
-      "Si formas parte de un club, en Mi club ves a cuál perteneces. Si tú lo creaste, desde ahí gestionas las invitaciones a otros monitores.",
-      "En Perfil editas tus datos personales y tu foto.",
+      "En Mi club ves a cuál perteneces y aceptas las invitaciones. Cuando aceptas, el club obtiene acceso compartido a tus sesiones, alumnos, grupos y calendario, y tú sigues con tu propio panel.",
+      "Verás el contenido del club en las entradas Ejercicios club, Clases club y Sesiones club, junto al tuyo.",
+      "Al montar una sesión puedes elegir las pistas del club; así aparece en las Reservas del club y se evitan coincidencias. Si no eliges pista, la app te lo avisa.",
+      "Los datos de contacto de los inscritos en los torneos del club solo los ve el administrador del club.",
+    ],
+  },
+  {
+    title: "Perfil",
+    icon: Users2,
+    items: ["En Perfil editas tus datos personales y tu foto."],
+  },
+];
+
+const playerSections: Section[] = [
+  {
+    title: "Primeros pasos",
+    icon: Sparkles,
+    open: true,
+    items: [
+      "Al registrarte eliges «Como jugador» y confirmas tu edad (también si entras con Google). Los menores no tienen cuenta propia: la crea su familia con «Registrar como familia».",
+      "Al entrar aterrizas en Inicio. Tu menú tiene Ejercicios, Clases, Calendario, Torneos, Mis recursos, Mis partidos, Perfil y Ayuda; Mis sesiones, Mensajes, Informes, Mi club y Mi monitor aparecen cuando estás vinculado.",
+    ],
+  },
+  {
+    title: "Ejercicios y clases",
+    icon: Dumbbell,
+    items: [
+      "Puedes consultar la biblioteca de tenis de Ten Planner, sin necesidad de crear sesiones ni alumnos, y filtrar por nivel y objetivo.",
+      "En Mis recursos guardas enlaces, documentos e imágenes que te sirvan, organizados en Todos y Favoritos.",
+    ],
+  },
+  {
+    title: "Mi club y mi monitor",
+    icon: Building2,
+    items: [
+      "Tu club o tu monitor te vincula como alumno, por invitación a tu correo, y tú la aceptas con ese mismo correo.",
+      "Una vez vinculado, Mi club y Mi monitor muestran sus datos, y se activan Mis sesiones, Mensajes e Informes.",
+    ],
+  },
+  {
+    title: "Calendario y tareas",
+    icon: CalendarDays,
+    items: [
+      "Mi calendario reúne tus sesiones, los festivos, tus torneos y los eventos del club (menos los de gestión).",
+      "Mis tareas son solo tuyas: las apuntas y, si tienen fecha, salen también en el calendario.",
+    ],
+  },
+  {
+    title: "Torneos",
+    icon: Trophy,
+    items: [
+      "Ves los torneos en los que estás inscrito (próximos y jugados) y, si tienes club, los abiertos para tu categoría.",
+      "Los torneos los crean monitores y clubes; el jugador se inscribe, no los crea.",
+    ],
+  },
+  {
+    title: "Mis partidos",
+    icon: Swords,
+    items: [
+      "Registra tus partidos como Torneo federado, Torneo no federado o Entrenamiento, con la ronda, el rival y el resultado.",
+      "Cada partido tiene un interruptor para publicarlo en tu palmarés. Por defecto no se publica ninguno.",
+    ],
+  },
+  {
+    title: "Perfil y palmarés público",
+    icon: Medal,
+    items: [
+      "En Perfil editas tus datos. El perfil público (tenplanner.com/j/tu-enlace) es opcional: solo existe si lo activas y nunca para menores.",
+      "El perfil público no muestra tu fecha de nacimiento, solo tu categoría. En el palmarés salen únicamente los partidos que hayas marcado como públicos, con la ronda, el nombre del rival, el resultado y si fue victoria o derrota.",
     ],
   },
 ];
@@ -387,42 +568,65 @@ const adminSections: Section[] = [
 
 const clubSections: Section[] = [
   {
-    title: "El modelo de patrocinio",
-    icon: Sparkles,
+    title: "Crear y configurar tu club",
+    icon: Users2,
     open: true,
     items: [
-      "No es un marketplace: el club aporta ejercicios y clases validados de forma gratuita a la biblioteca pública.",
-      "A cambio obtiene visibilidad de marca (enlace o mención), no un pago gestionado por Ten Planner — la plataforma no intermedia cobros entre el club y nadie más.",
+      "Al registrarte «Como club» se crea tu club. Si todavía no perteneces a uno, también puedes darlo de alta desde Mi club.",
+      "En Mi club completas sus datos, entre ellos la zona horaria (península y Baleares, o Canarias), que usan las reservas, los torneos y el panel de gestión.",
+      "Invitas por email a los monitores que forman parte del club; cada uno conserva su propio panel individual.",
     ],
   },
   {
-    title: "Crear o gestionar tu club",
-    icon: Users2,
+    title: "Modo club y Modo gestión",
+    icon: LayoutDashboard,
     items: [
-      "Desde Mi club das de alta tu club si todavía no perteneces a uno.",
-      "Una vez creado, invitas por email a los monitores que forman parte de él.",
+      "Con el selector de la barra lateral cambias de modo. El Modo club es el contenido del club: Ejercicios, Clases, Sesiones, Objetivos y Mi club.",
+      "El Modo gestión es para administrar: Panel, Informes, Monitores, Calendario, Torneos, Alumnos, Grupos, Reservas de pistas y Mensajes. Los Mensajes privados solo están en este modo.",
     ],
   },
   {
-    title: "Compartir sin perder el panel individual",
-    icon: ClipboardList,
+    title: "Panel y calendario",
+    icon: CalendarDays,
     items: [
-      "Cuando un monitor acepta la invitación, el club obtiene acceso compartido a sus sesiones, alumnos, grupos y calendario de ese deporte.",
-      "Cada monitor conserva su propio panel individual — nadie pierde su espacio de trabajo personal por formar parte del club.",
+      "El Panel muestra tus dos próximas tareas, las sesiones de hoy, el tiempo (según la dirección del club), los últimos mensajes y las sesiones y eventos de la semana y del mes.",
+      "El Calendario se filtra por Club, Gestión o Ambos y admite tareas de gestión con fecha.",
     ],
   },
   {
-    title: "Autoría del contenido",
-    icon: Dumbbell,
+    title: "Monitores, alumnos y grupos",
+    icon: Users,
     items: [
-      "Lo que aportéis a la biblioteca pública queda etiquetado con la autoría del club, para que se identifique de dónde viene cada ejercicio o clase.",
+      "En Monitores ves a los monitores del club. Compartís el calendario, los alumnos y los grupos, y cada monitor mantiene su espacio.",
+      "En la cuenta del club, Alumnos muestra nombre, fecha de nacimiento, nivel, grupos y días. La ficha completa de cada alumno la llevan los monitores.",
+      "En Grupos defines los días y la hora de inicio y de fin de cada grupo.",
     ],
   },
   {
-    title: "Multideporte",
+    title: "Reservas de pistas",
+    icon: MapPin,
+    items: [
+      "Reservas de pistas muestra la ocupación por día, semana, mes o año. Las sesiones de los monitores que eligen pistas del club y los torneos ocupan sus pistas.",
+      "Los clientes pueden reservar por enlace. Los torneos bloquean las reservas públicas y del club en sus pistas y horas.",
+    ],
+  },
+  {
+    title: "Torneos del club",
+    icon: Trophy,
+    items: [
+      "Crea torneos individuales o de dobles, por eliminatoria o liguilla, públicos (cualquiera con el enlace) o privados (solo jugadores del club). Los monitores y el administrador del club pueden gestionarlos.",
+      "Puedes asignar pistas y horario de uso, y definir el orden de juego por día, hora y pista. Al crear un torneo, la app te pregunta, sesión por sesión, si cancelas o dejas las que chocan, y avisa al monitor.",
+      "Las familias ven los torneos de sus hijos. Los datos de contacto de los inscritos solo los ve el administrador del club.",
+      "Puedes agrupar torneos en un circuito con puntos por ronda y una clasificación pública.",
+    ],
+  },
+  {
+    title: "Aportar contenido a la biblioteca",
     icon: Sparkles,
     items: [
-      "Si el club trabaja varios deportes (tenis, pádel, pickleball), cada uno se gestiona con su propio contenido y calendario dentro del mismo club.",
+      "No es un marketplace: el club aporta ejercicios y clases validados de forma gratuita a la biblioteca.",
+      "A cambio obtiene visibilidad de marca (enlace o mención), no un pago gestionado por Ten Planner — la plataforma no intermedia cobros entre el club y nadie más.",
+      "Lo que aportéis queda etiquetado con la autoría del club, para que se identifique de dónde viene cada ejercicio o clase.",
     ],
   },
   {
@@ -448,12 +652,14 @@ export function HelpGuide({
 
   const stepsByTab: Record<string, Step[]> = {
     coach: coachSteps,
+    player: playerSteps,
     admin: adminSteps,
     club: clubSteps,
   };
   const sectionsByTab: Record<string, Section[]> = {
     coach: coachSections,
     admin: adminSections,
+    player: playerSections,
     club: clubSections,
   };
 
@@ -490,9 +696,10 @@ export function HelpGuide({
         <TabsList className="rounded-lg border border-foreground/12 bg-card/90">
           <TabsTrigger value="coach">{tx("monitores")}</TabsTrigger>
           <TabsTrigger value="club">{tx("clubes")}</TabsTrigger>
+          <TabsTrigger value="player">{tx("jugadores")}</TabsTrigger>
         </TabsList>
 
-        {(["coach", "club"] as const).map((key) => (
+        {(["coach", "club", "player"] as const).map((key) => (
           <TabsContent key={key} value={key} className="mt-4 w-full">
             {level === "quick" ? (
               <StepList steps={stepsByTab[key]} />

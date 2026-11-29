@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import { isPlayerView } from "@/lib/players/view";
 import { HelpGuide } from "@/components/app/help/help-guide";
 import { LifeBuoy } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -33,6 +34,7 @@ export default async function AyudaPage({ searchParams }: PageProps) {
   } = await supabase.auth.getUser();
 
   let isAdmin = false;
+  let isPlayer = false;
   if (user) {
     const [row] = await db
       .select({ isAdmin: users.isAdmin })
@@ -40,15 +42,18 @@ export default async function AyudaPage({ searchParams }: PageProps) {
       .where(eq(users.id, user.id))
       .limit(1);
     isAdmin = row?.isAdmin ?? false;
+    isPlayer = await isPlayerView(user).catch(() => false);
   }
 
-  const validTabs = new Set(["coach", "admin", "club"]);
+  const validTabs = new Set(["coach", "admin", "club", "player"]);
   const defaultTab =
     params.perfil && validTabs.has(params.perfil)
       ? params.perfil
       : isAdmin
         ? "admin"
-        : "coach";
+        : isPlayer
+          ? "player"
+          : "coach";
 
   const defaultLevel = params.nivel === "completa" ? "full" : "quick";
 

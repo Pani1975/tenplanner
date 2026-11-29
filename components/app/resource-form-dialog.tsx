@@ -18,7 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { createClient } from "@/lib/supabase/client";
+import { uploadFile } from "@/lib/supabase/client";
 import { useTranslations } from "next-intl";
 
 export interface ResourceData {
@@ -37,7 +37,7 @@ export interface ResourceData {
   clubId?: string | null;
 }
 
-const RESOURCES_BUCKET = "resources";
+const RESOURCES_BUCKET = "resources" as const;
 
 export function ResourceFormDialog({
   open,
@@ -91,14 +91,10 @@ export function ResourceFormDialog({
     try {
       const ext = file.name.split(".").pop() ?? "jpg";
       const path = `${userId}/img-${Date.now()}.${ext}`;
-      const supabase = createClient();
-      const { error: uploadErr } = await supabase.storage
-        .from(RESOURCES_BUCKET)
-        .upload(path, file, { upsert: true, contentType: file.type });
-      if (uploadErr) throw uploadErr;
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from(RESOURCES_BUCKET).getPublicUrl(path);
+      const publicUrl = await uploadFile(RESOURCES_BUCKET, path, file, {
+        upsert: true,
+        contentType: file.type,
+      });
       setImageUrl(publicUrl);
     } catch (e: unknown) {
       setUploadError(
@@ -119,17 +115,10 @@ export function ResourceFormDialog({
     try {
       const ext = file.name.split(".").pop() ?? "pdf";
       const path = `${userId}/doc-${Date.now()}.${ext}`;
-      const supabase = createClient();
-      const { error: uploadErr } = await supabase.storage
-        .from(RESOURCES_BUCKET)
-        .upload(path, file, {
-          upsert: true,
-          contentType: file.type || "application/octet-stream",
-        });
-      if (uploadErr) throw uploadErr;
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from(RESOURCES_BUCKET).getPublicUrl(path);
+      const publicUrl = await uploadFile(RESOURCES_BUCKET, path, file, {
+        upsert: true,
+        contentType: file.type || "application/octet-stream",
+      });
       setDocumentUrl(publicUrl);
       setDocumentName(file.name);
     } catch (e: unknown) {
