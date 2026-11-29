@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 import { authAction } from "@/lib/supabase/client";
+import { signUpErrorKey } from "@/lib/auth/sign-up-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,18 +34,23 @@ type Translator = (key: string) => string;
 function makeRegisterSchema(t: Translator) {
   return z
     .object({
-      name: z.string().trim().min(2, t("errName")),
-      email: z.string().trim().email(t("errEmail")),
-      password: z.string().min(8, t("errPasswordMin")),
+      // Mismos límites que el servidor (app/api/auth/[action]/route.ts),
+      // para que el fallo salga junto al campo y no como error genérico.
+      name: z.string().trim().min(2, t("errName")).max(120, t("errTooLong")),
+      email: z.string().trim().email(t("errEmail")).max(254, t("errTooLong")),
+      password: z
+        .string()
+        .min(8, t("errPasswordMin"))
+        .max(200, t("errTooLong")),
       confirmPassword: z.string(),
       isClub: z.boolean(),
       isPlayer: z.boolean(),
       confirmAdult: z.boolean(),
-      clubName: z.string().trim().optional(),
-      clubSeats: z.string().optional(),
-      clubAddress: z.string().trim().max(500, t("errTooLong")).optional(),
-      clubPhone: z.string().trim().max(50, t("errTooLong")).optional(),
-      clubWebsite: z.string().trim().max(255, t("errTooLong")).optional(),
+      clubName: z.string().trim().max(160, t("errTooLong")).optional(),
+      clubSeats: z.string().max(10, t("errTooLong")).optional(),
+      clubAddress: z.string().trim().max(300, t("errTooLong")).optional(),
+      clubPhone: z.string().trim().max(40, t("errTooLong")).optional(),
+      clubWebsite: z.string().trim().max(300, t("errTooLong")).optional(),
       accepted: z.boolean().refine(Boolean, t("errAccept")),
     })
     .refine((data) => data.password === data.confirmPassword, {
@@ -236,7 +242,11 @@ export default function RegisterPage() {
     setSubmitting(true);
 
     try {
-      const { data, error: signUpError } = await authAction<{
+      const {
+        data,
+        error: signUpError,
+        status,
+      } = await authAction<{
         userId: string | null;
         email: string | null;
         hasSession: boolean;
@@ -263,7 +273,7 @@ export default function RegisterPage() {
         if (signUpError && isAlreadyRegisteredMessage(signUpError)) {
           setExistingEmailError();
         } else {
-          setError(signUpError ?? t("errTryAgain"));
+          setError(t(signUpErrorKey(signUpError, status)));
         }
         return;
       }
