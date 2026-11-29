@@ -42,7 +42,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { authAction } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { WorkModeBadge } from "./work-mode-badge";
@@ -1044,8 +1044,7 @@ function SidebarNavInner({
   }, [mobileOpen]);
 
   async function handleSignOut() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    await authAction("sign-out");
     window.location.href = "/login";
   }
 

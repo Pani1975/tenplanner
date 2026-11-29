@@ -17,7 +17,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/client";
+import { authAction } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -186,14 +186,7 @@ export default function RegisterPage() {
     setResendSent(false);
     setResendError(null);
 
-    const supabase = createClient();
-    const { error } = await supabase.auth.resend({
-      type: "signup",
-      email: confirmationEmail,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
+    const { error } = await authAction("resend", { email: confirmationEmail });
 
     if (error) {
       setResendError(t("errResend"));
@@ -204,23 +197,18 @@ export default function RegisterPage() {
   }
 
   async function signInWithGoogle() {
-    const supabase = createClient();
-    // Una cuenta de familia/jugador lleva su tipo y su destino al callback.
-    const callback = new URL(`${window.location.origin}/auth/callback`);
-    if (familyKind) {
-      callback.searchParams.set("account_type", familyKind);
-      if (familyKind === "jugador" && form.confirmAdult) {
-        callback.searchParams.set("adult", "1");
-      }
-      callback.searchParams.set("next", nextPath ??
-          (familyKind === "jugador" ? "/jugador" : "/mi-familia/calendario"));
-    } else if (nextPath) {
-      callback.searchParams.set("next", nextPath);
-    }
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: callback.toString() },
+    // Una cuenta de familia/jugador lleva su tipo y su destino al callback
+    // (el servidor arma la URL de vuelta).
+    const { data } = await authAction<{ url: string }>("oauth", {
+      accountType: familyKind,
+      adult: familyKind === "jugador" && !!form.confirmAdult,
+      next: familyKind
+        ? (nextPath ??
+          (familyKind === "jugador" ? "/jugador" : "/mi-familia/calendario"))
+        : nextPath,
     });
+    if (data?.url) window.location.href = data.url;
+    else setError(t("errTryAgain"));
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -248,58 +236,53 @@ export default function RegisterPage() {
     setSubmitting(true);
 
     try {
-      const supabase = createClient();
-      const { data, error: signUpError } = await supabase.auth.signUp({
+      const { data, error: signUpError } = await authAction<{
+        userId: string | null;
+        email: string | null;
+        hasSession: boolean;
+        alreadyRegistered: boolean;
+      }>("sign-up", {
         email,
         password: parsed.data.password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-          data: {
-            full_name: parsed.data.name,
-            role: "coach",
-            ...(familyKind ? { account_type: familyKind } : {}),
-            ...(parsed.data.isPlayer && parsed.data.confirmAdult
-              ? { adult_confirmed_at: new Date().toISOString() }
-              : {}),
-            ...(parsed.data.isClub && parsed.data.clubName
-              ? {
-                  club_name: parsed.data.clubName,
-                  club_seats: parsed.data.clubSeats || null,
-                  club_address: parsed.data.clubAddress || null,
-                  club_phone: parsed.data.clubPhone || null,
-                  club_website: parsed.data.clubWebsite || null,
-                }
-              : {}),
-          },
-        },
+        name: parsed.data.name,
+        accountType: familyKind,
+        adultConfirmed: !!(parsed.data.isPlayer && parsed.data.confirmAdult),
+        club:
+          parsed.data.isClub && parsed.data.clubName
+            ? {
+                name: parsed.data.clubName,
+                seats: parsed.data.clubSeats || null,
+                address: parsed.data.clubAddress || null,
+                phone: parsed.data.clubPhone || null,
+                website: parsed.data.clubWebsite || null,
+              }
+            : null,
       });
 
-      if (signUpError) {
-        if (isAlreadyRegisteredMessage(signUpError.message)) {
+      if (signUpError || !data) {
+        if (signUpError && isAlreadyRegisteredMessage(signUpError)) {
           setExistingEmailError();
         } else {
-          setError(signUpError.message);
+          setError(signUpError ?? t("errTryAgain"));
         }
         return;
       }
 
-      const identities = data.user?.identities;
-      if (Array.isArray(identities) && identities.length === 0) {
+      if (data.alreadyRegistered) {
         setExistingEmailError();
         return;
       }
 
-      if (data.user && data.session?.access_token && data.user.email) {
+      // Sin confirmación por correo, la sesión ya está abierta (cookie
+      // httpOnly que puso el servidor).
+      if (data.userId && data.hasSession && data.email) {
         await fetch("/api/users", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${data.session.access_token}`,
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            id: data.user.id,
+            id: data.userId,
             name: parsed.data.name,
-            email: data.user.email,
+            email: data.email,
             role: "coach",
           }),
         });
@@ -307,10 +290,7 @@ export default function RegisterPage() {
         if (parsed.data.isClub && parsed.data.clubName) {
           await fetch("/api/clubs", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${data.session.access_token}`,
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               name: parsed.data.clubName,
               plannedCoachSeats: parsed.data.clubSeats

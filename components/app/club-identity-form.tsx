@@ -12,7 +12,7 @@ import {
   Trash2,
   Video,
 } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { uploadFile } from "@/lib/supabase/client";
 import { getYouTubeEmbedUrl } from "@/lib/video-embed";
 import {
   COURT_TYPES,
@@ -32,7 +32,7 @@ const inputClass =
 
 // Las fotos van al bucket público "resources", en la carpeta del usuario
 // (igual que las imágenes de Recursos).
-const PHOTOS_BUCKET = "resources";
+const PHOTOS_BUCKET = "resources" as const;
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 function Optional() {
@@ -154,13 +154,7 @@ export function ClubIdentityForm({
     const path = `${userId}/club-${clubId}-${Date.now()}-${Math.random()
       .toString(36)
       .slice(2, 8)}.${ext}`;
-    const supabase = createClient();
-    const { error } = await supabase.storage
-      .from(PHOTOS_BUCKET)
-      .upload(path, file, { contentType: file.type });
-    if (error) throw error;
-    return supabase.storage.from(PHOTOS_BUCKET).getPublicUrl(path).data
-      .publicUrl;
+    return uploadFile(PHOTOS_BUCKET, path, file, { contentType: file.type });
   }
 
   async function onCoverSelected(files: FileList | null) {

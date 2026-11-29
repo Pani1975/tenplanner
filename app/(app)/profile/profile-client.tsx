@@ -4,7 +4,7 @@ import { LanguageSwitcher } from "@/components/app/language-switcher";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { authAction, uploadFile } from "@/lib/supabase/client";
 import {
   ACCENT_COLORS,
   applyAccentColor,
@@ -125,7 +125,7 @@ export function ProfileClient({ user, stats }: ProfileClientProps) {
         };
         throw new Error(data.error ?? tx("noSePudoEliminar"));
       }
-      await createClient().auth.signOut();
+      await authAction("sign-out");
       router.replace("/");
       router.refresh();
     } catch (e: unknown) {
@@ -186,14 +186,10 @@ export function ProfileClient({ user, stats }: ProfileClientProps) {
     try {
       const ext = file.name.split(".").pop() ?? "jpg";
       const path = `${user.id}.${ext}`;
-      const supabase = createClient();
-      const { error: uploadError } = await supabase.storage
-        .from("avatars")
-        .upload(path, file, { upsert: true, contentType: file.type });
-      if (uploadError) throw uploadError;
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from("avatars").getPublicUrl(path);
+      const publicUrl = await uploadFile("avatars", path, file, {
+        upsert: true,
+        contentType: file.type,
+      });
       await fetch("/api/users", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -212,11 +208,8 @@ export function ProfileClient({ user, stats }: ProfileClientProps) {
     setSaved(false);
     setProfileError(null);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.updateUser({
-        data: { full_name: name },
-      });
-      if (error) throw error;
+      const { error } = await authAction("update-user", { fullName: name });
+      if (error) throw new Error(error);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (e: unknown) {
