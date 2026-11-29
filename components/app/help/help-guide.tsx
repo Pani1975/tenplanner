@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import {
-  Bot,
   Brain,
   Building2,
   CalendarCheck,
@@ -468,13 +467,6 @@ const coachSections: Section[] = [
     icon: FileText,
     items: [
       "Guarda enlaces, documentos e imágenes que te sirven para tu trabajo como monitor, organizados en Todos y Favoritos.",
-    ],
-  },
-  {
-    title: "Asistente Planner",
-    icon: Bot,
-    items: [
-      "Es un chat aparte del flujo normal de planificación — no sustituye al asistente de nueva sesión, sino que es un apoyo puntual: pídele ayuda para redactar algo, resolver una duda o darte ideas.",
     ],
   },
   {
