@@ -2309,7 +2309,7 @@ export const clubCoachProfiles = pgTable(
       .notNull(),
     fullName: varchar("full_name", { length: 255 }).notNull(),
     // Siempre en minúsculas: una ficha por email dentro de cada club.
-    email: varchar("email", { length: 255 }).notNull(),
+    email: varchar("email", { length: 255 }),
     phone: varchar("phone", { length: 32 }),
     academicTraining: text("academic_training"),
     tennisTraining: text("tennis_training"),
@@ -2317,6 +2317,8 @@ export const clubCoachProfiles = pgTable(
     availability: jsonb("availability").$type<Availability>(),
     startedTeachingYear: integer("started_teaching_year"),
     experience: jsonb("experience").$type<ExperienceEntry[]>(),
+    // "gallery:<id>" (dibujo de la galería) o URL pública de una foto.
+    avatar: text("avatar"),
     status: varchar("status", { length: 10 }).default("complete").notNull(),
     // Enlace para que el monitor rellene su ficha; se anula al enviarla.
     profileToken: varchar("profile_token", { length: 128 }).unique(),
@@ -3028,6 +3030,8 @@ export const playerProfiles = pgTable(
     lastName: varchar("last_name", { length: 120 }).notNull(),
     birthDate: date("birth_date"),
     showPhoto: boolean("show_photo").default(false).notNull(),
+    // "gallery:<id>" (dibujo de la galería) o URL pública de una foto.
+    avatar: text("avatar"),
     clubName: varchar("club_name", { length: 120 }),
     dominantHand: varchar("dominant_hand", { length: 10 }), // "right" | "left"
     favoriteShot: varchar("favorite_shot", { length: 20 }),
@@ -3064,4 +3068,29 @@ export const playerTasks = pgTable(
       .notNull(),
   },
   (t) => [index("player_tasks_user_idx").on(t.userId, t.dueDate)]
+);
+
+/**
+ * Consultas del formulario de dudas del Centro de ayuda (monitores, clubes,
+ * jugadores y zona general). Solo las ve el administrador.
+ */
+export const supportInquiries = pgTable(
+  "support_inquiries",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    /** monitor | club | jugador | general */
+    audience: varchar("audience", { length: 20 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull(),
+    message: text("message").notNull(),
+    /** Cuenta que la envió, si tenía sesión iniciada. */
+    userId: uuid("user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    handledAt: timestamp("handled_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("support_inquiries_created_idx").on(t.createdAt)]
 );

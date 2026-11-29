@@ -65,16 +65,18 @@ export async function POST(request: Request) {
     parsed.data.mode === "direct"
       ? parsed.data.profile.email
       : parsed.data.email;
-  const [existing] = await db
-    .select({ id: clubCoachProfiles.id })
-    .from(clubCoachProfiles)
-    .where(
-      and(
-        eq(clubCoachProfiles.clubId, club.id),
-        eq(clubCoachProfiles.email, email)
-      )
-    )
-    .limit(1);
+  const [existing] = email
+    ? await db
+        .select({ id: clubCoachProfiles.id })
+        .from(clubCoachProfiles)
+        .where(
+          and(
+            eq(clubCoachProfiles.clubId, club.id),
+            eq(clubCoachProfiles.email, email)
+          )
+        )
+        .limit(1)
+    : [];
   if (existing) return NextResponse.json(DUPLICATE, { status: 409 });
 
   if (parsed.data.mode === "direct") {
@@ -122,7 +124,7 @@ export async function POST(request: Request) {
 
   const emailResult = await sendEmail(
     buildCoachProfileEmail({
-      to: row.email,
+      to: row.email!,
       recipientName: row.fullName,
       clubName: club.name,
       profileUrl: `${getSiteUrl(request.url)}/ficha-monitor/${row.profileToken}`,

@@ -22,6 +22,7 @@ import {
 } from "@/lib/coach-profile";
 import { useTranslations } from "next-intl";
 import { useTerm } from "@/lib/i18n-terms";
+import { CoachAvatarPicker } from "@/components/app/coach-avatar-picker";
 
 type ExperienceRow = {
   startYear: string;
@@ -41,6 +42,7 @@ export type CoachProfileInitial = {
   availability?: Availability | null;
   startedTeachingYear?: number | null;
   experience?: ExperienceEntry[];
+  avatar?: string | null;
 };
 
 export type CoachProfileSubmitResult =
@@ -80,8 +82,11 @@ export function CoachProfileForm({
   consentLabel,
   onSubmit,
   onCancel,
+  allowAvatarUpload = true,
 }: {
   initial?: CoachProfileInitial;
+  /** Subir foto necesita sesión; en el enlace público solo hay galería. */
+  allowAvatarUpload?: boolean;
   /** El email identifica al monitor: en el enlace público no se cambia. */
   lockEmail?: boolean;
   submitLabel: string;
@@ -109,6 +114,7 @@ export function CoachProfileForm({
   const [experience, setExperience] = useState<ExperienceRow[]>(
     (initial?.experience ?? []).map(rowFromEntry)
   );
+  const [avatar, setAvatar] = useState<string | null>(initial?.avatar ?? null);
   const [consent, setConsent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -154,6 +160,7 @@ export function CoachProfileForm({
       tennisTraining: tennis,
       availability,
       startedTeachingYear: toNumber(startedYear) ?? null,
+      avatar,
       experience: experience.map((row) => ({
         startYear: toNumber(row.startYear),
         endYear: row.current ? null : toNumber(row.endYear),
@@ -193,6 +200,16 @@ export function CoachProfileForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <div className="space-y-2">
+        <Label>Foto o avatar <Optional /></Label>
+        <CoachAvatarPicker
+          value={avatar}
+          onChange={setAvatar}
+          name={fullName}
+          allowUpload={allowAvatarUpload}
+        />
+        {err("avatar")}
+      </div>
       {/* Datos de contacto (obligatorios) */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
@@ -207,7 +224,7 @@ export function CoachProfileForm({
           {err("fullName")}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="cp-email">{tx("email")}</Label>
+          <Label htmlFor="cp-email">{tx("email")}{!lockEmail && <Optional />}</Label>
           <Input
             id="cp-email"
             type="email"
@@ -226,7 +243,7 @@ export function CoachProfileForm({
           {err("email")}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="cp-phone">{tx("telefono")}</Label>
+          <Label htmlFor="cp-phone">{tx("telefono")}<Optional /></Label>
           <Input
             id="cp-phone"
             type="tel"

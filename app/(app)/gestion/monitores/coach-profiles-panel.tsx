@@ -1,11 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { CoachAvatar } from "@/components/app/coach-avatar";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Check,
-  ChevronDown,
+  Unlink,
   Copy,
-  FileText,
   Link2,
   Loader2,
   Mail,
@@ -31,7 +37,22 @@ import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import { useTerm } from "@/lib/i18n-terms";
 
-type Member = { name: string; email: string };
+type Member = {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  sportLabel: string;
+};
+
+/** Una tarjeta: la ficha del monitor, su cuenta en el club o las dos. */
+type Entry = {
+  key: string;
+  name: string;
+  email: string | null;
+  profile: CoachProfileView | null;
+  member: Member | null;
+};
 
 type Creating =
   | null
@@ -86,7 +107,7 @@ function failure(
 export function CoachProfilesPanel({
   clubName,
   initialProfiles,
-  members,
+  members: initialMembers,
 }: {
   clubName: string;
   initialProfiles: CoachProfileView[];
@@ -97,17 +118,38 @@ export function CoachProfilesPanel({
   const [profiles, setProfiles] = useState(initialProfiles);
   const [creating, setCreating] = useState<Creating>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const router = useRouter();
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [members, setMembers] = useState(initialMembers);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const profileEmails = new Set(profiles.map((p) => p.email));
-  const accountEmails = new Set(members.map((m) => m.email.toLowerCase()));
   const membersWithoutProfile = members.filter(
     (m) => !profileEmails.has(m.email.toLowerCase())
   );
+  const memberByEmail = new Map(
+    members.map((m) => [m.email.toLowerCase(), m] as const)
+  );
+  const entries: Entry[] = [
+    ...profiles.map((p) => ({
+      key: `p:${p.id}`,
+      name: p.fullName,
+      email: p.email,
+      profile: p,
+      member: (p.email && memberByEmail.get(p.email)) || null,
+    })),
+    ...membersWithoutProfile.map((m) => ({
+      key: `m:${m.id}`,
+      name: m.name,
+      email: m.email,
+      profile: null,
+      member: m,
+    })),
+  ].sort((x, y) => x.name.localeCompare(y.name, "es"));
+  const openEntry = entries.find((e) => e.key === openKey) ?? null;
 
   function upsert(view: CoachProfileView) {
     setProfiles((prev) =>
@@ -122,7 +164,7 @@ export function CoachProfilesPanel({
     setNotice(
       emailSent
         ? `Enlace enviado a ${view.email}.`
-        : tx("noHemosPodidoEnviar", { v1: view.email })
+        : tx("noHemosPodidoEnviar", { v1: view.email ?? "" })
     );
   }
 
@@ -136,7 +178,7 @@ export function CoachProfilesPanel({
     if (!ok || !json?.data) return failure(json);
     upsert(json.data);
     setCreating(null);
-    setOpenId(json.data.id);
+    setOpenKey(`p:${json.data.id}`);
     setNotice(`Ficha de ${json.data.fullName} guardada.`);
     return { ok: true };
   }
@@ -215,6 +257,34 @@ export function CoachProfilesPanel({
         return;
       }
       setProfiles((prev) => prev.filter((p) => p.id !== profile.id));
+      setOpenKey(null);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function removeMember(member: Member) {
+    if (
+      !window.confirm(
+        `¿Desvincular a ${member.name} del club? Dejará de ver el contenido del club.`
+      )
+    )
+      return;
+    setBusyId(member.id);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch(`/api/clubs/members/${member.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        setError("No se pudo desvincular al monitor.");
+        return;
+      }
+      setMembers((prev) => prev.filter((m) => m.id !== member.id));
+      setOpenKey(null);
+      setNotice(`${member.name} ya no está vinculado al club.`);
+      router.refresh();
     } finally {
       setBusyId(null);
     }
@@ -233,12 +303,14 @@ export function CoachProfilesPanel({
   }
 
   return (
-    <section className="rounded-[28px] border border-[#050505]/10 bg-white p-5 dark:border-white/10 dark:bg-[#10100e]">
-      <div className="flex flex-wrap items-start justify-between gap-3">
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wide text-foreground/70">
-            <FileText className="size-4" />
-            {tx("perfilesDeMonitores")}
+          <h2 className="text-2xl font-black text-foreground">
+            Monitores del club{" "}
+            <span className="text-base font-bold text-foreground/60">
+              ({entries.length})
+            </span>
           </h2>
           <p className="mt-1 max-w-xl text-xs leading-5 text-foreground/60">
             {tx("datosDeContactoFormacion")}
@@ -249,7 +321,7 @@ export function CoachProfilesPanel({
             <button
               type="button"
               onClick={() => setCreating({ mode: "direct" })}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-black text-brand-foreground"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-bold text-foreground hover:bg-muted"
             >
               <Plus className="size-4" />
               {tx("rellenarUnaFicha")}
@@ -266,11 +338,11 @@ export function CoachProfilesPanel({
         )}
       </div>
 
-      {notice && <p className="mt-3 text-xs text-foreground/70">{notice}</p>}
-      {error && <p className="mt-3 text-xs text-destructive">{error}</p>}
+      {notice && <p className="text-sm font-semibold text-foreground/70">{notice}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
 
       {creating?.mode === "direct" && (
-        <div className="mt-4 rounded-2xl border border-brand/30 bg-brand/5 p-4">
+        <div className="rounded-[28px] border border-brand/30 bg-brand/5 p-5">
           <h3 className="mb-4 text-sm font-black text-foreground">
             {tx("nuevaFichaDeMonitor")}
           </h3>
@@ -292,192 +364,293 @@ export function CoachProfilesPanel({
         />
       )}
 
-      {profiles.length === 0 && creating === null && (
-        <p className="mt-4 text-sm text-foreground/60">
-          {tx("todaviaNoHayFichas")}
+      {entries.length === 0 && creating === null && (
+        <p className="rounded-[28px] border border-dashed border-foreground/15 p-8 text-center text-sm text-foreground/60">
+          Todavía no hay monitores. Pulsa «Dar de alta monitor» para invitar
+          al primero.
         </p>
       )}
 
-      {profiles.length > 0 && (
-        <ul className="mt-4 space-y-2">
-          {profiles.map((profile) => {
-            const open = openId === profile.id;
-            const editing = editingId === profile.id;
-            // Monitor con cuenta que rellenó su perfil: lo controla él (desde
-            // su Perfil); el gestor solo lo ve.
-            const coachControlled =
-              profile.filledByCoach && accountEmails.has(profile.email);
+      {entries.length > 0 && (
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {entries.map((entry) => {
+            const { profile, member } = entry;
             return (
-              <li
-                key={profile.id}
-                className="rounded-2xl border border-[#050505]/10 dark:border-white/10"
-              >
+              <li key={entry.key}>
                 <button
                   type="button"
-                  onClick={() => setOpenId(open ? null : profile.id)}
-                  aria-expanded={open}
-                  className="flex w-full items-center gap-3 px-4 py-3 text-left"
+                  onClick={() => {
+                    setEditingId(null);
+                    setOpenKey(entry.key);
+                  }}
+                  className="group flex h-full w-full flex-col items-center gap-3 rounded-[28px] border border-[#050505]/10 bg-white p-5 text-center transition hover:-translate-y-0.5 hover:border-brand/60 hover:shadow-md dark:border-white/10 dark:bg-[#10100e]"
                 >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-foreground">
-                      {profile.fullName}
-                    </span>
-                    <span className="block truncate text-xs text-foreground/60">
-                      {profile.email}
-                      {profile.phone ? ` · ${profile.phone}` : ""}
-                    </span>
-                  </span>
-                  {accountEmails.has(profile.email) && (
-                    <span className="hidden shrink-0 rounded-full bg-foreground/[0.06] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-foreground/60 sm:inline">
-                      {tx("conCuenta")}
-                    </span>
-                  )}
-                  <span
-                    className={cn(
-                      "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide",
-                      profile.status === "pending"
-                        ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                        : "bg-brand/10 text-foreground/70"
-                    )}
-                  >
-                    {profile.status === "pending" ? "Pendiente" : "Completa"}
-                  </span>
-                  <span className="shrink-0 text-[11px] font-bold text-foreground/60">
-                    {tx("perfil")}
-                  </span>
-                  <ChevronDown
-                    className={cn(
-                      "size-4 shrink-0 text-foreground/60 transition-transform",
-                      open && "rotate-180"
-                    )}
+                  <CoachAvatar
+                    avatar={profile?.avatar}
+                    fallbackImage={member?.image}
+                    name={entry.name}
+                    className="size-24 ring-4 ring-brand/30 transition group-hover:ring-brand/70"
                   />
-                </button>
-
-                {open && (
-                  <div className="space-y-4 border-t border-[#050505]/10 px-4 py-4 dark:border-white/10">
-                    {editing ? (
-                      <CoachProfileForm
-                        initial={profile}
-                        submitLabel="Guardar cambios"
-                        onSubmit={(data) => saveEdit(profile.id, data)}
-                        onCancel={() => setEditingId(null)}
-                      />
+                  <span className="w-full">
+                    <span className="block break-words text-xl font-black leading-tight text-foreground">
+                      {entry.name}
+                    </span>
+                    <span className="mt-1 block truncate text-xs text-foreground/60">
+                      {entry.email}
+                    </span>
+                  </span>
+                  <span className="mt-auto flex flex-wrap justify-center gap-1.5">
+                    {member ? (
+                      <Chip tone="brand">Con cuenta</Chip>
                     ) : (
-                      <>
-                        {profile.status === "pending" ? (
-                          <p className="text-sm text-foreground/60">
-                            {profile.linkToken
-                              ? `Esperando a que ${profile.fullName.split(" ")[0]} rellene su ficha. El enlace caduca el ${dateFormat(intlLocale).format(new Date(profile.linkExpiresAt!))}.`
-                              : tx("noHayUnEnlace")}
-                          </p>
-                        ) : (
-                          <ProfileSummary profile={profile} />
-                        )}
-
-                        {coachControlled && (
-                          <p className="text-xs text-foreground/60">
-                            {tx("estePerfilLoMantiene", { v1: profile.fullName.split(" ")[0] })}</p>
-                        )}
-
-                        <div className="flex flex-wrap gap-2">
-                          {!coachControlled && (
-                            <>
-                              <ActionButton
-                                onClick={() => setEditingId(profile.id)}
-                                icon={<Pencil className="size-3.5" />}
-                              >
-                                {profile.status === "pending"
-                                  ? "Rellenar yo"
-                                  : "Editar"}
-                              </ActionButton>
-                              <ActionButton
-                                onClick={() => resendLink(profile)}
-                                disabled={busyId === profile.id}
-                                icon={
-                                  busyId === profile.id ? (
-                                    <Loader2 className="size-3.5 animate-spin" />
-                                  ) : (
-                                    <Mail className="size-3.5" />
-                                  )
-                                }
-                              >
-                                {profile.status === "pending"
-                                  ? tx("enviarEnlaceDeNuevo")
-                                  : tx("pedirQueLaActualice")}
-                              </ActionButton>
-                            </>
-                          )}
-                          {profile.linkToken && (
-                            <ActionButton
-                              onClick={() => copyLink(profile)}
-                              icon={
-                                copiedId === profile.id ? (
-                                  <Check className="size-3.5 text-brand" />
-                                ) : (
-                                  <Copy className="size-3.5" />
-                                )
-                              }
-                            >
-                              {copiedId === profile.id
-                                ? "Copiado"
-                                : "Copiar enlace"}
-                            </ActionButton>
-                          )}
-                          <ActionButton
-                            onClick={() => remove(profile)}
-                            disabled={busyId === profile.id}
-                            icon={<Trash2 className="size-3.5" />}
-                            danger
-                          >
-                            {tx("eliminar")}
-                          </ActionButton>
-                        </div>
-                      </>
+                      <Chip tone="muted">Sin cuenta</Chip>
                     )}
-                  </div>
-                )}
+                    {!profile ? (
+                      <Chip tone="amber">Sin ficha</Chip>
+                    ) : profile.status === "pending" ? (
+                      <Chip tone="amber">Ficha pendiente</Chip>
+                    ) : (
+                      <Chip tone="muted">Ficha completa</Chip>
+                    )}
+                  </span>
+                </button>
               </li>
             );
           })}
         </ul>
       )}
 
-      {membersWithoutProfile.length > 0 && (
-        <div className="mt-6">
-          <h3 className="text-xs font-black uppercase tracking-wide text-foreground/60">
-            {tx("monitoresDelClubSin")}
-          </h3>
-          <ul className="mt-2 space-y-2">
-            {membersWithoutProfile.map((member) => (
-              <li
-                key={member.email}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-[#050505]/15 px-4 py-3 dark:border-white/15"
+      <Dialog
+        open={openEntry !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setOpenKey(null);
+            setEditingId(null);
+          }
+        }}
+      >
+        {openEntry && (
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+            <EntryDetail
+              entry={openEntry}
+              editing={
+                !!openEntry.profile && editingId === openEntry.profile.id
+              }
+              busy={
+                busyId === openEntry.profile?.id ||
+                busyId === openEntry.member?.id
+              }
+              copied={copiedId === openEntry.profile?.id}
+              intlLocale={intlLocale}
+              onEdit={(id) => setEditingId(id)}
+              onCancelEdit={() => setEditingId(null)}
+              onSave={saveEdit}
+              onResend={resendLink}
+              onCopy={copyLink}
+              onRemove={remove}
+              onRemoveMember={removeMember}
+              onRequestLink={(m) => requestLink(m.name, m.email)}
+              onCreate={createDirect}
+            />
+          </DialogContent>
+        )}
+      </Dialog>
+    </section>
+  );
+}
+
+function Chip({
+  tone,
+  children,
+}: {
+  tone: "brand" | "amber" | "muted";
+  children: React.ReactNode;
+}) {
+  return (
+    <span
+      className={cn(
+        "rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide",
+        tone === "brand" && "bg-brand/15 text-foreground/80",
+        tone === "amber" && "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+        tone === "muted" && "bg-foreground/[0.06] text-foreground/60"
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+function EntryDetail({
+  entry,
+  editing,
+  busy,
+  copied,
+  intlLocale,
+  onEdit,
+  onCancelEdit,
+  onSave,
+  onResend,
+  onCopy,
+  onRemove,
+  onRemoveMember,
+  onRequestLink,
+  onCreate,
+}: {
+  entry: Entry;
+  editing: boolean;
+  busy: boolean;
+  copied: boolean;
+  intlLocale: string;
+  onEdit: (id: string) => void;
+  onCancelEdit: () => void;
+  onSave: (
+    id: string,
+    data: CoachProfileData
+  ) => Promise<CoachProfileSubmitResult>;
+  onResend: (profile: CoachProfileView) => void;
+  onCopy: (profile: CoachProfileView) => void;
+  onRemove: (profile: CoachProfileView) => void;
+  onRemoveMember: (member: Member) => void;
+  onRequestLink: (member: Member) => void;
+  onCreate: (data: CoachProfileData) => Promise<CoachProfileSubmitResult>;
+}) {
+  const tx = useTranslations("ui.s_monitores_coachprofilespanel");
+  const { profile, member } = entry;
+  const [filling, setFilling] = useState(false);
+  const showForm = editing || filling;
+  const firstName = entry.name.split(" ")[0];
+
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center gap-4 pr-8">
+        <CoachAvatar
+          avatar={profile?.avatar}
+          fallbackImage={member?.image}
+          name={entry.name}
+          className="size-20 ring-4 ring-brand/30"
+        />
+        <div className="min-w-0">
+          <DialogTitle className="break-words text-2xl font-black leading-tight text-foreground">
+            {entry.name}
+          </DialogTitle>
+          <p className="mt-1 truncate text-sm text-foreground/60">
+            {[entry.email, profile?.phone].filter(Boolean).join(" · ") ||
+              "Sin email ni teléfono"}
+          </p>
+          {!showForm && (
+            <button
+              type="button"
+              onClick={() =>
+                profile ? onEdit(profile.id) : setFilling(true)
+              }
+              className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#D6FF38] px-5 text-sm font-black text-[#050505] hover:brightness-95"
+            >
+              <Pencil className="size-4" />
+              Editar
+            </button>
+          )}
+        </div>
+      </div>
+
+      {!profile && filling ? (
+        <CoachProfileForm
+          initial={{ fullName: entry.name, email: entry.email ?? undefined }}
+          submitLabel="Guardar ficha"
+          onSubmit={(data) => onCreate(data)}
+          onCancel={() => setFilling(false)}
+        />
+      ) : profile && editing ? (
+        <CoachProfileForm
+          initial={{ ...profile, email: profile.email ?? undefined }}
+          submitLabel="Guardar cambios"
+          onSubmit={(data) => onSave(profile.id, data)}
+          onCancel={onCancelEdit}
+        />
+      ) : profile ? (
+        <>
+          {profile.status === "pending" ? (
+            <p className="text-sm text-foreground/60">
+              {profile.linkToken
+                ? `Esperando a que ${firstName} rellene su ficha. El enlace caduca el ${dateFormat(intlLocale).format(new Date(profile.linkExpiresAt!))}.`
+                : tx("noHayUnEnlace")}
+            </p>
+          ) : (
+            <ProfileSummary profile={profile} />
+          )}
+        </>
+      ) : (
+        <p className="text-sm text-foreground/60">
+          {firstName} está vinculado al club pero todavía no tiene ficha.{" "}
+          {tx("loRellenaElMonitor")}.
+        </p>
+      )}
+
+      {!showForm && (
+        <div className="flex flex-wrap gap-2 border-t border-foreground/10 pt-4">
+          {profile?.email && (
+            <>
+              <ActionButton
+                onClick={() => onResend(profile)}
+                disabled={busy}
+                icon={
+                  busy ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Mail className="size-3.5" />
+                  )
+                }
               >
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-foreground">
-                    {member.name}
-                  </span>
-                  <span className="block truncate text-xs text-foreground/60">
-                    {member.email}
-                  </span>
-                </span>
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] text-foreground/60">
-                    {tx("loRellenaElMonitor")}
-                  </span>
-                  <ActionButton
-                    onClick={() => requestLink(member.name, member.email)}
-                    icon={<Mail className="size-3.5" />}
-                  >
-                    {tx("pedirFicha")}
-                  </ActionButton>
-                </span>
-              </li>
-            ))}
-          </ul>
+                {profile.status === "pending"
+                  ? tx("enviarEnlaceDeNuevo")
+                  : tx("pedirQueLaActualice")}
+              </ActionButton>
+            </>
+          )}
+          {profile?.linkToken && (
+            <ActionButton
+              onClick={() => onCopy(profile)}
+              icon={
+                copied ? (
+                  <Check className="size-3.5 text-brand" />
+                ) : (
+                  <Copy className="size-3.5" />
+                )
+              }
+            >
+              {copied ? "Copiado" : "Copiar enlace"}
+            </ActionButton>
+          )}
+          {!profile && member && (
+            <ActionButton
+              onClick={() => onRequestLink(member)}
+              icon={<Mail className="size-3.5" />}
+            >
+              {tx("pedirFicha")}
+            </ActionButton>
+          )}
+          {profile && (
+            <ActionButton
+              onClick={() => onRemove(profile)}
+              disabled={busy}
+              icon={<Trash2 className="size-3.5" />}
+              danger
+            >
+              Eliminar ficha
+            </ActionButton>
+          )}
+          {member && (
+            <ActionButton
+              onClick={() => onRemoveMember(member)}
+              disabled={busy}
+              icon={<Unlink className="size-3.5" />}
+              danger
+            >
+              Desvincular del club
+            </ActionButton>
+          )}
         </div>
       )}
-    </section>
+    </div>
   );
 }
 
@@ -598,7 +771,7 @@ function ProfileSummary({ profile }: { profile: CoachProfileView }) {
   const availability = summarizeAvailability(profile.availability);
   const rows: { label: string; value: React.ReactNode }[] = [
     { label: tx("telefono"), value: profile.phone ?? "—" },
-    { label: tx("email"), value: profile.email },
+    { label: tx("email"), value: profile.email ?? "—" },
     {
       label: tx("formacionAcademica"),
       value: profile.academicTraining ?? "—",

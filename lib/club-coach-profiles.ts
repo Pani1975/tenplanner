@@ -16,13 +16,15 @@ type ProfileRow = typeof clubCoachProfiles.$inferSelect;
 export type CoachProfileView = {
   id: string;
   fullName: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   academicTraining: string | null;
   tennisTraining: string | null;
   availability: Availability | null;
   startedTeachingYear: number | null;
   experience: ExperienceEntry[];
+  /** "gallery:<id>" o URL de la foto; null si no tiene. */
+  avatar: string | null;
   status: CoachProfileStatus;
   /** La rellenó el propio monitor desde el enlace. */
   filledByCoach: boolean;
@@ -50,6 +52,7 @@ export function toCoachProfileView(
     availability: row.availability ?? null,
     startedTeachingYear: row.startedTeachingYear,
     experience: row.experience ?? [],
+    avatar: row.avatar ?? null,
     status: row.status === "pending" ? "pending" : "complete",
     filledByCoach: !!row.consentGivenAt,
     linkToken: linkActive ? row.profileToken : null,
@@ -108,6 +111,7 @@ export function profileColumns(data: CoachProfileData) {
     availability: data.availability,
     startedTeachingYear: data.startedTeachingYear,
     experience: data.experience,
+    avatar: data.avatar,
   };
 }
 
@@ -149,9 +153,9 @@ export async function getOwnCoachProfiles(userId: string, email: string) {
  */
 export async function isCoachControlledProfile(
   clubId: string,
-  row: { email: string; consentGivenAt: Date | null }
+  row: { email: string | null; consentGivenAt: Date | null }
 ) {
-  if (!row.consentGivenAt) return false;
+  if (!row.consentGivenAt || !row.email) return false;
   const [member] = await db
     .select({ id: clubMembers.id })
     .from(clubMembers)

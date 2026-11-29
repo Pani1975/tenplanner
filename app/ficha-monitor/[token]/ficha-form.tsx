@@ -38,6 +38,7 @@ export function FichaForm({
     <CoachProfileForm
       initial={initial}
       lockEmail
+      allowAvatarUpload={false}
       submitLabel="Enviar mi ficha"
       consentLabel={`Acepto que ${clubName} guarde y use estos datos para gestionar mi trabajo como monitor/a.`}
       onSubmit={async (data, consent) => {

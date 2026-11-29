@@ -76,6 +76,8 @@ export interface PublicMatch {
 export interface PublicPlayerProfile {
   name: string;
   photoUrl: string | null;
+  /** "gallery:<id>" o URL; solo si el jugador muestra su imagen. */
+  avatar: string | null;
   category: string | null;
   clubName: string | null;
   dominantHand: string | null;
@@ -123,6 +125,7 @@ export async function getPublicPlayerProfile(
   return {
     name: `${p.firstName} ${p.lastName}`,
     photoUrl: p.showPhoto ? row.image : null,
+    avatar: p.showPhoto ? p.avatar : null,
     category: playerCategory(p.birthDate),
     clubName: p.clubName,
     dominantHand: p.dominantHand,

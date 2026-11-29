@@ -117,6 +117,7 @@ export default async function ProfilePage() {
                   availability: latest.availability ?? null,
                   startedTeachingYear: latest.startedTeachingYear,
                   experience: latest.experience ?? [],
+                  avatar: latest.avatar ?? null,
                 }
               : {
                   fullName:

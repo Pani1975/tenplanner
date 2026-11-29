@@ -18,6 +18,7 @@ import {
   Palette,
   Wrench,
   ListChecks,
+  Inbox,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { isDevTaskUser } from "@/lib/dev-tasks";
@@ -26,6 +27,7 @@ const adminNav = [
   { href: "/admin", label: "Metricas", icon: LayoutDashboard, exact: true },
   { href: "/admin/ai", label: "IA", icon: Bot, exact: false },
   { href: "/admin/chats", label: "Chats", icon: MessageSquare, exact: false },
+  { href: "/admin/consultas", label: "Consultas", icon: Inbox, exact: false },
   { href: "/admin/users", label: "Usuarios", icon: Users, exact: false },
   { href: "/admin/content", label: "Contenido", icon: FileText, exact: false },
   {

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import {
-  Bot,
   Brain,
   Building2,
   CalendarCheck,
@@ -12,7 +11,6 @@ import {
   ClipboardList,
   Dumbbell,
   FileText,
-  GraduationCap,
   Heart,
   Layers,
   LayoutDashboard,
@@ -32,6 +30,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTerm } from "@/lib/i18n-terms";
+import { InquiryForm } from "@/components/app/help/inquiry-form";
 
 interface Step {
   title: string;
@@ -115,10 +114,28 @@ function SectionList({ sections }: { sections: Section[] }) {
 
 const coachSteps: Step[] = [
   {
-    title: "Mira tu Biblioteca",
+    title: "Regístrate como monitor",
     description:
-      "En Ejercicios y Clases encontrarás contenido de tenis ya disponible (de Ten Planner, de tu club o tuyo propio). Filtra por nivel, golpe y objetivo, marca favoritos y crea los tuyos.",
+      "Al crear tu cuenta elige «Como monitor». Si ya trabajas en un club, después podrás aceptar su invitación desde Mi club.",
+    icon: UserRound,
+  },
+  {
+    title: "Explora ejercicios y clases",
+    description:
+      "Al empezar no tendrás ejercicios ni clases propios: explora la biblioteca de Ejercicios y Clases, con contenido de tenis ya preparado. Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego, duración…) para que encuentres justo lo que buscas.",
     icon: Dumbbell,
+  },
+  {
+    title: "Añádelos a tu espacio y edítalos",
+    description:
+      "Los ejercicios y las clases de la biblioteca son públicos y no se pueden modificar. Si quieres adaptarlos, cópialos a tu espacio con el botón «Copiar a…» de su ficha: la copia es tuya y puedes editarla. También puedes crear los tuyos desde cero.",
+    icon: Layers,
+  },
+  {
+    title: "Clase o sesión: ¿en qué se diferencian?",
+    description:
+      "Una clase es una plantilla reutilizable: ejercicios ya ordenados en bloques, que puedes usar tal cual o editar. Una sesión es esa clase puesta en práctica: programada para un día, una hora y un grupo o alumnos concretos, con su asistencia y su historial.",
+    icon: ClipboardList,
   },
   {
     title: "Da de alta a tus alumnos",
@@ -151,10 +168,16 @@ const coachSteps: Step[] = [
     icon: CalendarCheck,
   },
   {
-    title: "Guarda tus favoritas",
+    title: "Guarda tus favoritos y crea listas",
     description:
-      "Las sesiones que más repites puedes guardarlas en Listas, dentro del menú de Sesiones, para no volver a montarlas desde cero.",
+      "Puedes marcar favoritos y crear listas de ejercicios, de clases y de sesiones. Las sesiones que más repites las guardas en Listas, dentro del menú de Sesiones, para no volver a montarlas desde cero.",
     icon: Heart,
+  },
+  {
+    title: "Informes y mensajes",
+    description:
+      "En Informes puedes crear informes personalizados de tus alumnos. En Mensajes te comunicas con tu club y con tus alumnos.",
+    icon: FileText,
   },
   {
     title: "Calendario, Lugares y Reservas",
@@ -174,12 +197,6 @@ const coachSteps: Step[] = [
       "Acepta la invitación del club desde Mi club. Verás su contenido (Ejercicios club, Clases club, Sesiones club) junto al tuyo, y podrás elegir las pistas del club al montar una sesión. Cada monitor conserva su propio panel.",
     icon: Building2,
   },
-  {
-    title: "Apóyate en el Asistente Planner",
-    description:
-      "Es un chat aparte de la planificación normal, para cuando quieras ayuda redactando o resolviendo dudas puntuales. No sustituye al asistente de nueva sesión.",
-    icon: GraduationCap,
-  },
 ];
 
 const playerSteps: Step[] = [
@@ -192,8 +209,14 @@ const playerSteps: Step[] = [
   {
     title: "Explora ejercicios y clases",
     description:
-      "En Ejercicios y Clases tienes la biblioteca de tenis de Ten Planner: filtra por nivel y objetivo y mira cada ejercicio. Si quieres guardar los tuyos, usa Mis recursos.",
+      "En Ejercicios y Clases tienes la biblioteca de tenis de Ten Planner. Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para que encuentres lo que buscas. Si quieres guardar los tuyos, usa Mis recursos.",
     icon: Dumbbell,
+  },
+  {
+    title: "Clase o sesión: ¿en qué se diferencian?",
+    description:
+      "Una clase es un plan modelo (ejercicios ordenados en bloques) que puedes consultar en la biblioteca. Una sesión es una clase concreta que tu club o tu monitor ha programado para un día y un grupo; las ves en Mis sesiones cuando estás vinculado.",
+    icon: ClipboardList,
   },
   {
     title: "Vincúlate a tu club o monitor",
@@ -262,16 +285,22 @@ const adminSteps: Step[] = [
 
 const clubSteps: Step[] = [
   {
-    title: "Crea tu club",
+    title: "Completa los datos de tu club",
     description:
-      "Al registrarte «Como club» se crea tu club. Desde Mi club completas sus datos, entre ellos su zona horaria, y puedes invitar por email a los monitores que forman parte de él.",
+      "Al registrarte «Como club» tu club ya queda creado. En Mi club rellenas los datos del club y los de la persona responsable, y puedes invitar por email a los monitores que forman parte de él.",
     icon: Users2,
   },
   {
     title: "Elige tu modo de trabajo",
     description:
-      "En el selector de la barra lateral cambias entre el Modo club (ejercicios, clases y sesiones del club) y el Modo gestión (panel, informes, monitores, calendario, alumnos, grupos, reservas y mensajes).",
+      "Cambias entre el Modo club (ejercicios, clases y sesiones del club) y el Modo gestión (panel, informes, monitores, calendario, alumnos, grupos, reservas y mensajes). En el móvil el selector está en la barra superior; en el ordenador, en la barra lateral.",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Clase o sesión: ¿en qué se diferencian?",
+    description:
+      "Una clase es una plantilla reutilizable que el club comparte con sus monitores. Una sesión es una clase programada para un día, un grupo y una pista concretos, que da un monitor. El club ve las clases y sesiones del club en el Modo club.",
+    icon: ClipboardList,
   },
   {
     title: "Empieza por el Panel",
@@ -282,8 +311,20 @@ const clubSteps: Step[] = [
   {
     title: "Alumnos y grupos del club",
     description:
-      "En la cuenta del club cada alumno lleva nombre, fecha de nacimiento, nivel, grupos y días; la ficha completa la llevan los monitores. En Grupos defines días, hora de inicio y hora de fin.",
+      "La ficha completa del alumno solo la ve el club, en Modo gestión. El monitor ve únicamente los datos principales (nombre, nacimiento, nivel, grupos y días). En Grupos defines días, hora de inicio y hora de fin.",
     icon: Users,
+  },
+  {
+    title: "Informes y mensajes",
+    description:
+      "En Informes creas informes personalizados de los alumnos y de la gestión del club. En Mensajes (Modo gestión) el club se comunica con sus monitores y con sus alumnos.",
+    icon: FileText,
+  },
+  {
+    title: "Favoritos y listas",
+    description:
+      "Puedes marcar favoritos y crear listas de ejercicios, de clases y de sesiones del club para tenerlos a mano.",
+    icon: Heart,
   },
   {
     title: "Reservas de pistas",
@@ -300,7 +341,7 @@ const clubSteps: Step[] = [
   {
     title: "Aporta contenido a la biblioteca",
     description:
-      "No es un marketplace: tu club puede aportar ejercicios y clases validados de forma gratuita, y a cambio obtiene visibilidad de marca. Lo que aportéis se etiqueta con la autoría del club. Ten Planner no gestiona cobros entre club y plataforma.",
+      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario, con etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para encontrar lo que se busca. Tu club puede aportar contenido a esa biblioteca y, a cambio, su nombre aparece en la ficha del ejercicio o de la clase que proponga. No es un marketplace: no hay cobros.",
     icon: Sparkles,
   },
 ];
@@ -319,10 +360,36 @@ const coachSections: Section[] = [
     title: "Biblioteca: ejercicios y clases",
     icon: Dumbbell,
     items: [
+      "La biblioteca es un repositorio gratuito y abierto de ejercicios y clases. Cualquiera puede consultarla sin cuenta; el registro solo se pide después de ver 10 páginas.",
+      "Los ejercicios y las clases de la biblioteca son públicos y no se pueden modificar. Para adaptarlos, cópialos a tu espacio con el botón «Copiar a…» de su ficha: la copia es tuya y puedes editarla.",
       "Ejercicios tiene cuatro vistas: Biblioteca (todo lo disponible — tuyo, de Ten Planner o de tu club), Mis ejercicios (solo los tuyos), Favoritos y Borradores. Desde ahí también creas un ejercicio nuevo.",
       "Clases sigue la misma estructura: Biblioteca, Mis clases, Mis listas (clases guardadas para reutilizar) y Borradores. Una clase agrupa varios ejercicios ya organizados en bloques.",
       "Puedes buscar y filtrar por nivel, golpe, fase, duración y objetivo para encontrar lo que necesitas rápido.",
       "Las clases pueden guardar también el reparto en dos pistas, las rotaciones y los turnos, y se conservan al convertirlas en sesión.",
+    ],
+  },
+  {
+    title: "Clase o sesión: ¿en qué se diferencian?",
+    icon: ClipboardList,
+    items: [
+      "Una clase es una plantilla: ejercicios ya organizados en bloques que puedes usar tal cual o editar, y reutilizar las veces que quieras. No tiene fecha ni alumnos.",
+      "Una sesión es una clase llevada a la práctica: se programa para un día, una hora, un lugar y un grupo o alumnos concretos, y tiene asistencia e historial.",
+      "Flujo habitual: Ejercicios → Clases → Sesiones. Puedes montar una sesión desde una clase, y también convertir una sesión en clase para reutilizarla.",
+    ],
+  },
+  {
+    title: "Favoritos y listas",
+    icon: Heart,
+    items: [
+      "Puedes marcar favoritos y crear listas de ejercicios, de clases y de sesiones para tenerlos a mano y volver a usarlos sin buscar de nuevo.",
+    ],
+  },
+  {
+    title: "Informes y mensajes",
+    icon: FileText,
+    items: [
+      "En Informes puedes crear informes personalizados de tus alumnos.",
+      "En Mensajes te comunicas con tu club y con tus alumnos.",
     ],
   },
   {
@@ -403,19 +470,13 @@ const coachSections: Section[] = [
     ],
   },
   {
-    title: "Asistente Planner",
-    icon: Bot,
-    items: [
-      "Es un chat aparte del flujo normal de planificación — no sustituye al asistente de nueva sesión, sino que es un apoyo puntual: pídele ayuda para redactar algo, resolver una duda o darte ideas.",
-    ],
-  },
-  {
     title: "Si trabajas en un club",
     icon: Building2,
     items: [
       "En Mi club ves a cuál perteneces y aceptas las invitaciones. Cuando aceptas, el club obtiene acceso compartido a tus sesiones, alumnos, grupos y calendario, y tú sigues con tu propio panel.",
       "Verás el contenido del club en las entradas Ejercicios club, Clases club y Sesiones club, junto al tuyo.",
       "Al montar una sesión puedes elegir las pistas del club; así aparece en las Reservas del club y se evitan coincidencias. Si no eliges pista, la app te lo avisa.",
+      "De los alumnos del club solo ves los datos principales; la ficha completa solo la ve el club, en Modo gestión.",
       "Los datos de contacto de los inscritos en los torneos del club solo los ve el administrador del club.",
     ],
   },
@@ -440,7 +501,9 @@ const playerSections: Section[] = [
     title: "Ejercicios y clases",
     icon: Dumbbell,
     items: [
-      "Puedes consultar la biblioteca de tenis de Ten Planner, sin necesidad de crear sesiones ni alumnos, y filtrar por nivel y objetivo.",
+      "La biblioteca es un repositorio gratuito y abierto a cualquier usuario. Puedes consultarla sin crear sesiones ni alumnos; el registro solo se pide después de ver 10 páginas.",
+      "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para que encuentres lo que buscas.",
+      "Una clase es un plan modelo (ejercicios organizados en bloques). Una sesión es una clase concreta que tu club o tu monitor programa para un día y un grupo; la ves en Mis sesiones.",
       "En Mis recursos guardas enlaces, documentos e imágenes que te sirvan, organizados en Todos y Favoritos.",
     ],
   },
@@ -568,12 +631,12 @@ const adminSections: Section[] = [
 
 const clubSections: Section[] = [
   {
-    title: "Crear y configurar tu club",
+    title: "Completar los datos de tu club",
     icon: Users2,
     open: true,
     items: [
-      "Al registrarte «Como club» se crea tu club. Si todavía no perteneces a uno, también puedes darlo de alta desde Mi club.",
-      "En Mi club completas sus datos, entre ellos la zona horaria (península y Baleares, o Canarias), que usan las reservas, los torneos y el panel de gestión.",
+      "Al registrarte «Como club» tu club ya queda creado; desde esa cuenta no se puede crear otro.",
+      "En Mi club el club rellena los datos del propio club y los de la persona responsable.",
       "Invitas por email a los monitores que forman parte del club; cada uno conserva su propio panel individual.",
     ],
   },
@@ -581,7 +644,7 @@ const clubSections: Section[] = [
     title: "Modo club y Modo gestión",
     icon: LayoutDashboard,
     items: [
-      "Con el selector de la barra lateral cambias de modo. El Modo club es el contenido del club: Ejercicios, Clases, Sesiones, Objetivos y Mi club.",
+      "Cambias de modo con el selector: en el móvil está en la barra superior y en el ordenador, en la barra lateral. El Modo club es el contenido del club: Ejercicios, Clases, Sesiones, Objetivos y Mi club.",
       "El Modo gestión es para administrar: Panel, Informes, Monitores, Calendario, Torneos, Alumnos, Grupos, Reservas de pistas y Mensajes. Los Mensajes privados solo están en este modo.",
     ],
   },
@@ -598,7 +661,7 @@ const clubSections: Section[] = [
     icon: Users,
     items: [
       "En Monitores ves a los monitores del club. Compartís el calendario, los alumnos y los grupos, y cada monitor mantiene su espacio.",
-      "En la cuenta del club, Alumnos muestra nombre, fecha de nacimiento, nivel, grupos y días. La ficha completa de cada alumno la llevan los monitores.",
+      "La ficha completa de cada alumno solo la ve el club, en Modo gestión, porque contiene datos de clientes. El monitor ve únicamente los datos principales: nombre, fecha de nacimiento, nivel, grupos y días.",
       "En Grupos defines los días y la hora de inicio y de fin de cada grupo.",
     ],
   },
@@ -624,9 +687,33 @@ const clubSections: Section[] = [
     title: "Aportar contenido a la biblioteca",
     icon: Sparkles,
     items: [
-      "No es un marketplace: el club aporta ejercicios y clases validados de forma gratuita a la biblioteca.",
-      "A cambio obtiene visibilidad de marca (enlace o mención), no un pago gestionado por Ten Planner — la plataforma no intermedia cobros entre el club y nadie más.",
-      "Lo que aportéis queda etiquetado con la autoría del club, para que se identifique de dónde viene cada ejercicio o clase.",
+      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario. El registro solo se pide después de ver 10 páginas.",
+      "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego, duración…) para que los monitores encuentren lo que buscan.",
+      "Los clubes pueden aportar contenido a esa biblioteca. La ventaja: el nombre del club aparece en la ficha del ejercicio o de la clase propuesta.",
+      "No es un marketplace: no hay cobros entre el club y Ten Planner ni con nadie más.",
+    ],
+  },
+  {
+    title: "Clase o sesión: ¿en qué se diferencian?",
+    icon: ClipboardList,
+    items: [
+      "Una clase es una plantilla reutilizable (ejercicios organizados en bloques) que el club comparte con sus monitores. No tiene fecha ni alumnos.",
+      "Una sesión es una clase programada para un día, una hora, una pista y un grupo concretos, que da un monitor. Las clases y sesiones del club están en el Modo club.",
+    ],
+  },
+  {
+    title: "Favoritos y listas",
+    icon: Heart,
+    items: [
+      "Puedes marcar favoritos y crear listas de ejercicios, de clases y de sesiones del club.",
+    ],
+  },
+  {
+    title: "Informes y mensajes",
+    icon: MessageSquare,
+    items: [
+      "En Informes creas informes personalizados de los alumnos y de la gestión del club.",
+      "En Mensajes (Modo gestión) el club se comunica con sus monitores y con sus alumnos.",
     ],
   },
   {
@@ -706,6 +793,11 @@ export function HelpGuide({
             ) : (
               <SectionList sections={sectionsByTab[key]} />
             )}
+            <InquiryForm
+              audience={
+                key === "coach" ? "monitor" : key === "club" ? "club" : "jugador"
+              }
+            />
           </TabsContent>
         ))}
       </Tabs>

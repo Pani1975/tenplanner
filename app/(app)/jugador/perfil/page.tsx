@@ -60,6 +60,7 @@ export default async function PerfilJugadorPage() {
             lastName: profile?.lastName ?? fallback.last,
             birthDate: profile?.birthDate ?? "",
             showPhoto: profile?.showPhoto ?? false,
+            avatar: profile?.avatar ?? null,
             clubName: profile?.clubName ?? "",
             dominantHand: profile?.dominantHand ?? "",
             startedAge: profile?.startedAge != null ? String(profile.startedAge) : "",
