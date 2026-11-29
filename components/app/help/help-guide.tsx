@@ -12,7 +12,6 @@ import {
   ClipboardList,
   Dumbbell,
   FileText,
-  GraduationCap,
   Heart,
   Layers,
   LayoutDashboard,
@@ -116,10 +115,22 @@ function SectionList({ sections }: { sections: Section[] }) {
 
 const coachSteps: Step[] = [
   {
-    title: "Mira tu Biblioteca",
+    title: "Regístrate como monitor",
     description:
-      "En Ejercicios y Clases encontrarás contenido de tenis ya disponible (de Ten Planner, de tu club o tuyo propio). Filtra por nivel, golpe y objetivo, marca favoritos y crea los tuyos.",
+      "Al crear tu cuenta elige «Como monitor». Si ya trabajas en un club, después podrás aceptar su invitación desde Mi club.",
+    icon: UserRound,
+  },
+  {
+    title: "Explora ejercicios y clases",
+    description:
+      "Al empezar no tendrás ejercicios ni clases propios: explora la biblioteca de Ejercicios y Clases, con contenido de tenis ya preparado. Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego, duración…) para que encuentres justo lo que buscas.",
     icon: Dumbbell,
+  },
+  {
+    title: "Añádelos a tu espacio y edítalos",
+    description:
+      "Los ejercicios y las clases de la biblioteca son públicos y no se pueden modificar. Si quieres adaptarlos, cópialos a tu espacio con el botón «Copiar a…» de su ficha: la copia es tuya y puedes editarla. También puedes crear los tuyos desde cero.",
+    icon: Layers,
   },
   {
     title: "Clase o sesión: ¿en qué se diferencian?",
@@ -187,12 +198,6 @@ const coachSteps: Step[] = [
       "Acepta la invitación del club desde Mi club. Verás su contenido (Ejercicios club, Clases club, Sesiones club) junto al tuyo, y podrás elegir las pistas del club al montar una sesión. Cada monitor conserva su propio panel.",
     icon: Building2,
   },
-  {
-    title: "Apóyate en el Asistente Planner",
-    description:
-      "Es un chat aparte de la planificación normal, para cuando quieras ayuda redactando o resolviendo dudas puntuales. No sustituye al asistente de nueva sesión.",
-    icon: GraduationCap,
-  },
 ];
 
 const playerSteps: Step[] = [
@@ -205,7 +210,7 @@ const playerSteps: Step[] = [
   {
     title: "Explora ejercicios y clases",
     description:
-      "En Ejercicios y Clases tienes la biblioteca de tenis de Ten Planner: filtra por nivel y objetivo y mira cada ejercicio. Si quieres guardar los tuyos, usa Mis recursos.",
+      "En Ejercicios y Clases tienes la biblioteca de tenis de Ten Planner. Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para que encuentres lo que buscas. Si quieres guardar los tuyos, usa Mis recursos.",
     icon: Dumbbell,
   },
   {
@@ -337,7 +342,7 @@ const clubSteps: Step[] = [
   {
     title: "Aporta contenido a la biblioteca",
     description:
-      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario. Tu club puede aportar contenido a esa biblioteca y, a cambio, su nombre aparece en la ficha del ejercicio o de la clase que proponga. No es un marketplace: no hay cobros.",
+      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario, con etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para encontrar lo que se busca. Tu club puede aportar contenido a esa biblioteca y, a cambio, su nombre aparece en la ficha del ejercicio o de la clase que proponga. No es un marketplace: no hay cobros.",
     icon: Sparkles,
   },
 ];
@@ -357,6 +362,7 @@ const coachSections: Section[] = [
     icon: Dumbbell,
     items: [
       "La biblioteca es un repositorio gratuito y abierto de ejercicios y clases. Cualquiera puede consultarla sin cuenta; el registro solo se pide después de ver 10 páginas.",
+      "Los ejercicios y las clases de la biblioteca son públicos y no se pueden modificar. Para adaptarlos, cópialos a tu espacio con el botón «Copiar a…» de su ficha: la copia es tuya y puedes editarla.",
       "Ejercicios tiene cuatro vistas: Biblioteca (todo lo disponible — tuyo, de Ten Planner o de tu club), Mis ejercicios (solo los tuyos), Favoritos y Borradores. Desde ahí también creas un ejercicio nuevo.",
       "Clases sigue la misma estructura: Biblioteca, Mis clases, Mis listas (clases guardadas para reutilizar) y Borradores. Una clase agrupa varios ejercicios ya organizados en bloques.",
       "Puedes buscar y filtrar por nivel, golpe, fase, duración y objetivo para encontrar lo que necesitas rápido.",
@@ -503,7 +509,8 @@ const playerSections: Section[] = [
     title: "Ejercicios y clases",
     icon: Dumbbell,
     items: [
-      "La biblioteca es un repositorio gratuito y abierto a cualquier usuario. Puedes consultarla sin crear sesiones ni alumnos y filtrar por nivel y objetivo; el registro solo se pide después de ver 10 páginas.",
+      "La biblioteca es un repositorio gratuito y abierto a cualquier usuario. Puedes consultarla sin crear sesiones ni alumnos; el registro solo se pide después de ver 10 páginas.",
+      "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para que encuentres lo que buscas.",
       "Una clase es un plan modelo (ejercicios organizados en bloques). Una sesión es una clase concreta que tu club o tu monitor programa para un día y un grupo; la ves en Mis sesiones.",
       "En Mis recursos guardas enlaces, documentos e imágenes que te sirvan, organizados en Todos y Favoritos.",
     ],
@@ -689,6 +696,7 @@ const clubSections: Section[] = [
     icon: Sparkles,
     items: [
       "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario. El registro solo se pide después de ver 10 páginas.",
+      "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego, duración…) para que los monitores encuentren lo que buscan.",
       "Los clubes pueden aportar contenido a esa biblioteca. La ventaja: el nombre del club aparece en la ficha del ejercicio o de la clase propuesta.",
       "No es un marketplace: no hay cobros entre el club y Ten Planner ni con nadie más.",
     ],
