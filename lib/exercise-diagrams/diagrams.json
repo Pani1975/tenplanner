@@ -35264,5 +35264,1416 @@
         "text": "+1"
       }
     ]
+  },
+  "787c697c-5cef-5da2-b80b-393f27919b56": {
+    "court": "tenis",
+    "caption": "Tras aproximar en paralelo, el que sube cierra ese lado; bien colocado = +1",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            32,
+            72
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            102
+          ],
+          [
+            32,
+            76
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            32,
+            72
+          ],
+          [
+            20,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            32,
+            76
+          ],
+          [
+            26,
+            58
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          64
+        ],
+        "text": "cierra lado"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          64
+        ],
+        "text": "+1 si se coloca"
+      }
+    ]
+  },
+  "0fdad396-e4fb-5f7a-8f08-a359119cbe79": {
+    "court": "tenis",
+    "caption": "El monitor golpea hacia una de las tres puertas y el alumno la cierra devolviendo",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          88
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "cone",
+        "at": [
+          18,
+          100
+        ]
+      },
+      {
+        "t": "cone",
+        "at": [
+          30,
+          100
+        ]
+      },
+      {
+        "t": "cone",
+        "at": [
+          44,
+          100
+        ]
+      },
+      {
+        "t": "cone",
+        "at": [
+          56,
+          100
+        ]
+      },
+      {
+        "t": "cone",
+        "at": [
+          70,
+          100
+        ]
+      },
+      {
+        "t": "cone",
+        "at": [
+          82,
+          100
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            76,
+            96
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            88
+          ],
+          [
+            74,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            74,
+            92
+          ],
+          [
+            36,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          50,
+          110
+        ],
+        "text": "3 puertas"
+      }
+    ]
+  },
+  "f9b9c2ea-dcf6-5d09-a01d-ab5f2557e9e9": {
+    "court": "tenis",
+    "caption": "Secuencia del monitor y cierre de derecha a la zona abierta: +3 para el equipo",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          100
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "zone",
+        "from": [
+          60,
+          -2
+        ],
+        "to": [
+          87.5,
+          20
+        ],
+        "label": "zona abierta"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            38,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            38,
+            92
+          ],
+          [
+            22,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            62,
+            76
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            100
+          ],
+          [
+            60,
+            80
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            62,
+            76
+          ],
+          [
+            76,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          86
+        ],
+        "text": "cierre +3"
+      }
+    ]
+  },
+  "556ec246-5f9c-560e-9dd4-7075624a33e9": {
+    "court": "tenis",
+    "caption": "Secuencia hasta la red y cierre con volea o remate ganador: +3",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          100
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            46,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            46,
+            92
+          ],
+          [
+            30,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            100
+          ],
+          [
+            50,
+            62
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            46,
+            58
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            46,
+            58
+          ],
+          [
+            80,
+            14
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          26
+        ],
+        "text": "volea +3"
+      },
+      {
+        "t": "text",
+        "at": [
+          18,
+          40
+        ],
+        "text": "o remate"
+      }
+    ]
+  },
+  "a6a98ca1-4094-54e0-bbf8-e7714dfa36d7": {
+    "court": "tenis",
+    "caption": "Fondo, aproximación y volea sin fallo: la secuencia completa vale 4",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            50,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            96
+          ],
+          [
+            24,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            102
+          ],
+          [
+            48,
+            62
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            48,
+            60
+          ],
+          [
+            80,
+            12
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          18,
+          20
+        ],
+        "text": "1"
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          22
+        ],
+        "text": "2"
+      },
+      {
+        "t": "text",
+        "at": [
+          78,
+          100
+        ],
+        "text": "sin fallo = 4"
+      }
+    ]
+  },
+  "cc2e84fc-2f40-5474-8f95-b4d926a43a9d": {
+    "court": "tenis",
+    "caption": "Esquema elegido antes: derecha cruzada y volea al lado contrario; si gana, vale 3",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          58,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            58,
+            98
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            58,
+            102
+          ],
+          [
+            52,
+            62
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            22,
+            4
+          ],
+          [
+            52,
+            58
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            52,
+            58
+          ],
+          [
+            82,
+            16
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          18,
+          20
+        ],
+        "text": "1 cruzada"
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          28
+        ],
+        "text": "2 volea"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          92
+        ],
+        "text": "esquema = 3"
+      }
+    ]
+  },
+  "b33a1ed4-79c7-589b-a921-4d80496bdcab": {
+    "court": "tenis",
+    "caption": "Globos variados; el de la red decide rematar con o sin bote y, si acierta, doble",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "F"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          62
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            62,
+            40
+          ],
+          [
+            54,
+            76
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            62
+          ],
+          [
+            54,
+            74
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            54,
+            72
+          ],
+          [
+            24,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          64
+        ],
+        "text": "¿con bote?"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          86
+        ],
+        "text": "bien = doble"
+      }
+    ]
+  },
+  "d2203c7a-f958-5f41-b7bb-f25dfa454b79": {
+    "court": "tenis",
+    "caption": "Pelota abierta del monitor y contraataque a la esquina contraria: 2 puntos",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          60,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "zone",
+        "from": [
+          12.5,
+          -2
+        ],
+        "to": [
+          34,
+          14
+        ],
+        "label": "esquina"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            82,
+            90
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            60,
+            102
+          ],
+          [
+            84,
+            96
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            84,
+            92
+          ],
+          [
+            20,
+            4
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          52,
+          24
+        ],
+        "text": "2 puntos"
+      }
+    ]
+  },
+  "edfa5ab0-116e-540b-86cc-e0380acd8c1f": {
+    "court": "tenis",
+    "caption": "B sube tras su segundo golpe y A contraataca con passing; cambio cada 5",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            40,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            40,
+            98
+          ],
+          [
+            56,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            56,
+            4
+          ],
+          [
+            64,
+            92
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            -2
+          ],
+          [
+            50,
+            36
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            64,
+            94
+          ],
+          [
+            84,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          22,
+          24
+        ],
+        "text": "sube 2.º golpe"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          18
+        ],
+        "text": "passing"
+      },
+      {
+        "t": "text",
+        "at": [
+          18,
+          108
+        ],
+        "text": "cambio cada 5"
+      }
+    ]
+  },
+  "ea6f7cf3-8ebe-5ab2-9fff-50129ca5c15e": {
+    "court": "tenis",
+    "caption": "Red contra fondo: si el del fondo gana con passing y globo, vale doble",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          36
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            48,
+            98
+          ],
+          [
+            84,
+            24
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            36
+          ],
+          [
+            76,
+            32
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            76,
+            30
+          ],
+          [
+            30,
+            90
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            92
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            26,
+            4
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          88,
+          36
+        ],
+        "text": "1 passing"
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          12
+        ],
+        "text": "2 globo"
+      },
+      {
+        "t": "text",
+        "at": [
+          80,
+          100
+        ],
+        "text": "x2"
+      }
+    ]
+  },
+  "1e86b8f6-cc61-5676-b441-64f41fd38a1c": {
+    "court": "tenis",
+    "caption": "Dobles: la pareja del fondo usa el globo ofensivo para sacar a la otra de la red",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          36,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          64,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          36,
+          34
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "player",
+        "at": [
+          64,
+          34
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            36,
+            98
+          ],
+          [
+            52,
+            48
+          ],
+          [
+            66,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            64,
+            34
+          ],
+          [
+            66,
+            12
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          90
+        ],
+        "text": "globo ofensivo"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          44
+        ],
+        "text": "+1"
+      }
+    ]
+  },
+  "8c3be98d-7479-575b-bc12-b557d1b96676": {
+    "court": "tenis",
+    "caption": "Del golpe de ataque a la volea contra reloj: gana quien llega antes y la mete",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          96
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            48,
+            90
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            92
+          ],
+          [
+            30,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            50,
+            96
+          ],
+          [
+            50,
+            60
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            54,
+            58
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            54,
+            58
+          ],
+          [
+            80,
+            14
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          80
+        ],
+        "text": "cronómetro"
+      }
+    ]
+  },
+  "2336ef87-db70-539e-a7c4-c63491a46c2b": {
+    "court": "tenis",
+    "caption": "El monitor explica el patrón del rival y cada uno juega un plan para anularlo",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          50,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "player",
+        "at": [
+          98,
+          50
+        ],
+        "role": "monitor",
+        "label": "M"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            30,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            92
+          ],
+          [
+            80,
+            10
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          20,
+          80
+        ],
+        "text": "su patrón"
+      },
+      {
+        "t": "text",
+        "at": [
+          86,
+          32
+        ],
+        "text": "mi plan"
+      }
+    ]
+  },
+  "e1b62fba-bc18-5fc7-b1d4-45a5910ac5be": {
+    "court": "tenis",
+    "caption": "Peloteo cruzado de revés cortado cerrando los ojos justo en el impacto",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          30,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          70,
+          -2
+        ],
+        "role": "alumno",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            30,
+            98
+          ],
+          [
+            70,
+            6
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            70,
+            2
+          ],
+          [
+            30,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          16,
+          84
+        ],
+        "text": "ojos cerrados"
+      },
+      {
+        "t": "text",
+        "at": [
+          84,
+          16
+        ],
+        "text": "cortado"
+      }
+    ]
+  },
+  "946aa2ff-26d7-559e-8484-ff5600e5b9b7": {
+    "court": "tenis",
+    "caption": "Si va perdiendo el punto, juega un cortado lento y lo gana: punto extra",
+    "elements": [
+      {
+        "t": "player",
+        "at": [
+          60,
+          102
+        ],
+        "role": "alumno",
+        "label": "A"
+      },
+      {
+        "t": "player",
+        "at": [
+          50,
+          -2
+        ],
+        "role": "rival",
+        "label": "B"
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            50,
+            2
+          ],
+          [
+            82,
+            94
+          ]
+        ]
+      },
+      {
+        "t": "move",
+        "points": [
+          [
+            60,
+            102
+          ],
+          [
+            82,
+            98
+          ]
+        ]
+      },
+      {
+        "t": "shot",
+        "points": [
+          [
+            82,
+            96
+          ],
+          [
+            50,
+            44
+          ],
+          [
+            30,
+            8
+          ]
+        ]
+      },
+      {
+        "t": "text",
+        "at": [
+          14,
+          92
+        ],
+        "text": "cortado lento"
+      },
+      {
+        "t": "text",
+        "at": [
+          20,
+          20
+        ],
+        "text": "gana = +1"
+      }
+    ]
   }
 }
