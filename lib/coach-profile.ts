@@ -202,19 +202,28 @@ export const coachProfileSchema = z.object({
     .refine((v) => v.split(/\s+/).filter(Boolean).length >= 2, {
       message: "Escribe nombre y apellidos",
     }),
+  // Email y teléfono son opcionales: vacío = null.
   email: z
     .string()
     .trim()
     .toLowerCase()
     .max(255, "Demasiado largo")
-    .email("Email no válido"),
+    .refine((v) => v === "" || z.string().email().safeParse(v).success, {
+      message: "Email no válido",
+    })
+    .nullable()
+    .optional()
+    .transform((v) => v || null),
   phone: z
     .string()
     .trim()
-    .min(1, "Escribe un teléfono")
     .max(32, "Demasiado largo")
-    .refine(isValidPhone, { message: "Teléfono no válido" })
-    .transform(normalizePhone),
+    .refine((v) => v === "" || isValidPhone(v), {
+      message: "Teléfono no válido",
+    })
+    .nullable()
+    .optional()
+    .transform((v) => (v ? normalizePhone(v) : null)),
   academicTraining: optionalText(2000),
   tennisTraining: optionalText(2000),
   availability: availabilitySchema,

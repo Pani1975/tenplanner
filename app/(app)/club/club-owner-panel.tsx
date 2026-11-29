@@ -7,10 +7,8 @@ import { Check, Copy, Loader2, Mail, UserPlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
-import { SPORT_LABELS, SPORT_OPTIONS, type Sport } from "@/lib/sport-constants";
+import type { Sport } from "@/lib/sport-constants";
 import { useTranslations } from "next-intl";
-import { useTerm } from "@/lib/i18n-terms";
 
 interface Member {
   id: string;
@@ -44,14 +42,11 @@ export function ClubOwnerPanel({
   club,
   initialMembers,
   initialInvites,
-  defaultSport = "tenis",
 }: {
   club: Club;
   initialMembers: Member[];
   initialInvites: Invite[];
-  defaultSport?: Sport;
 }) {
-  const term = useTerm();
   const tx = useTranslations("ui.s_club_clubownerpanel");
   const router = useRouter();
   const members = initialMembers;
@@ -59,7 +54,8 @@ export function ClubOwnerPanel({
   const [invites, setInvites] = useState(initialInvites);
   const [inviteeName, setInviteeName] = useState("");
   const [email, setEmail] = useState("");
-  const [sport, setSport] = useState<Sport>(defaultSport);
+  // Por ahora solo tenis: no se elige deporte al invitar.
+  const sport: Sport = "tenis";
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -197,23 +193,6 @@ export function ClubOwnerPanel({
                 {tx("invitar")}
               </Button>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {SPORT_OPTIONS.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => setSport(option.id)}
-                  className={cn(
-                    "rounded-full border px-3 py-1 text-xs font-bold transition-colors",
-                    sport === option.id
-                      ? "border-brand bg-brand/10 text-foreground"
-                      : "border-border text-muted-foreground hover:bg-muted"
-                  )}
-                >
-                  {term(option.label)}
-                </button>
-              ))}
-            </div>
           </form>
           {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
           <p className="mt-2 text-xs text-foreground/50">
@@ -237,9 +216,6 @@ export function ClubOwnerPanel({
                   {invite.inviteeName
                     ? `${invite.inviteeName} · ${invite.email}`
                     : invite.email}
-                  <span className="ml-2 rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-foreground/70">
-                    {term(SPORT_LABELS[invite.sport])}
-                  </span>
                 </span>
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button

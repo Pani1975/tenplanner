@@ -6,7 +6,6 @@ import {
   getOwnedClub,
   listClubRoster,
 } from "@/lib/clubs";
-import { getActiveSport } from "@/lib/sports";
 import { ClubOwnerPanel } from "../../club/club-owner-panel";
 import { listClubCoachProfiles } from "@/lib/club-coach-profiles";
 import { CoachProfilesPanel } from "./coach-profiles-panel";
@@ -32,10 +31,7 @@ export default async function ManagementCoachesPage() {
   if (!user) redirect("/login");
 
   if (!(await getClubAccountClubId(user.id))) notFound();
-  const [club, activeSport] = await Promise.all([
-    getOwnedClub(user.id),
-    getActiveSport(user.id),
-  ]);
+  const club = await getOwnedClub(user.id);
   if (!club) notFound();
   const [{ members, invites }, profiles] = await Promise.all([
     listClubRoster(club.id),
@@ -60,7 +56,6 @@ export default async function ManagementCoachesPage() {
           club={club}
           initialMembers={members}
           initialInvites={invites}
-          defaultSport={activeSport}
         />
         <CoachProfilesPanel
           key={[

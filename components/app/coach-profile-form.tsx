@@ -224,7 +224,7 @@ export function CoachProfileForm({
           {err("fullName")}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="cp-email">{tx("email")}</Label>
+          <Label htmlFor="cp-email">{tx("email")}{!lockEmail && <Optional />}</Label>
           <Input
             id="cp-email"
             type="email"
@@ -243,7 +243,7 @@ export function CoachProfileForm({
           {err("email")}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="cp-phone">{tx("telefono")}</Label>
+          <Label htmlFor="cp-phone">{tx("telefono")}<Optional /></Label>
           <Input
             id="cp-phone"
             type="tel"

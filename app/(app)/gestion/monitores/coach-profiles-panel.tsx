@@ -49,7 +49,7 @@ type Member = {
 type Entry = {
   key: string;
   name: string;
-  email: string;
+  email: string | null;
   profile: CoachProfileView | null;
   member: Member | null;
 };
@@ -127,7 +127,6 @@ export function CoachProfilesPanel({
   const [error, setError] = useState<string | null>(null);
 
   const profileEmails = new Set(profiles.map((p) => p.email));
-  const accountEmails = new Set(members.map((m) => m.email.toLowerCase()));
   const membersWithoutProfile = members.filter(
     (m) => !profileEmails.has(m.email.toLowerCase())
   );
@@ -140,7 +139,7 @@ export function CoachProfilesPanel({
       name: p.fullName,
       email: p.email,
       profile: p,
-      member: memberByEmail.get(p.email) ?? null,
+      member: (p.email && memberByEmail.get(p.email)) || null,
     })),
     ...membersWithoutProfile.map((m) => ({
       key: `m:${m.id}`,
@@ -165,7 +164,7 @@ export function CoachProfilesPanel({
     setNotice(
       emailSent
         ? `Enlace enviado a ${view.email}.`
-        : tx("noHemosPodidoEnviar", { v1: view.email })
+        : tx("noHemosPodidoEnviar", { v1: view.email ?? "" })
     );
   }
 
@@ -402,9 +401,9 @@ export function CoachProfilesPanel({
                   </span>
                   <span className="mt-auto flex flex-wrap justify-center gap-1.5">
                     {member ? (
-                      <Chip tone="brand">{member.sportLabel}</Chip>
+                      <Chip tone="brand">Con cuenta</Chip>
                     ) : (
-                      <Chip tone="muted">Sin cuenta en el club</Chip>
+                      <Chip tone="muted">Sin cuenta</Chip>
                     )}
                     {!profile ? (
                       <Chip tone="amber">Sin ficha</Chip>
@@ -434,7 +433,6 @@ export function CoachProfilesPanel({
           <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
             <EntryDetail
               entry={openEntry}
-              accountEmails={accountEmails}
               editing={
                 !!openEntry.profile && editingId === openEntry.profile.id
               }
@@ -452,13 +450,7 @@ export function CoachProfilesPanel({
               onRemove={remove}
               onRemoveMember={removeMember}
               onRequestLink={(m) => requestLink(m.name, m.email)}
-              onFillFor={(m) => {
-                setOpenKey(null);
-                setCreating({
-                  mode: "direct",
-                  prefill: { fullName: m.name, email: m.email },
-                });
-              }}
+              onCreate={createDirect}
             />
           </DialogContent>
         )}
@@ -490,7 +482,6 @@ function Chip({
 
 function EntryDetail({
   entry,
-  accountEmails,
   editing,
   busy,
   copied,
@@ -503,10 +494,9 @@ function EntryDetail({
   onRemove,
   onRemoveMember,
   onRequestLink,
-  onFillFor,
+  onCreate,
 }: {
   entry: Entry;
-  accountEmails: Set<string>;
   editing: boolean;
   busy: boolean;
   copied: boolean;
@@ -522,14 +512,12 @@ function EntryDetail({
   onRemove: (profile: CoachProfileView) => void;
   onRemoveMember: (member: Member) => void;
   onRequestLink: (member: Member) => void;
-  onFillFor: (member: Member) => void;
+  onCreate: (data: CoachProfileData) => Promise<CoachProfileSubmitResult>;
 }) {
   const tx = useTranslations("ui.s_monitores_coachprofilespanel");
   const { profile, member } = entry;
-  // Monitor con cuenta que rellenó su perfil: lo controla él (desde su
-  // Perfil); el gestor solo lo ve.
-  const coachControlled =
-    !!profile && profile.filledByCoach && accountEmails.has(profile.email);
+  const [filling, setFilling] = useState(false);
+  const showForm = editing || filling;
   const firstName = entry.name.split(" ")[0];
 
   return (
@@ -546,22 +534,34 @@ function EntryDetail({
             {entry.name}
           </DialogTitle>
           <p className="mt-1 truncate text-sm text-foreground/55">
-            {entry.email}
-            {profile?.phone ? ` · ${profile.phone}` : ""}
+            {[entry.email, profile?.phone].filter(Boolean).join(" · ") ||
+              "Sin email ni teléfono"}
           </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {member ? (
-              <Chip tone="brand">{member.sportLabel}</Chip>
-            ) : (
-              <Chip tone="muted">Sin cuenta en el club</Chip>
-            )}
-          </div>
+          {!showForm && (
+            <button
+              type="button"
+              onClick={() =>
+                profile ? onEdit(profile.id) : setFilling(true)
+              }
+              className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#D6FF38] px-5 text-sm font-black text-[#050505] hover:brightness-95"
+            >
+              <Pencil className="size-4" />
+              Editar
+            </button>
+          )}
         </div>
       </div>
 
-      {profile && editing ? (
+      {!profile && filling ? (
         <CoachProfileForm
-          initial={profile}
+          initial={{ fullName: entry.name, email: entry.email ?? undefined }}
+          submitLabel="Guardar ficha"
+          onSubmit={(data) => onCreate(data)}
+          onCancel={() => setFilling(false)}
+        />
+      ) : profile && editing ? (
+        <CoachProfileForm
+          initial={{ ...profile, email: profile.email ?? undefined }}
           submitLabel="Guardar cambios"
           onSubmit={(data) => onSave(profile.id, data)}
           onCancel={onCancelEdit}
@@ -577,11 +577,6 @@ function EntryDetail({
           ) : (
             <ProfileSummary profile={profile} />
           )}
-          {coachControlled && (
-            <p className="text-xs text-foreground/55">
-              {tx("estePerfilLoMantiene", { v1: firstName })}
-            </p>
-          )}
         </>
       ) : (
         <p className="text-sm text-foreground/60">
@@ -590,16 +585,10 @@ function EntryDetail({
         </p>
       )}
 
-      {!editing && (
+      {!showForm && (
         <div className="flex flex-wrap gap-2 border-t border-foreground/10 pt-4">
-          {profile && !coachControlled && (
+          {profile?.email && (
             <>
-              <ActionButton
-                onClick={() => onEdit(profile.id)}
-                icon={<Pencil className="size-3.5" />}
-              >
-                {profile.status === "pending" ? "Rellenar yo" : "Editar ficha"}
-              </ActionButton>
               <ActionButton
                 onClick={() => onResend(profile)}
                 disabled={busy}
@@ -632,20 +621,12 @@ function EntryDetail({
             </ActionButton>
           )}
           {!profile && member && (
-            <>
-              <ActionButton
-                onClick={() => onRequestLink(member)}
-                icon={<Mail className="size-3.5" />}
-              >
-                {tx("pedirFicha")}
-              </ActionButton>
-              <ActionButton
-                onClick={() => onFillFor(member)}
-                icon={<Pencil className="size-3.5" />}
-              >
-                Rellenar yo
-              </ActionButton>
-            </>
+            <ActionButton
+              onClick={() => onRequestLink(member)}
+              icon={<Mail className="size-3.5" />}
+            >
+              {tx("pedirFicha")}
+            </ActionButton>
           )}
           {profile && (
             <ActionButton
@@ -790,7 +771,7 @@ function ProfileSummary({ profile }: { profile: CoachProfileView }) {
   const availability = summarizeAvailability(profile.availability);
   const rows: { label: string; value: React.ReactNode }[] = [
     { label: tx("telefono"), value: profile.phone ?? "—" },
-    { label: tx("email"), value: profile.email },
+    { label: tx("email"), value: profile.email ?? "—" },
     {
       label: tx("formacionAcademica"),
       value: profile.academicTraining ?? "—",

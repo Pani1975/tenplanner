@@ -2309,7 +2309,7 @@ export const clubCoachProfiles = pgTable(
       .notNull(),
     fullName: varchar("full_name", { length: 255 }).notNull(),
     // Siempre en minúsculas: una ficha por email dentro de cada club.
-    email: varchar("email", { length: 255 }).notNull(),
+    email: varchar("email", { length: 255 }),
     phone: varchar("phone", { length: 32 }),
     academicTraining: text("academic_training"),
     tennisTraining: text("tennis_training"),

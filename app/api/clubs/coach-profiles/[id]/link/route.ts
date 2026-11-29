@@ -36,6 +36,13 @@ export async function POST(
     );
   }
 
+  if (!current.email) {
+    return NextResponse.json(
+      { error: "Esta ficha no tiene email: añádelo para poder enviarle el enlace." },
+      { status: 422 }
+    );
+  }
+
   const limit = await rateLimit(`club-profile-links:${user.id}`, 30, 3_600_000);
   if (!limit.ok) return tooManyRequestsResponse(limit);
 
@@ -49,7 +56,7 @@ export async function POST(
 
   const emailResult = await sendEmail(
     buildCoachProfileEmail({
-      to: row.email,
+      to: current.email,
       recipientName: row.fullName,
       clubName: club.name,
       profileUrl: `${getSiteUrl(request.url)}/ficha-monitor/${row.profileToken}`,

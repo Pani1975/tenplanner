@@ -96,7 +96,7 @@ export default async function CoachProfileLinkPage({ params }: PageProps) {
                 clubName={clubName}
                 initial={{
                   fullName: profile.fullName,
-                  email: profile.email,
+                  email: profile.email ?? undefined,
                   phone: profile.phone,
                   academicTraining: profile.academicTraining,
                   tennisTraining: profile.tennisTraining,

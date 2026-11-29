@@ -16,7 +16,7 @@ type ProfileRow = typeof clubCoachProfiles.$inferSelect;
 export type CoachProfileView = {
   id: string;
   fullName: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   academicTraining: string | null;
   tennisTraining: string | null;
@@ -153,9 +153,9 @@ export async function getOwnCoachProfiles(userId: string, email: string) {
  */
 export async function isCoachControlledProfile(
   clubId: string,
-  row: { email: string; consentGivenAt: Date | null }
+  row: { email: string | null; consentGivenAt: Date | null }
 ) {
-  if (!row.consentGivenAt) return false;
+  if (!row.consentGivenAt || !row.email) return false;
   const [member] = await db
     .select({ id: clubMembers.id })
     .from(clubMembers)
