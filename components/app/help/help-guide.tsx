@@ -68,6 +68,38 @@ function StepList({ steps }: { steps: Step[] }) {
   );
 }
 
+/** Vídeo vertical de la guía rápida (con música; solo se descarga al darle a play). */
+function GuideVideo({
+  src,
+  poster,
+  title,
+}: {
+  src: string;
+  poster: string;
+  title: string;
+}) {
+  return (
+    <figure className="mb-4 flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:gap-6">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={poster}
+        aria-label={title}
+        className="aspect-[9/16] w-full max-w-[300px] rounded-2xl border border-[#050505]/10 bg-[#050505] dark:border-white/10"
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <figcaption className="text-center text-sm leading-6 text-foreground/66 sm:text-left">
+        <span className="block font-black text-foreground">
+          La guía en un minuto
+        </span>
+        Mira el vídeo o sigue los pasos de abajo.
+      </figcaption>
+    </figure>
+  );
+}
+
 interface Section {
   title: string;
   icon: React.ElementType;
@@ -164,7 +196,7 @@ const coachSteps: Step[] = [
   {
     title: "Da la clase y pasa asistencia",
     description:
-      "Abre la sesión en modo Ejecutar para seguirla con cronómetro, bloque a bloque. Al terminar, registra la asistencia y cómo fue: todo queda en el historial de cada alumno.",
+      "Abre la sesión en modo Ejecutar para seguirla con cronómetro por sus 3 fases (Inicial, Principal y Final). Al terminar, registra la asistencia y cómo fue: todo queda en el historial de cada alumno.",
     icon: CalendarCheck,
   },
   {
@@ -176,7 +208,7 @@ const coachSteps: Step[] = [
   {
     title: "Informes y mensajes",
     description:
-      "En Informes puedes crear informes personalizados de tus alumnos. En Mensajes te comunicas con tu club y con tus alumnos.",
+      "Desde la ficha de cada alumno generas un informe en PDF del periodo que elijas. En Mensajes te comunicas con tu club y con tus alumnos.",
     icon: FileText,
   },
   {
@@ -254,7 +286,7 @@ const adminSteps: Step[] = [
   {
     title: "Entra al Panel de administración",
     description:
-      "Solo visible si tu cuenta tiene permisos de administrador: aparece como un botón al pie del menú lateral.",
+      "Solo visible si tu cuenta tiene permisos de administrador: aparece como un botón al pie del menú (barra lateral en el ordenador; menú de la barra superior en el móvil).",
     icon: ShieldCheck,
   },
   {
@@ -353,7 +385,7 @@ const coachSections: Section[] = [
     open: true,
     items: [
       "Ten Planner es un planificador de tenis para monitores, clubes y jugadores. Al entrar aterrizas en Inicio, con tus próximas sesiones y accesos directos a lo que más usas.",
-      "El menú lateral reúne Ejercicios, Clases, Sesiones, Calendario, Torneos, Alumnos, Objetivos, Mensajes, Lugares, Reservas de pistas, Mis recursos, Mi club y Perfil.",
+      "El menú (barra lateral en el ordenador; en el móvil, el botón de menú de la barra superior) reúne Ejercicios, Clases, Sesiones, Calendario, Torneos, Alumnos, Objetivos, Mensajes, Lugares, Reservas de pistas, Mis recursos, Mi club y Perfil.",
     ],
   },
   {
@@ -388,7 +420,7 @@ const coachSections: Section[] = [
     title: "Informes y mensajes",
     icon: FileText,
     items: [
-      "En Informes puedes crear informes personalizados de tus alumnos.",
+      "Desde la ficha de cada alumno (botón «Informe PDF») generas un informe del periodo que elijas.",
       "En Mensajes te comunicas con tu club y con tus alumnos.",
     ],
   },
@@ -408,7 +440,7 @@ const coachSections: Section[] = [
     open: false,
     items: [
       "Sesiones → Nueva sesión tiene dos pasos. En el Paso 1 eliges para quién es (un grupo, uno o varios alumnos o un alumno nuevo), cuándo es y en qué pista y lugar — con una o dos pistas, cada una con su lugar.",
-      "En el Paso 2 eliges cómo montarla: que la diseñe Ten Planner (te propone un plan según el nivel, los objetivos y la duración, y lo ajustas), elegir una clase o ejercicios del catálogo, reutilizar una sesión pasada o crearla desde cero con texto libre. El plan se organiza por bloques y fases: calentamiento, técnica, táctica, fitness, estaciones o descanso.",
+      "En el Paso 2 eliges cómo montarla: que la diseñe Ten Planner (te propone un plan según el nivel, los objetivos y la duración, y lo ajustas), elegir una clase o ejercicios del catálogo, reutilizar una sesión pasada o crearla desde cero con texto libre. La sesión se organiza en 3 fases: Inicial, Principal y Final.",
       "La barra de tiempo te avisa si te pasas o te faltan minutos, y cada ejercicio muestra su foto o esquema cuando lo tiene.",
       "El nombre puede generarse solo con el código fecha + grupo (AAMMDD_Grupo, p. ej. 260930_Galácticas; AAMMDD_SG si no hay grupo) o escribirlo tú a mano; en cuanto lo editas, deja de actualizarse automático.",
       "Si necesitas una sesión mínima, puedes guardarla como borrador con solo el título y completarla más tarde.",
@@ -435,7 +467,7 @@ const coachSections: Section[] = [
     title: "Durante y después del entrenamiento",
     icon: CalendarCheck,
     items: [
-      "Modo Ejecutar: abre la sesión en pista con un cronómetro (o cuenta atrás) que te guía bloque a bloque y fase a fase.",
+      "Modo Ejecutar: abre la sesión en pista con un cronómetro (o cuenta atrás) que te guía por las 3 fases de la sesión: Inicial, Principal y Final.",
       "Al terminar registras la asistencia y cómo fue; queda en el historial de la sesión y de cada alumno. Si editas una sesión completada sin cambiar su plan, no se reabre.",
       "En Sesiones puedes filtrar entre Próximas, Pasadas, Canceladas y Borradores.",
       "Listas te deja guardar sesiones como plantillas para repetirlas sin volver a montarlas.",
@@ -555,7 +587,7 @@ const adminSections: Section[] = [
     icon: ShieldCheck,
     open: true,
     items: [
-      "Solo aparece si tu cuenta tiene permisos de administrador: un botón al pie del menú lateral te lleva a /admin.",
+      "Solo aparece si tu cuenta tiene permisos de administrador: un botón al pie del menú (barra lateral en el ordenador; menú de la barra superior en el móvil) te lleva a /admin.",
     ],
   },
   {
@@ -790,7 +822,16 @@ export function HelpGuide({
         {(["coach", "club", "player"] as const).map((key) => (
           <TabsContent key={key} value={key} className="mt-4 w-full">
             {level === "quick" ? (
-              <StepList steps={stepsByTab[key]} />
+              <>
+                {key === "coach" && (
+                  <GuideVideo
+                    src="/ayuda/guia-rapida-monitores.mp4"
+                    poster="/ayuda/guia-rapida-monitores.jpg"
+                    title="Vídeo: guía rápida para monitores"
+                  />
+                )}
+                <StepList steps={stepsByTab[key]} />
+              </>
             ) : (
               <SectionList sections={sectionsByTab[key]} />
             )}

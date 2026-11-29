@@ -36,6 +36,7 @@ import { AudiencesSection } from "./audiences-section";
 import { TournamentsSection } from "./tournaments-section";
 import { Reveal, RevealItem, RevealStagger } from "./landing-reveal";
 import { TenPlannerMark } from "./ten-planner-mark";
+import { InquiryForm } from "@/components/app/help/inquiry-form";
 import {
   type LandingClassCard,
   type LandingExerciseCard,
@@ -524,6 +525,19 @@ function FinalCtaSection({ content }: { content: LandingContent }) {
   );
 }
 
+function InquirySection() {
+  return (
+    <section
+      id="dudas"
+      className="scroll-mt-24 border-b border-[#050505]/10 bg-[#f4f4f1] px-5 py-16"
+    >
+      <div className="mx-auto max-w-3xl">
+        <InquiryForm audience="general" />
+      </div>
+    </section>
+  );
+}
+
 function Footer({ content }: { content: LandingContent }) {
   const t = useTranslations("landing.footer");
   const year = new Date().getFullYear();
@@ -563,7 +577,7 @@ function Footer({ content }: { content: LandingContent }) {
           <div>
             <p className="text-sm font-black uppercase text-white">{t("support")}</p>
             <div className="mt-2 grid text-sm text-white/70 [&>a]:py-1.5">
-              <Link href="mailto:hola@tenplanner.app">{t("contact")}</Link>
+              <Link href="#dudas">{t("contact")}</Link>
               <Link href="#como-funciona">{t("faq")}</Link>
               <a
                 href="https://www.instagram.com/tenplanner/"
@@ -650,6 +664,7 @@ export function TenPlannerLanding({
         <TournamentsSection />
         <LibrarySection exerciseCards={exerciseCards} classCards={classCards} />
         <FinalCtaSection content={content} />
+        <InquirySection />
       </main>
       <Footer content={content} />
     </div>
