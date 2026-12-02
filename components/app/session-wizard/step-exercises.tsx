@@ -211,7 +211,6 @@ export function StepExercises({
   const [libraryExercises, setLibraryExercises] = useState(availableExercises);
   const [sourceTab, setSourceTab] = useState<"library" | "lists">("library");
   const [search, setSearch] = useState("");
-  const [libCategoryFilter, setLibCategoryFilter] = useState<string>("all");
   const [rawPickerFilters, setPickerFilters] =
     useState<PickerFilters>(EMPTY_PICKER_FILTERS);
   // El buscador empieza filtrado por el nivel del grupo hasta que el monitor
@@ -338,9 +337,6 @@ export function StepExercises({
     { label: tx("textosActividades"), minutes: minutesByKind.text },
     { label: tx("descansos"), minutes: minutesByKind.rest },
   ].filter((p) => p.minutes > 0);
-  const availableCategories = Array.from(
-    new Set(libraryExercises.map((e) => e.category))
-  );
 
   const grouped = groupByPhase(selected);
   const activeAddPhase: TrainingPhase =
@@ -351,12 +347,9 @@ export function StepExercises({
   const filteredAvailable = libraryExercises.filter((ex) => {
     const notSelected = !selectedIds.has(ex.id);
     const matchesSearch = ex.name.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory =
-      libCategoryFilter === "all" || ex.category === libCategoryFilter;
     return (
       notSelected &&
       matchesSearch &&
-      matchesCategory &&
       matchesPickerFilters(ex, pickerFilters)
     );
   });
@@ -369,6 +362,28 @@ export function StepExercises({
     // Al cerrar el buscador, lo siguiente que se añada vuelve a la pista 1.
     if (pickerPhase === null) pendingCourtRef.current = null;
   }, [pickerPhase]);
+
+  /** Botones grandes de cada bloque: Ejercicios, Descanso, Texto libre y
+   * Estaciones. «Ejercicios» abre o cierra el buscador del bloque. */
+  function addToBlock(
+    kind: "exercise" | "rest" | "text" | "stations",
+    phase: TrainingPhase
+  ) {
+    if (kind === "rest") return addWarmupItem(phase);
+    if (kind === "text") return addTextItem(phase);
+    if (kind === "stations") {
+      setStationsDraftPhase(phase);
+      setStationsDraftCount(4);
+      return;
+    }
+    pendingCourtRef.current = null;
+    setAddPhaseOverride(phase);
+    setPickingStation(null);
+    setReplacing(null);
+    setSourceTab("library");
+    setSearch("");
+    setPickerPhase((current) => (current === phase ? null : phase));
+  }
 
   function setExercises(next: WizardExercise[]) {
     update({ exercises: next });
@@ -1113,28 +1128,12 @@ export function StepExercises({
                 className="w-full h-8 pl-8 pr-3 text-xs bg-background border border-border rounded-lg focus:outline-none focus:ring-1 focus:ring-brand/40 focus:border-brand/50 transition-colors text-foreground placeholder:text-muted-foreground"
               />
             </div>
-            <div className="flex gap-1 overflow-x-auto pb-0.5">
-              {["all", ...availableCategories].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setLibCategoryFilter(cat)}
-                  className={cn(
-                    "shrink-0 text-[10px] font-semibold px-2 py-1 rounded-full transition-colors whitespace-nowrap",
-                    libCategoryFilter === cat
-                      ? "bg-brand text-brand-foreground"
-                      : "bg-muted text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {cat === "all" ? "Todos" : (CATEGORY_LABELS[cat] ?? cat)}
-                </button>
-              ))}
-            </div>
             <ExercisePickerFilters
               exercises={libraryExercises}
               value={pickerFilters}
               onChange={changePickerFilters}
-              className="mt-2"
+              extended
+              className="mt-1"
             />
           </div>
           <div className="flex-1 overflow-y-auto divide-y divide-border/50 max-h-80">
@@ -1142,9 +1141,7 @@ export function StepExercises({
               <div className="text-center py-8 px-4">
                 <Filter className="size-6 text-muted-foreground mx-auto mb-2" />
                 <p className="text-xs text-muted-foreground">
-                  {search ||
-                  libCategoryFilter !== "all" ||
-                  hasPickerFilters(pickerFilters)
+                  {search || hasPickerFilters(pickerFilters)
                     ? tx("sinResultadosParaEse")
                     : libraryExercises.length === 0
                       ? tx("noHayEjerciciosEn")
@@ -2095,57 +2092,64 @@ export function StepExercises({
                     replacing?.target !== "stations" ? (
                       stationsDraftPanel
                     ) : (
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            pendingCourtRef.current = null;
-                            setAddPhaseOverride(phase);
-                            setPickingStation(null);
-                            setReplacing(null);
-                            setSourceTab("library");
-                            setSearch("");
-                            setPickerPhase((current) =>
-                              current === phase ? null : phase
-                            );
-                          }}
-                          className={cn(
-                            "inline-flex items-center gap-1 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors",
-                            pickerPhase === phase && !pickingStation
-                              ? "border-brand/60 bg-brand/10 text-brand"
-                              : "border-border bg-background text-foreground hover:border-brand/50 hover:bg-brand/10"
-                          )}
-                        >
-                          <Dumbbell className="size-3" />
-                          {tx("anadirEjercicio")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => addTextItem(phase)}
-                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-bold text-foreground transition-colors hover:border-brand/50 hover:bg-brand/10"
-                        >
-                          <Type className="size-3" />
-                          {tx("textoLibre")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => addWarmupItem(phase)}
-                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-bold text-foreground transition-colors hover:border-brand/50 hover:bg-brand/10"
-                        >
-                          <Coffee className="size-3" />
-                          {tx("descanso")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStationsDraftPhase(phase);
-                            setStationsDraftCount(4);
-                          }}
-                          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-bold text-foreground transition-colors hover:border-brand/50 hover:bg-brand/10"
-                        >
-                          <LayoutGrid className="size-3" />
-                          {tx("estaciones")}
-                        </button>
+                      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {(
+                          [
+                            {
+                              key: "exercise",
+                              label: tx("ejercicios"),
+                              Icon: Dumbbell,
+                              active: pickerPhase === phase && !pickingStation,
+                            },
+                            {
+                              key: "rest",
+                              label: tx("descanso"),
+                              Icon: Coffee,
+                              active: false,
+                            },
+                            {
+                              key: "text",
+                              label: tx("textoLibre"),
+                              Icon: Type,
+                              active: false,
+                            },
+                            {
+                              key: "stations",
+                              label: tx("estaciones"),
+                              Icon: LayoutGrid,
+                              active: false,
+                            },
+                          ] as const
+                        ).map(({ key, label, Icon, active }) => (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => addToBlock(key, phase)}
+                            aria-pressed={key === "exercise" ? active : undefined}
+                            className={cn(
+                              "group flex flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center transition-colors",
+                              active
+                                ? "border-brand bg-brand/15"
+                                : "border-border bg-background hover:border-brand/50 hover:bg-brand/10"
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "flex size-11 items-center justify-center rounded-full transition-colors",
+                                active
+                                  ? "bg-brand text-brand-foreground"
+                                  : key === "exercise"
+                                    ? "bg-foreground text-background"
+                                    : "bg-muted text-foreground group-hover:bg-brand/20"
+                              )}
+                            >
+                              <Icon className="size-5" />
+                            </span>
+                            <span className="text-xs font-bold text-foreground">
+                              {label}
+                            </span>
+                          </button>
+                        ))}
                       </div>
                     )}
 

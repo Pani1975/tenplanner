@@ -3117,7 +3117,20 @@
       "aspectoTodos": "Aspect: all",
       "filtrarPorGolpe": "Filter by stroke",
       "golpeTodos": "Stroke: all",
-      "quitarFiltros": "Remove filters"
+      "quitarFiltros": "Remove filters",
+      "nivel": "Level",
+      "tipoDeEjercicio": "Exercise type",
+      "golpe": "Stroke",
+      "aspecto": "Aspect",
+      "todos": "All",
+      "todas": "All",
+      "cualquiera": "Any",
+      "masFiltros": "More filters",
+      "caracter": "Character",
+      "situacionDeJuego": "Game situation",
+      "individualODobles": "Singles or doubles",
+      "duracion": "Duration",
+      "hastaV1Min": "Up to {v1} min"
     },
     "s_app_exercisepublishtoggle": {
       "noSePudoGuardar": "It could not be saved",

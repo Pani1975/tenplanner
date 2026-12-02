@@ -3118,7 +3118,20 @@
       "aspectoTodos": "Aspecto: todos",
       "filtrarPorGolpe": "Filtrar por golpe",
       "golpeTodos": "Golpe: todos",
-      "quitarFiltros": "Quitar filtros"
+      "quitarFiltros": "Quitar filtros",
+      "nivel": "Nivel",
+      "tipoDeEjercicio": "Tipo de ejercicio",
+      "golpe": "Golpe",
+      "aspecto": "Aspecto",
+      "todos": "Todos",
+      "todas": "Todas",
+      "cualquiera": "Cualquiera",
+      "masFiltros": "Más filtros",
+      "caracter": "Carácter",
+      "situacionDeJuego": "Situación de juego",
+      "individualODobles": "Individual o dobles",
+      "duracion": "Duración",
+      "hastaV1Min": "Hasta {v1} min"
     },
     "s_app_exercisepublishtoggle": {
       "noSePudoGuardar": "No se pudo guardar",

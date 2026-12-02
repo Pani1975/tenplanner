@@ -145,6 +145,10 @@ export default async function NewSessionPage({ searchParams }: PageProps) {
       aspectoJuego: exercises.aspectoJuego,
       aspectosJuego: exercises.aspectosJuego,
       golpes: exercises.golpes,
+      tiposActividad: exercises.tiposActividad,
+      caracter: exercises.caracter,
+      situacionJuego: exercises.situacionJuego,
+      tipoCompeticion: exercises.tipoCompeticion,
     })
     .from(exercises)
     .where(

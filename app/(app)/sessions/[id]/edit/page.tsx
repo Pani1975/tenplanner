@@ -110,6 +110,10 @@ export default async function EditSessionPage({
           aspectoJuego: exercises.aspectoJuego,
           aspectosJuego: exercises.aspectosJuego,
           golpes: exercises.golpes,
+          tiposActividad: exercises.tiposActividad,
+          caracter: exercises.caracter,
+          situacionJuego: exercises.situacionJuego,
+          tipoCompeticion: exercises.tipoCompeticion,
         })
         .from(exercises)
         .where(
