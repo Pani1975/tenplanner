@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -56,6 +56,9 @@ interface SessionData {
   authorName?: string | null;
   /** Puede moverla (la creó, la imparte o es el gestor del club). */
   canEdit?: boolean;
+  /** Monitor que la imparte, para el filtro por monitor. */
+  coachId?: string | null;
+  coachName?: string | null;
 }
 
 interface CalendarClientProps {
@@ -82,7 +85,38 @@ interface CalendarClientProps {
     draft: boolean;
     places: string[];
   }[];
+  /** Monitor elegido de entrada (?monitor= en la dirección). */
+  initialMonitor?: string | null;
 }
+
+/** Tipos de elemento que se pueden mostrar u ocultar. */
+type ItemType = "sessions" | "events" | "tournaments" | "tasks" | "holidays";
+
+const TYPE_LABELS: Record<ItemType, string> = {
+  sessions: "Sesiones",
+  events: "Eventos",
+  tournaments: "Torneos",
+  tasks: "Tareas",
+  holidays: "Festivos",
+};
+
+/** Punto de color de cada tipo (el mismo que en el calendario). */
+const TYPE_DOT: Record<ItemType, string> = {
+  sessions: "bg-[#050505] ring-1 ring-white dark:bg-white dark:ring-[#050505]",
+  events: "bg-[#2563eb]",
+  tournaments: "bg-[#d6f04a]",
+  tasks: "bg-[#b45309]",
+  holidays: "bg-[#e11d48]",
+};
+
+const ALL_TYPES: ItemType[] = [
+  "sessions",
+  "events",
+  "tournaments",
+  "tasks",
+  "holidays",
+];
+const TYPES_STORAGE_KEY = "tp-calendar-types";
 
 /** Qué calendario se ve en el Modo gestión. */
 type Scope = "club" | "gestion" | "both";
@@ -192,6 +226,7 @@ export function CalendarClient({
   tasks: initialTasks = [],
   tournaments = [],
   coaches = [],
+  initialMonitor = null,
 }: CalendarClientProps) {
   const tx = useTranslations("ui.s_calendar_calendarclient");
   const term = useTerm();
@@ -250,12 +285,73 @@ export function CalendarClient({
   } | null>(null);
   const [scope, setScope] = useState<Scope>("both");
 
+  // Qué tipos se ven (se recuerda en este navegador) y de qué monitor.
+  const [visibleTypes, setVisibleTypes] = useState<Set<ItemType>>(
+    () => new Set(ALL_TYPES)
+  );
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(TYPES_STORAGE_KEY) ?? "null"
+      ) as unknown;
+      if (Array.isArray(saved)) {
+        const valid = saved.filter((t): t is ItemType =>
+          ALL_TYPES.includes(t as ItemType)
+        );
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- preferencia guardada en el navegador
+        setVisibleTypes(new Set(valid));
+      }
+    } catch {
+      // Preferencia ilegible: se ven todos.
+    }
+  }, []);
+  function toggleType(t: ItemType) {
+    setVisibleTypes((prev) => {
+      const next = new Set(prev);
+      if (next.has(t)) next.delete(t);
+      else next.add(t);
+      try {
+        localStorage.setItem(TYPES_STORAGE_KEY, JSON.stringify([...next]));
+      } catch {
+        // Sin almacenamiento: el filtro vale solo para esta visita.
+      }
+      return next;
+    });
+  }
+  const show = (t: ItemType) => visibleTypes.has(t);
+
+  // Monitores que imparten alguna de las sesiones cargadas ("Yo" primero).
+  const sessionMonitors = Array.from(
+    new Map(
+      sessions
+        .filter((s) => s.coachId)
+        .map((s) => [s.coachId!, s.coachName ?? "Sin nombre"] as const)
+    ),
+    ([id, name]) => ({ id, name })
+  ).sort((a, b) =>
+    a.id === currentUserId
+      ? -1
+      : b.id === currentUserId
+        ? 1
+        : a.name.localeCompare(b.name, "es")
+  );
+  const [monitorFilter, setMonitorFilter] = useState<string | null>(
+    initialMonitor
+  );
+  const activeMonitor = sessionMonitors.some((m) => m.id === monitorFilter)
+    ? monitorFilter
+    : null;
+
   // En el Modo gestión se puede ver solo el calendario del club (sesiones,
   // eventos del club y festivos), solo el de gestión (lo que el gestor
   // añade: eventos y tareas) o ambos. Fuera de gestión todo es del club.
   const showClub = !management || scope !== "gestion";
   const showGestion = management && scope !== "club";
-  const scopedSessions = showClub ? sessions : [];
+  const scopedSessions =
+    showClub && show("sessions")
+      ? sessions.filter((s) => !activeMonitor || s.coachId === activeMonitor)
+      : [];
+  // Los festivos ocultos siguen marcando las sesiones que no se imparten.
   const scopedHolidays = showClub ? holidays : [];
   const taskEvents: CalendarEventData[] = tasks
     .filter((t) => t.dueDate)
@@ -295,9 +391,11 @@ export function CalendarClient({
     return out;
   });
   const scopedEvents = [
-    ...events.filter((e) => (e.management ? showGestion : showClub)),
-    ...(showGestion ? taskEvents : []),
-    ...(showClub ? tournamentEvents : []),
+    ...(show("events")
+      ? events.filter((e) => (e.management ? showGestion : showClub))
+      : []),
+    ...(showGestion && show("tasks") ? taskEvents : []),
+    ...(showClub && show("tournaments") ? tournamentEvents : []),
   ];
 
   function openEvent(event: CalendarEventData) {
@@ -390,6 +488,7 @@ export function CalendarClient({
   const groupNameById = new Map(groups.map((g) => [g.id, g.name]));
 
   function holidaysForDate(d: Date): CalendarHolidayData[] {
+    if (!show("holidays")) return [];
     return holidaysByDateKey.get(dateKey(d)) ?? [];
   }
 
@@ -759,7 +858,7 @@ export function CalendarClient({
             const key = dateKey(d);
             const hasItems =
               sessionsByDateKey.has(key) || eventsByDateKey.has(key);
-            const isHoliday = holidaysByDateKey.has(key);
+            const isHoliday = show("holidays") && holidaysByDateKey.has(key);
             const isToday = isSameDate(d, todayMidnight);
             return (
               <button
@@ -797,8 +896,78 @@ export function CalendarClient({
     );
   }
 
+  const chip = (active: boolean) =>
+    cn(
+      "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors",
+      active
+        ? "bg-[#050505] text-white dark:bg-[#D6FF38] dark:text-[#050505]"
+        : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
+    );
+  const typeOptions = ALL_TYPES.filter((t) => t !== "tasks" || management);
+
   return (
     <div className="space-y-6">
+      <div className="space-y-2 rounded-lg border border-[#050505]/10 bg-white p-2 dark:border-white/10 dark:bg-white/[0.045]">
+        <div
+          role="group"
+          aria-label="Qué mostrar en el calendario"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
+            Mostrar
+          </span>
+          {typeOptions.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={show(t)}
+              onClick={() => toggleType(t)}
+              className={cn(
+                chip(show(t)),
+                !show(t) && "line-through decoration-foreground/40"
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn("size-2 rounded-full", TYPE_DOT[t])}
+              />
+              {term(TYPE_LABELS[t])}
+            </button>
+          ))}
+        </div>
+        {show("sessions") && sessionMonitors.length > 1 && (
+          <div
+            role="group"
+            aria-label="Sesiones por monitor"
+            className="flex flex-wrap items-center gap-2 border-t border-[#050505]/10 pt-2 dark:border-white/10"
+          >
+            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
+              Sesiones de
+            </span>
+            <button
+              type="button"
+              aria-pressed={!activeMonitor}
+              onClick={() => setMonitorFilter(null)}
+              className={chip(!activeMonitor)}
+            >
+              Todos los monitores
+            </button>
+            {sessionMonitors.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                aria-pressed={activeMonitor === m.id}
+                onClick={() =>
+                  setMonitorFilter(activeMonitor === m.id ? null : m.id)
+                }
+                className={chip(activeMonitor === m.id)}
+              >
+                {m.name}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       {management && (
         <>
           <div

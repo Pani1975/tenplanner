@@ -34,7 +34,6 @@ import {
   isManagementWorkMode,
 } from "@/lib/calendar-events";
 import { CalendarDays, Download, Plus } from "lucide-react";
-import { cn } from "@/lib/utils";
 import {
   sessionCoachColumn,
   taughtByCondition,
@@ -81,11 +80,6 @@ export default async function CalendarPage({ searchParams }: PageProps) {
   windowEnd.setDate(now.getDate() + WINDOW_FUTURE_DAYS);
 
   const activeClubId = await getActiveWorkClubId(user.id);
-  const clubMembers = activeClubId
-    ? await getClubMembersDirectory([activeClubId])
-    : [];
-  const monitorFilter =
-    monitor && clubMembers.some((m) => m.id === monitor) ? monitor : null;
 
   // En el Modo monitor de un monitor de club se ven también las sesiones
   // que imparte en sus clubes (solo él puede abrirlas y moverlas).
@@ -132,7 +126,6 @@ export default async function CalendarPage({ searchParams }: PageProps) {
     .where(
       and(
         sessionsVisibility,
-        monitorFilter ? taughtByCondition(monitorFilter) : undefined,
         gte(sessionsTable.scheduledAt, windowStart),
         lte(sessionsTable.scheduledAt, windowEnd)
       )
@@ -157,9 +150,6 @@ export default async function CalendarPage({ searchParams }: PageProps) {
     .where(
       and(
         eventsVisibility,
-        monitorFilter
-          ? eq(calendarEventsTable.userId, monitorFilter)
-          : undefined,
         gte(calendarEventsTable.startAt, windowStart),
         lte(calendarEventsTable.startAt, windowEnd)
       )
@@ -223,6 +213,9 @@ export default async function CalendarPage({ searchParams }: PageProps) {
   const serialized = sessions.map(({ clubId, coachId, ...s }) => ({
     ...s,
     scheduledAt: s.scheduledAt.toISOString(),
+    // Para filtrar por monitor en el calendario.
+    coachId,
+    coachName: coachId === user.id ? "Yo" : (s.authorName ?? null),
     authorName: coachId !== user.id ? (s.authorName ?? null) : null,
     // La mueven quien la creó, quien la imparte y el gestor del club.
     canEdit:
@@ -367,38 +360,6 @@ export default async function CalendarPage({ searchParams }: PageProps) {
             </Link>
           </div>
         </header>
-        {clubMembers.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#050505]/10 bg-white p-2 shadow-[0_12px_40px_rgba(5,5,5,0.04)] dark:border-white/10 dark:bg-white/[0.045]">
-            <span className="pl-2 text-[11px] font-bold uppercase tracking-wide text-foreground/60">
-              {tx("monitor")}
-            </span>
-            <Link
-              href="/calendar"
-              className={cn(
-                "inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold transition-colors",
-                !monitorFilter
-                  ? "bg-[#050505] text-white dark:bg-[#D6FF38] dark:text-[#050505]"
-                  : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
-              )}
-            >
-              {tx("todos")}
-            </Link>
-            {clubMembers.map((m) => (
-              <Link
-                key={m.id}
-                href={`/calendar?monitor=${m.id}`}
-                className={cn(
-                  "inline-flex h-8 items-center rounded-full px-3 text-[13px] font-semibold transition-colors",
-                  monitorFilter === m.id
-                    ? "bg-[#050505] text-white dark:bg-[#D6FF38] dark:text-[#050505]"
-                    : "text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground"
-                )}
-              >
-                {m.id === user.id ? "Yo" : m.name}
-              </Link>
-            ))}
-          </div>
-        )}
         {/* Siempre se ve el calendario, aunque aún no haya nada en él. */}
         <CalendarClient
           sessions={serialized}
@@ -410,6 +371,7 @@ export default async function CalendarPage({ searchParams }: PageProps) {
           tasks={tasks}
           tournaments={calendarTournaments}
           coaches={taskCoaches.filter((m) => m.id !== user.id)}
+          initialMonitor={monitor ?? null}
         />
       </div>
     </div>
