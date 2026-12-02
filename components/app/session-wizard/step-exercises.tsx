@@ -285,7 +285,25 @@ export function StepExercises({
     target: "exercise" | "stations";
   } | null>(null);
 
+  /** Elemento recién sustituido: se lleva a la vista y se resalta un momento. */
+  const [justReplacedIdx, setJustReplacedIdx] = useState<number | null>(null);
+
   const selected = state.exercises;
+
+  // Tras sustituir, volver al elemento sustituido (el buscador se cierra).
+  useEffect(() => {
+    if (justReplacedIdx === null) return;
+    const frame = requestAnimationFrame(() =>
+      document
+        .querySelector(`[data-wizard-item="${justReplacedIdx}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" })
+    );
+    const timer = setTimeout(() => setJustReplacedIdx(null), 1600);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [justReplacedIdx]);
 
   // Al sustituir, el buscador se abre bajo el elemento: llevarlo a la vista.
   useEffect(() => {
@@ -434,6 +452,10 @@ export function StepExercises({
     setReplacing(null);
     setReplaceMenuIdx(null);
     setExpandedIdx(null);
+    // El buscador se abrió para sustituir: se cierra y se vuelve a la sesión.
+    setPickerPhase(null);
+    setStationsDraftPhase(null);
+    setJustReplacedIdx(idx);
   }
 
   function exerciseItemFrom(
@@ -1397,7 +1419,15 @@ export function StepExercises({
                           const isDragging = dragSrcIdx === flatIdx;
 
                           return (
-                            <div key={`${ex.exerciseId}-${flatIdx}`}>
+                            <div
+                              key={`${ex.exerciseId}-${flatIdx}`}
+                              data-wizard-item={flatIdx}
+                              className={cn(
+                                "scroll-mt-24 rounded-2xl transition-shadow duration-500",
+                                justReplacedIdx === flatIdx &&
+                                  "ring-2 ring-brand ring-offset-2 ring-offset-background"
+                              )}
+                            >
                               <div
                                 className={cn(
                                   "h-0.5 rounded-full transition-all mb-1",
@@ -2087,9 +2117,13 @@ export function StepExercises({
                       </div>
                     )}
 
-                    {/* Acciones para añadir directamente a este bloque */}
-                    {stationsDraftPhase === phase &&
-                    replacing?.target !== "stations" ? (
+                    {/* Acciones para añadir directamente a este bloque
+                        (ocultas mientras se sustituye algo del bloque, para
+                        no repetir Ejercicio/Descanso/Texto/Estaciones). */}
+                    {[replaceMenuIdx, replacing?.idx].some(
+                      (i) => i != null && selected[i]?.phase === phase
+                    ) ? null : stationsDraftPhase === phase &&
+                      replacing?.target !== "stations" ? (
                       stationsDraftPanel
                     ) : (
                       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
