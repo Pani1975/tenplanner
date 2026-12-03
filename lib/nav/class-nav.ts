@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import { db } from "@/db";
+import { navCacheKey, navParamsFromKey } from "@/lib/nav/cache-key";
 import { classes } from "@/db/schema";
 import {
   and,
@@ -196,6 +198,36 @@ export async function getFilteredClassIds(
 
   return rows.map((r) => r.id);
 }
+
+/**
+ * Igual que `getFilteredClassIds`, pero sin sesión (visitantes y robots del
+ * sitemap) guarda la lista una hora para no consultar Supabase en cada ficha.
+ */
+export async function getClassNavIds(
+  params: ClassNavParams,
+  opts: { userId: string | null }
+): Promise<string[]> {
+  if (opts.userId) return getFilteredClassIds(params, opts);
+  return getAnonymousClassIds(
+    navCacheKey(params, [
+      "tab",
+      "q",
+      "nivel",
+      "duracion",
+      "aspecto",
+      "golpe",
+      "autoria",
+      "sort",
+    ])
+  );
+}
+
+const getAnonymousClassIds = unstable_cache(
+  async (key: string) =>
+    getFilteredClassIds(navParamsFromKey(key), { userId: null }),
+  ["class-nav-anon-v1"],
+  { revalidate: 3600 }
+);
 
 /** Query-string keys the /classes list uses for filtering. */
 export function classNavQueryString(params: ClassNavParams): string {

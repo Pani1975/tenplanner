@@ -13,7 +13,7 @@ import { canAccessExercise } from "@/lib/exercise-access";
 import { getActiveWorkClubId } from "@/lib/clubs";
 import {
   exerciseNavQueryString,
-  getFilteredExerciseIds,
+  getExerciseNavIds,
 } from "@/lib/nav/exercise-nav";
 import { isUuid } from "@/lib/ids";
 
@@ -125,7 +125,7 @@ export default async function ExercisePage({
   const publicExercisesEnabled = await getBooleanSetting(
     "feature.public_exercises_enabled"
   );
-  const navIds = await getFilteredExerciseIds(navParams, {
+  const navIds = await getExerciseNavIds(navParams, {
     userId: user?.id ?? null,
     publicExercisesEnabled,
   });

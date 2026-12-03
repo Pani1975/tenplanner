@@ -40,7 +40,7 @@ import { ClassActions } from "./class-actions";
 import { resolveItemKind, type StationItemJson } from "@/lib/block-items";
 import { PrevNextNav } from "@/components/app/prev-next-nav";
 import { BackToSearchLink } from "@/components/app/back-to-search-link";
-import { classNavQueryString, getFilteredClassIds } from "@/lib/nav/class-nav";
+import { classNavQueryString, getClassNavIds } from "@/lib/nav/class-nav";
 import {
   ASPECTO_JUEGO_LABELS,
   autoriaLabel,
@@ -458,7 +458,7 @@ export default async function ClassDetailPage({
     : null;
   const navIds =
     listNavIds ??
-    (await getFilteredClassIds(navParams, {
+    (await getClassNavIds(navParams, {
       userId: user?.id ?? null,
     }));
   const navIdx = navIds.indexOf(id);

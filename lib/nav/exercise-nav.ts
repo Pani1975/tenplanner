@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import { db } from "@/db";
+import { navCacheKey, navParamsFromKey } from "@/lib/nav/cache-key";
 import {
   exercises as exercisesTable,
   exerciseListItems,
@@ -366,6 +368,33 @@ export async function getFilteredExerciseIds(
 
   return rows.map((r) => r.id);
 }
+
+/**
+ * Igual que `getFilteredExerciseIds`, pero sin sesión (visitantes y robots
+ * que recorren las fichas del sitemap) guarda la lista una hora. Sin esto,
+ * cada ficha abierta descargaba de Supabase los ~1.700 ids del listado y
+ * agotaba el tráfico del plan (dic. 2026).
+ */
+export async function getExerciseNavIds(
+  params: ExerciseNavParams,
+  opts: { userId: string | null; publicExercisesEnabled: boolean }
+): Promise<string[]> {
+  if (opts.userId) return getFilteredExerciseIds(params, opts);
+  return getAnonymousExerciseIds(
+    navCacheKey(params, [...NAV_QUERY_KEYS, "tipologia"]),
+    opts.publicExercisesEnabled
+  );
+}
+
+const getAnonymousExerciseIds = unstable_cache(
+  async (key: string, publicExercisesEnabled: boolean) =>
+    getFilteredExerciseIds(navParamsFromKey(key), {
+      userId: null,
+      publicExercisesEnabled,
+    }),
+  ["exercise-nav-anon-v1"],
+  { revalidate: 3600 }
+);
 
 /** Query-string keys the /exercises list uses for filtering (excludes "page"). */
 const NAV_QUERY_KEYS = [
