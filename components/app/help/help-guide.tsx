@@ -533,7 +533,7 @@ const playerSections: Section[] = [
     title: "Ejercicios y clases",
     icon: Dumbbell,
     items: [
-      "La biblioteca es un repositorio gratuito y abierto a cualquier usuario. Puedes consultarla sin crear sesiones ni alumnos; el registro solo se pide después de ver 10 páginas.",
+      "La biblioteca es un repositorio gratuito y abierto a cualquier usuario. Puedes consultarla sin crear sesiones ni alumnos; el registro solo se pide después de abrir 20 fichas.",
       "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego…) para que encuentres lo que buscas.",
       "Una clase es un plan modelo (ejercicios organizados en bloques). Una sesión es una clase concreta que tu club o tu monitor programa para un día y un grupo; la ves en Mis sesiones.",
       "En Mis recursos guardas enlaces, documentos e imágenes que te sirvan, organizados en Todos y Favoritos.",
@@ -720,7 +720,7 @@ const clubSections: Section[] = [
     title: "Aportar contenido a la biblioteca",
     icon: Sparkles,
     items: [
-      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario. El registro solo se pide después de ver 10 páginas.",
+      "Ten Planner tiene un repositorio gratuito y abierto de ejercicios y clases, al alcance de cualquier usuario. El registro solo se pide después de abrir 20 fichas.",
       "Cada ejercicio y cada clase llevan etiquetas variadas (nivel, golpe, objetivo, aspecto del juego, duración…) para que los monitores encuentren lo que buscan.",
       "Los clubes pueden aportar contenido a esa biblioteca. La ventaja: el nombre del club aparece en la ficha del ejercicio o de la clase propuesta.",
       "No es un marketplace: no hay cobros entre el club y Ten Planner ni con nadie más.",

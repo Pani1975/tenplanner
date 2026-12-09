@@ -8,7 +8,11 @@
  * indexando).
  */
 export const FREE_VIEWS_LIMIT = 20;
-export const FREE_VIEWS_COOKIE = "tp_free_views";
+// El 2 del nombre es la versión del esquema. Las cookies antiguas guardaban
+// claves de listados y de búsquedas, que ya no cuentan: reusar el nombre
+// dejaría a esos visitantes con huecos gastados en páginas que hoy son
+// libres. Al cambiarlo, empiezan de cero con el cupo nuevo.
+export const FREE_VIEWS_COOKIE = "tp_free_views2";
 export const FREE_VIEWS_MAX_AGE = 60 * 60 * 24 * 30;
 
 const BOT_RE =

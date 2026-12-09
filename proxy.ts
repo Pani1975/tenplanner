@@ -283,15 +283,32 @@ export async function proxy(request: NextRequest) {
   );
   // Biblioteca pública: máximo FREE_VIEWS_LIMIT fichas para visitantes sin
   // cuenta. Los listados y sus búsquedas no gastan cupo.
-  const isPrefetch =
-    request.headers.has("next-router-prefetch") ||
-    /prefetch/i.test(request.headers.get("purpose") ?? "") ||
-    /prefetch/i.test(request.headers.get("sec-purpose") ?? "");
+  //
+  // Solo cuentan las navegaciones de verdad del navegador. Next borra las
+  // cabeceras de Flight (RSC y next-router-prefetch entre ellas) antes de
+  // llegar aquí, así que desde el proxy un prefetch de <Link> y una
+  // navegación del router son indistinguibles: las dos son peticiones fetch
+  // y llegan con sec-fetch-dest: empty. La única señal fiable que queda es
+  // sec-fetch-dest: document. Sin este filtro, bajar por un listado dispara
+  // el prefetch de cada tarjeta y agota el cupo sin abrir una sola ficha.
+  const isDocumentRequest =
+    request.headers.get("sec-fetch-dest") === "document";
   const gateLibrary =
     request.method === "GET" &&
+    isDocumentRequest &&
     isLibraryPath(pathname) &&
-    !isPrefetch &&
     !isBotUserAgent(request.headers.get("user-agent"));
+  // La biblioteca es pública, pero si trae cookie de sesión hay que
+  // comprobar al usuario igualmente: el refresco del token solo lo puede
+  // escribir el proxy (ver lib/supabase/server.ts). Si no se hace aquí, un
+  // access token caducado se rota en el Server Component, no se llega a
+  // guardar, y la siguiente petición invalida el refresh token y cierra la
+  // sesión.
+  const isLibraryArea =
+    pathname === "/exercises" ||
+    pathname === "/classes" ||
+    pathname.startsWith("/exercises/") ||
+    pathname.startsWith("/classes/");
   const hasAuthCookie = request.cookies
     .getAll()
     .some((c) => c.name.startsWith("sb-"));
@@ -299,7 +316,7 @@ export async function proxy(request: NextRequest) {
     !isPublic ||
     pathname === "/login" ||
     pathname === "/register" ||
-    (gateLibrary && hasAuthCookie);
+    (isLibraryArea && hasAuthCookie);
 
   let user: Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"] =
     null;
