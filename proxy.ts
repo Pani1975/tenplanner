@@ -281,7 +281,8 @@ export async function proxy(request: NextRequest) {
   const isPrivatePage = PRIVATE_PAGE_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
-  // Biblioteca pública: máximo 10 páginas para visitantes sin cuenta.
+  // Biblioteca pública: máximo FREE_VIEWS_LIMIT fichas para visitantes sin
+  // cuenta. Los listados y sus búsquedas no gastan cupo.
   const isPrefetch =
     request.headers.has("next-router-prefetch") ||
     /prefetch/i.test(request.headers.get("purpose") ?? "") ||
@@ -343,7 +344,7 @@ export async function proxy(request: NextRequest) {
   if (gateLibrary && !user) {
     const result = countView(
       request.cookies.get(FREE_VIEWS_COOKIE)?.value,
-      viewKey(pathname, request.nextUrl.search)
+      viewKey(pathname)
     );
     if (!result.allowed) {
       const url = request.nextUrl.clone();

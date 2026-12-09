@@ -19,6 +19,7 @@ import {
 import { z } from "zod";
 import { authAction } from "@/lib/supabase/client";
 import { signUpErrorKey } from "@/lib/auth/sign-up-errors";
+import { FREE_VIEWS_LIMIT } from "@/lib/free-views";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -420,8 +421,8 @@ export default function RegisterPage() {
             role="status"
             className="mb-4 rounded-[22px] border border-brand/30 bg-brand/10 px-4 py-3 text-sm font-semibold text-foreground"
           >
-            Has visto las 10 páginas gratuitas de la biblioteca. Regístrate
-            gratis para seguir viendo ejercicios y clases.
+            Has visto los {FREE_VIEWS_LIMIT} ejercicios y clases gratuitos de
+            la biblioteca. Regístrate gratis para seguir viéndolos.
           </p>
         )}
         <div>

@@ -392,7 +392,7 @@ const coachSections: Section[] = [
     title: "Biblioteca: ejercicios y clases",
     icon: Dumbbell,
     items: [
-      "La biblioteca es un repositorio gratuito y abierto de ejercicios y clases. Cualquiera puede consultarla sin cuenta; el registro solo se pide después de ver 10 páginas.",
+      "La biblioteca es un repositorio gratuito y abierto de ejercicios y clases. Cualquiera puede buscar y filtrar sin cuenta, sin límite; el registro solo se pide después de abrir 20 fichas.",
       "Los ejercicios y las clases de la biblioteca son públicos y no se pueden modificar. Para adaptarlos, cópialos a tu espacio con el botón «Copiar a…» de su ficha: la copia es tuya y puedes editarla.",
       "Ejercicios tiene cuatro vistas: Biblioteca (todo lo disponible — tuyo, de Ten Planner o de tu club), Mis ejercicios (solo los tuyos), Favoritos y Borradores. Desde ahí también creas un ejercicio nuevo.",
       "Clases sigue la misma estructura: Biblioteca, Mis clases, Mis listas (clases guardadas para reutilizar) y Borradores. Una clase agrupa varios ejercicios ya organizados en bloques.",

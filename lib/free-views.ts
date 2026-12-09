@@ -1,11 +1,13 @@
 /**
- * Límite de páginas de la biblioteca (ejercicios y clases) para visitantes
- * sin cuenta: 10 páginas distintas (listas y fichas, todo junto) y después se
- * pide registrarse. Lo cuenta una cookie del navegador, así que es un freno
- * suave, no una barrera: quien borre las cookies empieza de nuevo. No afecta
- * a quien tiene sesión ni a los buscadores (Google sigue indexando).
+ * Límite de fichas de la biblioteca (ejercicios y clases) para visitantes sin
+ * cuenta: 20 fichas distintas y después se pide registrarse. Solo cuentan las
+ * fichas: buscar, filtrar y recorrer los listados es libre, para que nadie
+ * agote el cupo antes de haber leído nada. Lo cuenta una cookie del navegador,
+ * así que es un freno suave, no una barrera: quien borre las cookies empieza
+ * de nuevo. No afecta a quien tiene sesión ni a los buscadores (Google sigue
+ * indexando).
  */
-export const FREE_VIEWS_LIMIT = 10;
+export const FREE_VIEWS_LIMIT = 20;
 export const FREE_VIEWS_COOKIE = "tp_free_views";
 export const FREE_VIEWS_MAX_AGE = 60 * 60 * 24 * 30;
 
@@ -16,19 +18,26 @@ export function isBotUserAgent(ua: string | null | undefined): boolean {
   return !!ua && BOT_RE.test(ua);
 }
 
-/** ¿Es una página de la biblioteca pública? (no la API) */
+/** Rutas bajo /exercises y /classes que no son la ficha de nada. */
+const NOT_A_DETAIL = new Set(["new", "lists"]);
+const LIBRARY_DETAIL_RE = /^\/(?:exercises|classes)\/([^/]+)\/?$/;
+
+/**
+ * ¿Es la ficha de un ejercicio o de una clase de la biblioteca pública?
+ * Los listados (/exercises, /classes), sus búsquedas y sus filtros no cuentan,
+ * y tampoco la API ni las pantallas de crear o editar.
+ */
 export function isLibraryPath(pathname: string): boolean {
-  return (
-    pathname === "/exercises" ||
-    pathname === "/classes" ||
-    pathname.startsWith("/exercises/") ||
-    pathname.startsWith("/classes/")
-  );
+  const match = LIBRARY_DETAIL_RE.exec(pathname);
+  return !!match && !NOT_A_DETAIL.has(match[1]);
 }
 
-/** Clave corta y estable de una página (ruta + filtros). */
-export function viewKey(pathname: string, search: string): string {
-  const s = `${pathname.replace(/\/+$/, "")}?${search.replace(/^\?/, "")}`;
+/**
+ * Clave corta y estable de una ficha. Solo la ruta: la misma ficha abierta
+ * desde dos búsquedas distintas (…?q=atrapa) es una sola visita.
+ */
+export function viewKey(pathname: string): string {
+  const s = pathname.replace(/\/+$/, "");
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);
