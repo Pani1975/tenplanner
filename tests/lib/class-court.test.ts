@@ -33,8 +33,8 @@ describe("esquemas sobre la pista alargada", () => {
   });
 
   it("la minipista va entre las líneas de individuales", () => {
-    expect(courtPoint("mini", [0, 50]).y).toBe(SINGLES_TOP);
-    expect(courtPoint("mini", [100, 50]).y).toBe(SINGLES_BOTTOM);
+    expect(courtPoint("mini", [100, 50]).y).toBe(SINGLES_TOP);
+    expect(courtPoint("mini", [0, 50]).y).toBe(SINGLES_BOTTOM);
   });
 });
 

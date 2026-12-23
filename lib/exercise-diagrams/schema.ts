@@ -36,7 +36,12 @@ const choreoStep = z.object({
   text: z.string().max(90).optional(),
   dur: z.number().min(0.4).max(12).optional(),
   moves: z
-    .array(z.object({ who: z.number().int().min(0).max(11), path: z.array(pt).min(2).max(12) }))
+    .array(
+      z.object({
+        who: z.number().int().min(0).max(11),
+        path: z.array(pt).min(2).max(12),
+      })
+    )
     .max(8)
     .optional(),
   ball: z
