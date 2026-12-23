@@ -21,7 +21,7 @@ export const LANDING_SCREENS: LandingScreen[] = [
   {
     src: "/landing/app/ejercicio-animacion.webp",
     alt: "Ficha de un ejercicio con su animación en pista",
-    label: "Cada ejercicio, animado en pista",
+    label: "Ejercicios con animación en pista",
   },
   {
     src: "/landing/app/ejercicios-filtros.webp",

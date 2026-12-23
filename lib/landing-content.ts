@@ -39,9 +39,9 @@ export const LANDING_DEFAULTS: LandingContent = {
   home_hero_title: "La clase la piensas tú.\nTen Planner te ayuda.",
   home_hero_subtitle:
     "Explora ejercicios y clases etiquetados, construye desde cero con la biblioteca o recupera lo que ya funcionó. Clases en grupo o individuales, siempre tu criterio.",
-  home_hero_cta_primary: "Regístrate",
+  home_hero_cta_primary: "Crear cuenta gratis",
   home_hero_cta_secondary: "Ver cómo funciona",
-  home_hero_proof: "Para monitores, clubes y academias de tenis",
+  home_hero_proof: "Gratis durante el acceso anticipado. Sin tarjeta.",
   home_problem_title: "¿Te suena esto?\nA todos los monitores les pasa.",
   home_how_title: "Tú decides.\nEn minutos.",
   home_prep_title: "Tú piensas la clase.\nTres formas de prepararla.",
@@ -53,8 +53,8 @@ export const LANDING_DEFAULTS: LandingContent = {
     "Al registrarte eliges tu deporte y entras directamente a tu espacio. Cuando quieras, añade otros deportes y trabaja cada uno en su propia zona.",
   home_final_title: "La próxima clase,\nlista en minutos.",
   home_final_text: "Crea tu cuenta y empieza a planificar tus clases de tenis.",
-  home_final_cta: "Regístrate",
-  home_final_note: "Para monitores, clubes y jugadores de tenis",
+  home_final_cta: "Crear cuenta gratis",
+  home_final_note: "Gratis durante el acceso anticipado. Sin tarjeta.",
   home_footer_tagline:
     "Planificación profesional para monitores y clubes de tenis.",
 };

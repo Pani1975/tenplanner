@@ -13,9 +13,9 @@
       "home_hero_badge": "Planificación de clases para monitores de tenis",
       "home_hero_title": "La clase la piensas tú.\nTen Planner te ayuda.",
       "home_hero_subtitle": "Explora ejercicios y clases etiquetados, construye desde cero con la biblioteca o recupera lo que ya funcionó. Clases en grupo o individuales, siempre tu criterio.",
-      "home_hero_cta_primary": "Regístrate",
+      "home_hero_cta_primary": "Crear cuenta gratis",
       "home_hero_cta_secondary": "Ver cómo funciona",
-      "home_hero_proof": "Para monitores, clubes y academias de tenis",
+      "home_hero_proof": "Gratis durante el acceso anticipado. Sin tarjeta.",
       "home_problem_title": "¿Te suena esto?\nA todos los monitores les pasa.",
       "home_how_title": "Tú decides.\nEn minutos.",
       "home_prep_title": "Tú piensas la clase.\nTres formas de prepararla.",
@@ -25,8 +25,8 @@
       "home_sports_text": "Al registrarte eliges tu deporte y entras directamente a tu espacio. Cuando quieras, añade otros deportes y trabaja cada uno en su propia zona.",
       "home_final_title": "La próxima clase,\nlista en minutos.",
       "home_final_text": "Crea tu cuenta y empieza a planificar tus clases de tenis.",
-      "home_final_cta": "Regístrate",
-      "home_final_note": "Para monitores, clubes y jugadores de tenis",
+      "home_final_cta": "Crear cuenta gratis",
+      "home_final_note": "Gratis durante el acceso anticipado. Sin tarjeta.",
       "home_footer_tagline": "Planificación profesional para monitores y clubes de tenis."
     },
     "pain": {
@@ -306,7 +306,7 @@
   "auth": {
     "login": {
       "title": "Inicia sesión o regístrate",
-      "subtitle": "Una sola cuenta para todos tus deportes.",
+      "subtitle": "Tus ejercicios, clases y alumnos de tenis en un solo sitio.",
       "emailInvalid": "Introduce un email válido",
       "passwordRequired": "La contraseña es obligatoria",
       "errGeneric": "No hay una cuenta confirmada con ese correo o la contraseña no es correcta.",
@@ -336,10 +336,9 @@
       "createOne": "Crea una con tu email"
     },
     "layout": {
-      "imageAlt": "Entrenamiento de deportes de raqueta en pista",
-      "badge": "Deportes de raqueta",
+      "badge": "Clases de tenis",
       "headline": "Planifica mejor. Entrena con método.",
-      "tagline": "Ejercicios, clases, sesiones, alumnos y grupos organizados en un sistema operativo para entrenadores.",
+      "tagline": "Ejercicios, clases, sesiones, alumnos y grupos de tenis, organizados en un solo sitio.",
       "termsBefore": "Al continuar, aceptas nuestros",
       "termsLink": "Términos de Servicio"
     },
@@ -371,7 +370,7 @@
       "resend": "Reenviar correo",
       "goLogin": "Ir al login",
       "resent": "Correo reenviado.",
-      "earlyAccess": "Acceso anticipado",
+      "earlyAccess": "Gratis durante el acceso anticipado",
       "choiceTitle": "¿Cómo quieres usar Ten Planner?",
       "choiceSubtitle": "Elige el tipo de cuenta. Podrás cambiarlo más adelante si hace falta.",
       "asClub": "Como Club",
@@ -2375,7 +2374,7 @@
       "bibliotecaGlobalDesactivada": "Biblioteca global desactivada",
       "elAdministradorHaPausado": "El administrador ha pausado temporalmente la biblioteca pública de ejercicios.",
       "fisicoMovilidad": "Físico/Movilidad",
-      "bibliotecaDeEjerciciosSueltos": "Biblioteca de ejercicios sueltos, etiquetados por nivel, categoría y duración para entrenadores de deportes de raqueta.",
+      "bibliotecaDeEjerciciosSueltos": "Biblioteca de ejercicios sueltos, etiquetados por nivel, categoría y duración para monitores de tenis.",
       "total": "Total",
       "global": "Global",
       "listas": "Listas",
@@ -3664,11 +3663,11 @@
     }
   },
   "meta": {
-    "title": "TenPlanner - Planificador para Deportes de Raqueta",
-    "description": "Planifica sesiones, gestiona alumnos y organiza biblioteca para deportes de raqueta.",
-    "keywords": "deportes de raqueta,entrenamiento,planificador,entrenador,sesiones,TenPlanner",
+    "title": "TenPlanner - Planificador de clases de tenis",
+    "description": "Planifica clases de tenis, gestiona alumnos y organiza tu biblioteca de ejercicios.",
+    "keywords": "tenis,clases de tenis,ejercicios de tenis,entrenamiento,planificador,entrenador,sesiones,TenPlanner",
     "ogDescription": "Diseña sesiones, gestiona alumnos y mide progreso en pista o cancha.",
-    "twitterDescription": "Planificador de entrenamiento para deportes de raqueta.",
+    "twitterDescription": "Planificador de clases de tenis para monitores y clubes.",
     "helpTitle": "Ayuda",
     "helpDescription": "Guía rápida y guía completa de TenPlanner: cómo planificar sesiones, gestionar tu biblioteca, alumnos, clubs y mucho más.",
     "coachProfileTitle": "Ficha de monitor",

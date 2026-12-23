@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { NotebookPen } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/app/language-switcher";
+import { TennisCourtArt } from "@/components/public/tennis-court-art";
 import { ThemeToggle } from "@/components/app/theme-toggle";
 import { FullIntlProvider } from "@/components/full-intl-provider";
 
@@ -18,16 +18,8 @@ export default async function AuthLayout({
       <div className="min-h-screen bg-[#F4F4F1] text-[#050505] dark:bg-[#050505] dark:text-white">
         <div className="grid min-h-screen lg:grid-cols-[minmax(360px,0.92fr)_minmax(0,1.08fr)]">
           <aside className="relative hidden overflow-hidden border-r border-[#050505]/10 bg-[#050505] text-white dark:border-white/10 lg:block">
-            <Image
-              src="/landing/racket-motion.jpg"
-              alt={t("imageAlt")}
-              fill
-              priority
-              sizes="42vw"
-              className="object-cover opacity-58 saturate-125"
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.16),rgba(5,5,5,0.88))]" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(214,255,56,0.18)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:52px_52px] opacity-30" />
+            <TennisCourtArt className="absolute inset-0 size-full" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.3),rgba(5,5,5,0)_22%,rgba(5,5,5,0.1)_45%,rgba(5,5,5,0.92)_78%)]" />
   
             <div className="relative z-10 flex h-full flex-col justify-between p-8 xl:p-10">
               <Link href="/" className="flex w-fit items-center gap-3">

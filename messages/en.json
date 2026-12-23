@@ -13,9 +13,9 @@
       "home_hero_badge": "Lesson planning for tennis coaches",
       "home_hero_title": "You design the lesson.\nTen Planner helps.",
       "home_hero_subtitle": "Browse tagged drills and lessons, build from scratch with the library, or bring back what already worked. Group or private lessons, always your call.",
-      "home_hero_cta_primary": "Sign up",
+      "home_hero_cta_primary": "Create a free account",
       "home_hero_cta_secondary": "See how it works",
-      "home_hero_proof": "For tennis coaches, clubs and academies",
+      "home_hero_proof": "Free during early access. No card needed.",
       "home_problem_title": "Sound familiar?\nIt happens to every coach.",
       "home_how_title": "You decide.\nIn minutes.",
       "home_prep_title": "You design the lesson.\nThree ways to prepare it.",
@@ -25,8 +25,8 @@
       "home_sports_text": "When you sign up you pick your sport and go straight to your space. Whenever you like, add other sports and work on each in its own area.",
       "home_final_title": "Your next lesson,\nready in minutes.",
       "home_final_text": "Create your account and start planning your tennis lessons.",
-      "home_final_cta": "Sign up",
-      "home_final_note": "For tennis coaches, clubs and players",
+      "home_final_cta": "Create a free account",
+      "home_final_note": "Free during early access. No card needed.",
       "home_footer_tagline": "Professional planning for tennis coaches and clubs."
     },
     "pain": {
@@ -306,7 +306,7 @@
   "auth": {
     "login": {
       "title": "Log in or sign up",
-      "subtitle": "One account for all your sports.",
+      "subtitle": "Your tennis drills, lessons and students in one place.",
       "emailInvalid": "Enter a valid email",
       "passwordRequired": "Password is required",
       "errGeneric": "There is no confirmed account with that email, or the password is wrong.",
@@ -336,10 +336,9 @@
       "createOne": "Create one with your email"
     },
     "layout": {
-      "imageAlt": "Racket sports training on court",
-      "badge": "Racket sports",
+      "badge": "Tennis lessons",
       "headline": "Plan better. Coach with method.",
-      "tagline": "Drills, lessons, sessions, students and groups organized in one operating system for coaches.",
+      "tagline": "Tennis drills, lessons, sessions, students and groups, organized in one place.",
       "termsBefore": "By continuing, you accept our",
       "termsLink": "Terms of Service"
     },
@@ -371,7 +370,7 @@
       "resend": "Resend email",
       "goLogin": "Go to login",
       "resent": "Email resent.",
-      "earlyAccess": "Early access",
+      "earlyAccess": "Free during early access",
       "choiceTitle": "How do you want to use Ten Planner?",
       "choiceSubtitle": "Choose the account type. You can change it later if needed.",
       "asClub": "As a Club",
@@ -2475,7 +2474,7 @@
       "bibliotecaGlobalDesactivada": "Global library disabled",
       "elAdministradorHaPausado": "The administrator has temporarily paused the public drill library.",
       "fisicoMovilidad": "Physical/Mobility",
-      "bibliotecaDeEjerciciosSueltos": "Library of individual drills, tagged by level, category and duration for racket sports coaches.",
+      "bibliotecaDeEjerciciosSueltos": "Library of individual drills, tagged by level, category and duration for tennis coaches.",
       "total": "Total",
       "global": "Global",
       "listas": "Lists",
@@ -3744,7 +3743,7 @@
     "biblioteca_de_ejercicios_de_tenis_con_duracion_nivel_por_color_de_pelota_y_etiquetas": "Tennis drill library with duration, level by ball color and tags",
     "biblioteca_de_ejercicios": "Drill library",
     "ficha_de_un_ejercicio_con_su_animacion_en_pista": "A drill sheet with its on-court animation",
-    "cada_ejercicio_animado_en_pista": "Every drill, animated on court",
+    "ejercicios_con_animacion_en_pista": "Drills with on-court animation",
     "filtros_de_ejercicios_por_nivel_aspecto_fase_y_situacion_de_juego": "Drill filters by level, aspect, phase and game situation",
     "filtra_por_nivel_y_objetivo": "Filter by level and goal",
     "ficha_de_una_clase_de_competicion_de_90_minutos": "A 90-minute competition lesson sheet",
@@ -4104,11 +4103,11 @@
     "bloque": "Block"
   },
   "meta": {
-    "title": "TenPlanner - Planner for Racket Sports",
-    "description": "Plan sessions, manage students and organize your library for racket sports.",
-    "keywords": "racket sports,training,planner,coach,sessions,TenPlanner",
+    "title": "TenPlanner - Tennis lesson planner",
+    "description": "Plan tennis lessons, manage students and organize your drill library.",
+    "keywords": "tennis,tennis lessons,tennis drills,training,planner,coach,sessions,TenPlanner",
     "ogDescription": "Design sessions, manage students and track progress on court.",
-    "twitterDescription": "Training planner for racket sports.",
+    "twitterDescription": "Tennis lesson planner for coaches and clubs.",
     "helpTitle": "Help",
     "helpDescription": "Quick guide and full guide to TenPlanner: how to plan sessions, manage your library, students, clubs and much more.",
     "coachProfileTitle": "Coach profile",
