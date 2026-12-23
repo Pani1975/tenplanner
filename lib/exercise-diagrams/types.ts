@@ -46,7 +46,9 @@ export type DiagramElement =
   /** Trayectoria de la pelota: línea discontinua con flecha. */
   | { t: "shot"; points: Pt[] }
   /** Texto corto sobre el esquema (máx. ~14 caracteres). */
-  | { t: "text"; at: Pt; text: string };
+  | { t: "text"; at: Pt; text: string }
+  /** Pizarra del monitor (solo en la animación de la clase). */
+  | { t: "board"; at: Pt };
 
 /**
  * Coreografía opcional: guion de la animación paso a paso. Sin ella, la
@@ -55,6 +57,15 @@ export type DiagramElement =
  * el ejercicio se anima "currado": botes, trayectorias suaves, golpes y una
  * frase por paso.
  */
+/** Vuelo de una pelota; `peak` fuerza la altura máxima (globo, cortado…). */
+export type ChoreoBall = {
+  path: Pt[];
+  bounces?: number[];
+  peak?: number;
+  /** La lleva alguien en la mano o la raqueta: sin línea de trayectoria. */
+  carried?: boolean;
+};
+
 export type ChoreoStep = {
   /** Frase que se muestra mientras dura el paso (máx. ~80 caracteres). */
   text?: string;
@@ -63,14 +74,26 @@ export type ChoreoStep = {
   /** Desplazamientos; `who` = nº del jugador en orden de aparición (desde 0). */
   moves?: { who: number; path: Pt[] }[];
   /** Vuelo de la pelota; `bounces` = índices de `path` donde bota. */
-  ball?: { path: Pt[]; bounces?: number[] };
+  ball?: ChoreoBall;
+  /** Más pelotas a la vez (varias parejas peloteando, varios sacadores). */
+  balls?: ChoreoBall[];
+  /** Más jugadores que golpean al empezar el paso. */
+  swings?: number[];
+  /** Desplazamientos a velocidad constante (carreras continuas). */
+  linear?: boolean;
+  /** Textos que se ven solo durante el paso ("¡revés!", "Plancha"…). */
+  notes?: { at: Pt; text: string }[];
   /** Jugador que golpea al empezar el paso (anillo de impacto). */
   swing?: number;
   /** Conos (nº en orden de aparición, desde 0) que derriba la pelota al acabar el paso. */
   knock?: number[];
 };
 
-export type Choreo = { steps: ChoreoStep[] };
+export type Choreo = {
+  steps: ChoreoStep[];
+  /** Bucle continuo: sin pausa al final. */
+  loop?: boolean;
+};
 
 export type Diagram = {
   court: CourtKind;

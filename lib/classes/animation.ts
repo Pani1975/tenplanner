@@ -10,6 +10,7 @@
 // para extenderla a todas las clases cuando se valide el piloto: basta con
 // ampliar `hasClassAnimation`.
 
+import { buildTimeline } from "@/lib/exercise-diagrams/animate";
 import type { Diagram } from "@/lib/exercise-diagrams/types";
 import {
   DEFAULT_BLOCK_ITEM_DURATION,
@@ -36,7 +37,9 @@ export function hasSessionAnimation(sessionId: string): boolean {
 }
 
 /** Duración máxima de la animación completa, en segundos. */
-export const ANIMATION_MAX_SECONDS = 240;
+export const ANIMATION_MAX_SECONDS = 480;
+/** Tope de tiempo que se reserva para ver entera una coreografía. */
+const SCENE_MAX_SECONDS = 20;
 /** Velocidad de lectura cómoda (caracteres por segundo). */
 const READ_CHARS_PER_SEC = 16;
 /** Pausa extra por frase para que el ojo salte a la siguiente. */
@@ -141,6 +144,8 @@ export interface AnimationTimeline {
   steps: AnimationStep[];
   totalClassMinutes: number;
   introSeconds: number;
+  /** Escena de la presentación (el grupo escucha al monitor). */
+  introDiagram?: Diagram;
   /** Fin de la última actividad (empieza el cierre). */
   stepsEnd: number;
   totalSeconds: number;
@@ -367,6 +372,28 @@ function readSeconds(text: string) {
   return SENTENCE_BASE_SECONDS + text.length / READ_CHARS_PER_SEC;
 }
 
+/** Nombres de las estaciones de un bloque (los que tengan). */
+export function stationNames(stations: unknown): string[] {
+  return (Array.isArray(stations) ? stations : [])
+    .map((st) => {
+      const o = st as { exerciseName?: string | null; title?: string | null };
+      return (o?.exerciseName || o?.title || "").trim();
+    })
+    .filter(Boolean);
+}
+
+/** Actividad sin nada que enseñar (p. ej. su ejercicio se borró). */
+function isEmptyItem(item: AnimationInputItem, kind: BlockItemKind) {
+  return (
+    kind !== "warmup" &&
+    kind !== "stations" &&
+    !item.exerciseId &&
+    ![item.exerciseName, item.title, item.freeText, item.notes].some((t) =>
+      t?.trim()
+    )
+  );
+}
+
 const REST_FALLBACK = "Agua, recoger pelotas y breve comentario del monitor.";
 
 function restText(item: AnimationInputItem) {
@@ -379,7 +406,13 @@ function restText(item: AnimationInputItem) {
 
 export function buildAnimationTimeline(
   blocks: AnimationInputBlock[],
-  options: { objectives?: string | null; maxSeconds?: number } = {}
+  options: {
+    objectives?: string | null;
+    maxSeconds?: number;
+    /** Escena de los descansos y de la presentación. */
+    restDiagram?: Diagram | null;
+    introDiagram?: Diagram | null;
+  } = {}
 ): AnimationTimeline {
   const maxSeconds = options.maxSeconds ?? ANIMATION_MAX_SECONDS;
   const ordered = [...blocks].sort((a, b) => a.orderIndex - b.orderIndex);
@@ -397,6 +430,7 @@ export function buildAnimationTimeline(
       "Bloque";
     for (const item of block.items) {
       const kind = resolveItemKind(item);
+      if (isEmptyItem(item, kind)) continue;
       const isRest = isRestItem(item, kind);
       const minutes = item.durationMinutes ?? DEFAULT_BLOCK_ITEM_DURATION;
       const stationCount = Array.isArray(item.stations)
@@ -407,7 +441,13 @@ export function buildAnimationTimeline(
       // Texto libre sin nombre: si su primera frase es corta hace de título;
       // si no, se busca un título y el texto se explica entero.
       const freeSentences = splitSentences(item.freeText);
-      const firstFree = freeSentences[0]?.text ?? "";
+      // "Reto: 10 derechas" → el título conserva la etiqueta.
+      const first = freeSentences[0];
+      const firstFree = first
+        ? first.label
+          ? `${first.label}: ${first.text}`
+          : first.text
+        : "";
       const firstIsTitle =
         !hasName && !isRest && !isStations && firstFree.length <= 60;
       const title = isRest
@@ -428,19 +468,11 @@ export function buildAnimationTimeline(
         firstIsTitle &&
         !item.exerciseDescription?.trim() &&
         parts.length > 0 &&
-        parts[0].text === firstFree
+        parts[0].text === first?.text
       )
         parts = parts.slice(1);
       if (isStations) {
-        const names = (Array.isArray(item.stations) ? item.stations : [])
-          .map((st) => {
-            const o = st as {
-              exerciseName?: string | null;
-              title?: string | null;
-            };
-            return (o?.exerciseName || o?.title || "").trim();
-          })
-          .filter(Boolean);
+        const names = stationNames(item.stations);
         if (names.length)
           parts = [...parts, { label: "Estaciones", text: names.join(" · ") }];
       }
@@ -461,7 +493,13 @@ export function buildAnimationTimeline(
             : sceneFor(blockPos, ordered.length, isRest, kind, title, body),
         minutes,
         classStartMin: classMin,
-        ...(!isRest && item.diagram ? { diagram: item.diagram } : {}),
+        ...(isRest
+          ? options.restDiagram
+            ? { diagram: options.restDiagram }
+            : {}
+          : item.diagram
+            ? { diagram: item.diagram }
+            : {}),
       });
       classMin += minutes;
     }
@@ -480,7 +518,12 @@ export function buildAnimationTimeline(
     const reading = d.parts.reduce((acc, p) => acc + readSeconds(p.text), 0);
     return Math.max(
       MIN_STEP_SECONDS,
-      SCENE_MIN_SECONDS[d.scene] ?? 0,
+      // La coreografía se ve al menos una vez de principio a fin.
+      d.diagram?.choreo?.loop
+        ? Math.min(SCENE_MAX_SECONDS, buildTimeline(d.diagram).duration)
+        : d.diagram
+          ? 0
+          : (SCENE_MIN_SECONDS[d.scene] ?? 0),
       STEP_LEAD_SECONDS + reading + STEP_TAIL_SECONDS
     );
   });
@@ -519,6 +562,7 @@ export function buildAnimationTimeline(
     steps,
     totalClassMinutes: classMin,
     introSeconds,
+    ...(options.introDiagram ? { introDiagram: options.introDiagram } : {}),
     stepsEnd: t,
     totalSeconds: t + OUTRO_SECONDS * k,
   };

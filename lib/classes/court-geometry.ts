@@ -22,10 +22,14 @@ export const SERVICE_RIGHT = COURT.x + COURT.w * 0.78;
  *  - "tenis" y "libre": la pista completa;
  *  - "mini": la pista completa a lo largo y entre las líneas de individuales;
  *  - "medio": el campo de la derecha (y = 0 es la red).
+ *
+ * Es un giro, no un reflejo: x = 0 queda abajo y x = 100 arriba. Así el lado
+ * de la derecha de cada jugador (x > 50 mirando hacia y = 0) sigue siendo su
+ * derecha; sin el giro, una derecha se veía en el lado del revés.
  */
 export function courtPoint(court: CourtKind, p: Pt): { x: number; y: number } {
   const [px, py] = p;
-  const across = (lo: number, hi: number) => lo + (px / 100) * (hi - lo);
+  const across = (lo: number, hi: number) => hi - (px / 100) * (hi - lo);
   switch (court) {
     case "medio":
       return {

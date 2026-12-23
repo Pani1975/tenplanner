@@ -36,9 +36,11 @@ import {
   StudentMarker,
   W,
 } from "@/components/app/class-court";
+import type { Diagram } from "@/lib/exercise-diagrams/types";
 import { cn } from "@/lib/utils";
 import {
   buildAnimationTimeline,
+  stationNames,
   classMinuteAt,
   type AnimationInputBlock,
   type AnimationInputItem,
@@ -59,6 +61,10 @@ interface ClassData {
   duracionMinutes: number;
   objetivos: string | null;
   blocks: AnimationInputBlock[];
+  numAlumnos?: number | null;
+  nivel?: string | null;
+  restDiagram?: Diagram | null;
+  introDiagram?: Diagram | null;
 }
 
 interface SessionPayload {
@@ -89,19 +95,34 @@ function sessionToClassData(s: SessionPayload): ClassData {
 }
 
 /**
- * Añade a cada ejercicio su esquema animado. Se carga bajo demanda: el JSON de
- * esquemas es grande y solo hace falta al abrir la animación.
+ * Añade a cada ejercicio su animación, con tantos alumnos como tenga la clase:
+ * primero la coreografía de clase; si no la tiene, su esquema de pista. Se
+ * carga bajo demanda: solo hace falta al abrir la animación.
  */
 async function withDiagrams(c: ClassData): Promise<ClassData> {
   try {
-    const { getExerciseDiagram } = await import("@/lib/exercise-diagrams");
+    const [{ getExerciseDiagram }, scenes] = await Promise.all([
+      import("@/lib/exercise-diagrams"),
+      import("@/lib/class-scenes"),
+    ]);
+    const opts = { students: c.numAlumnos, level: c.nivel };
     return {
       ...c,
+      restDiagram: scenes.buildClassScene("descanso", opts),
+      introDiagram: scenes.buildClassScene("corro charla", opts),
       blocks: c.blocks.map((b) => ({
         ...b,
         items: b.items.map((item) => ({
           ...item,
-          diagram: getExerciseDiagram(item.exerciseId),
+          diagram:
+            scenes.getClassScene(item.exerciseId, opts) ??
+            getExerciseDiagram(item.exerciseId) ??
+            (item.exerciseId
+              ? null
+              : item.kind === "stations"
+                ? scenes.getStationsScene(stationNames(item.stations), opts)
+                : (scenes.getTextScene(item.title, opts) ??
+                  scenes.getTextScene(item.freeText, opts))),
         })),
       })),
     };
@@ -221,7 +242,7 @@ export function ClassAnimationButton({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           showCloseButton={false}
-          className="max-h-[calc(100dvh-1rem)] gap-0 overflow-y-auto border-white/10 bg-[#050505] p-0 text-white sm:max-w-5xl"
+          className="max-h-[calc(100dvh-1rem)] grid-cols-[minmax(0,1fr)] gap-0 overflow-y-auto border-white/10 bg-[#050505] p-0 text-white sm:max-w-5xl"
         >
           <DialogTitle className="sr-only">
             {tx("animacionDeLaClase", { v1: data?.name ?? "" })}
@@ -231,6 +252,8 @@ export function ClassAnimationButton({
               name={data.name}
               objectives={data.objetivos}
               blocks={data.blocks}
+              restDiagram={data.restDiagram}
+              introDiagram={data.introDiagram}
               onClose={() => setOpen(false)}
               sharePath={
                 sessionId
@@ -238,7 +261,9 @@ export function ClassAnimationButton({
                   : `/classes/${classId}?animacion=${classId}`
               }
               kindLabel={
-                sessionId ? tx("animacionDeLaSesion") : tx("animacionDeLaClase2")
+                sessionId
+                  ? tx("animacionDeLaSesion")
+                  : tx("animacionDeLaClase2")
               }
             />
           ) : (
@@ -294,6 +319,8 @@ export function ClassAnimationPlayer({
   name,
   objectives,
   blocks,
+  restDiagram,
+  introDiagram,
   onClose,
   sharePath,
   kindLabel = "Animación de la clase",
@@ -301,6 +328,8 @@ export function ClassAnimationPlayer({
   name: string;
   objectives?: string | null;
   blocks: AnimationInputBlock[];
+  restDiagram?: Diagram | null;
+  introDiagram?: Diagram | null;
   onClose?: () => void;
   /** Enlace que se comparte con el botón de compartir. */
   sharePath?: string;
@@ -309,8 +338,9 @@ export function ClassAnimationPlayer({
   const term = useTerm();
   const tx = useTranslations("ui.s_app_classanimationplayer");
   const timeline = useMemo(
-    () => buildAnimationTimeline(blocks, { objectives }),
-    [blocks, objectives]
+    () =>
+      buildAnimationTimeline(blocks, { objectives, restDiagram, introDiagram }),
+    [blocks, objectives, restDiagram, introDiagram]
   );
   const reduceMotion = useReducedMotion() ?? false;
   const [t, setT] = useState(0);
@@ -388,7 +418,8 @@ export function ClassAnimationPlayer({
             {kindLabel}
           </p>
           <p className="truncate font-heading text-lg font-semibold leading-tight">
-            {name}
+            {/* El objetivo se lee completo justo debajo, en la portada. */}
+            {name.split(" · ")[0]}
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
@@ -396,7 +427,10 @@ export function ClassAnimationPlayer({
             className="hidden rounded-full border border-white/10 px-2.5 py-1 font-mono text-[11px] tabular-nums text-white/55 sm:inline"
             title={tx("minutoDeLaClase")}
           >
-            {tx("minV1DeV2", { v1: Math.floor(clockMin), v2: timeline.totalClassMinutes })}
+            {tx("minV1DeV2", {
+              v1: Math.floor(clockMin),
+              v2: timeline.totalClassMinutes,
+            })}
           </span>
           <span
             className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-xs tabular-nums text-white/80"
@@ -459,7 +493,7 @@ export function ClassAnimationPlayer({
                     onClick={restart}
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-sm font-semibold hover:border-[#D6FF38] hover:text-[#D6FF38]"
                   >
-                    <RotateCcw className="size-3.5" />{" "}{tx("repetir")}
+                    <RotateCcw className="size-3.5" /> {tx("repetir")}
                   </button>
                 )}
               </motion.div>
@@ -469,9 +503,11 @@ export function ClassAnimationPlayer({
             text={
               phase !== "steps" || !step
                 ? null
-                : step.diagram
+                : step.diagram && !step.isRest
                   ? diagramCaption(step.diagram, t - step.start)
-                  : (SCENE_LEGEND[step.scene] ? term(SCENE_LEGEND[step.scene] as string) : null)
+                  : SCENE_LEGEND[step.scene]
+                    ? term(SCENE_LEGEND[step.scene] as string)
+                    : null
             }
           />
         </div>
@@ -491,11 +527,16 @@ export function ClassAnimationPlayer({
                   {name}
                 </p>
                 <p className="mt-1.5 text-sm text-white/60">
-                  {tx("v1MinV2Bloques", { v1: timeline.totalClassMinutes, v2: blockCount, v3: steps.filter((s) => !s.isRest).length })}</p>
+                  {tx("v1MinV2Bloques", {
+                    v1: timeline.totalClassMinutes,
+                    v2: blockCount,
+                    v3: steps.filter((s) => !s.isRest).length,
+                  })}
+                </p>
                 {timeline.intro.length > 0 && (
                   <>
                     <p className="mt-5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FF38]">
-                      <Target className="size-3.5" />{" "}{tx("objetivosDeLaClase")}
+                      <Target className="size-3.5" /> {tx("objetivosDeLaClase")}
                     </p>
                     <Sentences
                       sentences={timeline.intro}
@@ -523,7 +564,11 @@ export function ClassAnimationPlayer({
                     {step.blockTitle}
                   </span>
                   <span className="font-mono text-[11px] tabular-nums text-white/60">
-                    {tx("v1MinMinutoV2", { v1: step.minutes, v2: Math.round(step.classStartMin), v3: Math.round(step.classStartMin + step.minutes) })}
+                    {tx("v1MinMinutoV2", {
+                      v1: step.minutes,
+                      v2: Math.round(step.classStartMin),
+                      v3: Math.round(step.classStartMin + step.minutes),
+                    })}
                   </span>
                 </div>
                 <p className="mt-2.5 flex items-center gap-2 font-heading text-2xl font-semibold leading-tight">
@@ -680,7 +725,9 @@ function BlockSummary({ timeline }: { timeline: AnimationTimeline }) {
         >
           <p className="text-sm font-semibold">
             {b.title}{" "}
-            <span className="font-normal text-white/60">{tx("v1Min", { v1: b.minutes })}</span>
+            <span className="font-normal text-white/60">
+              {tx("v1Min", { v1: b.minutes })}
+            </span>
           </p>
           <p className="text-[13px] leading-5 text-white/60">
             {b.activities.join(" · ")}
@@ -1788,7 +1835,8 @@ function Court({
 }) {
   const steps = timeline.steps;
   const idx = step ? steps.indexOf(step) : -1;
-  const diagram = phase === "steps" && step?.diagram ? step.diagram : null;
+  const diagram =
+    (phase === "steps" ? step?.diagram : timeline.introDiagram) ?? null;
   const scene: AnimationScene | "idle" =
     phase === "steps" && step ? step.scene : "idle";
   const prevStep = idx > 0 ? steps[idx - 1] : null;
@@ -1840,11 +1888,14 @@ function Court({
       <BlockStripe color={accent} />
 
       {diagram ? (
-        <DiagramLayer
-          diagram={diagram}
-          time={reduceMotion ? 0 : localT}
-          ballColor={ballColor}
-        />
+        // Entra con un fundido corto para que el cambio no sea un salto.
+        <g opacity={reduceMotion ? 1 : Math.min(1, 0.15 + localT / 0.45)}>
+          <DiagramLayer
+            diagram={diagram}
+            time={reduceMotion ? 0 : localT}
+            ballColor={ballColor}
+          />
+        </g>
       ) : (
         <SceneLayer frame={frame} ballColor={ballColor} />
       )}

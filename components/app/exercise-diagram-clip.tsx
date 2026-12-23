@@ -14,6 +14,7 @@ import {
   COLORS,
   CoachMarker,
   ConeMarker,
+  H,
   STUDENT_R,
   StudentMarker,
   W,
@@ -215,6 +216,30 @@ export function DiagramLayer({
               </g>
             );
           }
+          case "board": {
+            const c = P(el.at);
+            return (
+              <g key={i}>
+                <rect
+                  x={c.x - 22}
+                  y={c.y - 15}
+                  width={44}
+                  height={30}
+                  rx={2}
+                  fill="#F4F4F1"
+                  stroke={COLORS.ink}
+                  strokeWidth={1}
+                />
+                <path
+                  d={`M ${c.x - 15} ${c.y + 6} q 8 -16 16 -4 t 13 -6`}
+                  fill="none"
+                  stroke={COLORS.floor}
+                  strokeWidth={1.6}
+                  strokeDasharray={`${Math.min(1, (local % 6) / 5) * 60} 60`}
+                />
+              </g>
+            );
+          }
           case "ball": {
             ballEl += 1;
             // La primera pelota es la que se anima (si hay vuelos).
@@ -278,7 +303,41 @@ export function DiagramLayer({
         />
       ))}
 
+      {timeline.steps[sample.stepIndex]?.balls
+        ?.filter((b) => !b.carried)
+        .map((b, i) => (
+          <polyline
+            key={`gb${i}`}
+            points={b.path
+              .map((p) => {
+                const c = P(p);
+                return `${c.x},${c.y}`;
+              })
+              .join(" ")}
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth={1}
+            strokeDasharray="2.5 3"
+            opacity={0.45}
+          />
+        ))}
+
       {/* Anillo de golpe */}
+      {sample.extraHits.map((h) => {
+        const c = P(h.at);
+        return (
+          <circle
+            key={`h${h.who}`}
+            cx={c.x}
+            cy={c.y}
+            r={STUDENT_R + h.progress * 9}
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth={2.4 * (1 - h.progress) + 0.3}
+            opacity={1 - h.progress}
+          />
+        );
+      })}
       {sample.hit &&
         (() => {
           const c = P(sample.hit.at);
@@ -348,6 +407,55 @@ export function DiagramLayer({
             </g>
           );
         })()}
+      {sample.extraBalls.map((b, i) => {
+        const c = P(b.at);
+        const h = b.height * HEIGHT_PX;
+        return (
+          <g key={`b${i}`}>
+            <ellipse
+              cx={c.x}
+              cy={c.y + 3}
+              rx={5 * (1 - Math.min(0.5, h / 40))}
+              ry={2}
+              fill="#000"
+              opacity={0.35 - Math.min(0.2, h / 120)}
+            />
+            <BallMarker x={c.x} y={c.y - h} color={ballColor} />
+          </g>
+        );
+      })}
+
+      {/* Textos del paso: lo que se canta o el ejercicio que toca */}
+      {sample.notes.map((note, i) => {
+        const c = P(note.at);
+        const text = term(note.text);
+        const half = text.length * 2.9 + 6;
+        const x = Math.max(half + 2, Math.min(W - half - 2, c.x));
+        const y = Math.max(10, Math.min(H - 12, c.y));
+        return (
+          <g key={`n${i}`}>
+            <rect
+              x={x - half}
+              y={y - 8}
+              width={half * 2}
+              height={15}
+              rx={7.5}
+              fill={COLORS.ink}
+              opacity={0.82}
+            />
+            <text
+              x={x}
+              y={y + 3}
+              textAnchor="middle"
+              fontSize={9.5}
+              fontWeight={800}
+              fill={COLORS.coach}
+            >
+              {text}
+            </text>
+          </g>
+        );
+      })}
     </g>
   );
 }
