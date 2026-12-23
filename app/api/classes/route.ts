@@ -1,8 +1,9 @@
+import { classSearchCondition } from "@/lib/classes/search";
 import { defaultAutoriaFor } from "@/lib/family-account";
 import { normalizeTags } from "@/lib/tags";
 import { isTenPlannerMode } from "@/lib/work-mode";
 import { NextResponse } from "next/server";
-import { eq, or, desc, and, ilike, sql, count } from "drizzle-orm";
+import { eq, or, desc, and, sql, count } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import {
@@ -183,7 +184,8 @@ export async function GET(request: Request) {
     );
   }
   if (activeSport) conds.push(eq(classes.sport, activeSport));
-  if (q) conds.push(ilike(classes.name, `%${q}%`));
+  const search = q ? classSearchCondition(q) : undefined;
+  if (search) conds.push(search);
   if (nivel) {
     conds.push(
       or(

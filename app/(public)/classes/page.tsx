@@ -1,3 +1,4 @@
+import { classSearchCondition } from "@/lib/classes/search";
 import type { Metadata } from "next";
 import { SaveSearchToListButton } from "@/components/app/save-search-to-list";
 import { getWorkMode, libraryHeading } from "@/lib/work-mode";
@@ -9,7 +10,6 @@ import {
   or,
   desc,
   and,
-  ilike,
   sql,
   count,
   inArray,
@@ -288,7 +288,8 @@ export default async function ClassesPage({ searchParams }: PageProps) {
         );
       }
     }
-    if (q) conds.push(ilike(classes.name, `%${q}%`));
+    const search = q ? classSearchCondition(q) : undefined;
+    if (search) conds.push(search);
     if (nivel) {
       conds.push(
         or(
@@ -368,7 +369,7 @@ export default async function ClassesPage({ searchParams }: PageProps) {
       })
       .from(classes)
       .where(and(...conds))
-      .orderBy(...classOrderBy(activeSort), classes.id)
+      .orderBy(...classOrderBy(activeSort, q), classes.id)
       .limit(PAGE_SIZE)
       .offset((currentPage - 1) * PAGE_SIZE);
     rows = rawRows;
