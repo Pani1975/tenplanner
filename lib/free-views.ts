@@ -1,12 +1,14 @@
 /**
- * Límite de páginas de la biblioteca (ejercicios y clases) para visitantes
- * sin cuenta: 10 páginas distintas (listas y fichas, todo junto) y después se
- * pide registrarse. Lo cuenta una cookie del navegador, así que es un freno
+ * Límite de fichas de la biblioteca (ejercicios y clases) para visitantes sin
+ * cuenta: 10 fichas distintas y después se pide registrarse. Las listas, la
+ * búsqueda y los filtros no cuentan: son el escaparate. Lo cuenta una cookie del navegador, así que es un freno
  * suave, no una barrera: quien borre las cookies empieza de nuevo. No afecta
  * a quien tiene sesión ni a los buscadores (Google sigue indexando).
  */
 export const FREE_VIEWS_LIMIT = 10;
-export const FREE_VIEWS_COOKIE = "tp_free_views";
+// Nombre nuevo (antes tp_free_views): las cookies antiguas se llenaban solas
+// con las precargas y dejarían bloqueados a visitantes que apenas miraron nada.
+export const FREE_VIEWS_COOKIE = "tp_free_fichas";
 export const FREE_VIEWS_MAX_AGE = 60 * 60 * 24 * 30;
 
 const BOT_RE =
@@ -16,19 +18,14 @@ export function isBotUserAgent(ua: string | null | undefined): boolean {
   return !!ua && BOT_RE.test(ua);
 }
 
-/** ¿Es una página de la biblioteca pública? (no la API) */
-export function isLibraryPath(pathname: string): boolean {
-  return (
-    pathname === "/exercises" ||
-    pathname === "/classes" ||
-    pathname.startsWith("/exercises/") ||
-    pathname.startsWith("/classes/")
-  );
+/** ¿Es la ficha de un ejercicio o de una clase? (ni las listas ni la API) */
+export function isLibraryDetailPath(pathname: string): boolean {
+  return /^\/(exercises|classes)\/[^/]+/.test(pathname);
 }
 
-/** Clave corta y estable de una página (ruta + filtros). */
-export function viewKey(pathname: string, search: string): string {
-  const s = `${pathname.replace(/\/+$/, "")}?${search.replace(/^\?/, "")}`;
+/** Clave corta y estable de una ficha (sin los filtros desde los que se abrió). */
+export function viewKey(pathname: string): string {
+  const s = pathname.replace(/\/+$/, "");
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
   return h.toString(36);

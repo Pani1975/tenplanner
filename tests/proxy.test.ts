@@ -77,4 +77,21 @@ describe("proxy matcher", () => {
       expect(matcher.test(path)).toBe(true);
     }
   );
+
+  // Next borra next-router-prefetch antes de ejecutar el proxy: si las fichas
+  // entraran por la regla general, las precargas gastarían las visitas gratis.
+  it.each(["/exercises/123", "/classes/123"])(
+    "%s solo entra por la regla que aparta las precargas",
+    (path) => {
+      expect(matcher.test(path)).toBe(false);
+      const rule = config.matcher[1] as {
+        source: string;
+        missing: { type: string; key: string }[];
+      };
+      expect(new RegExp(`^${rule.source}$`).test(path)).toBe(true);
+      expect(rule.missing).toEqual([
+        { type: "header", key: "next-router-prefetch" },
+      ]);
+    }
+  );
 });

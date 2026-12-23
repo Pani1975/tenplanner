@@ -420,7 +420,7 @@ export default function RegisterPage() {
             role="status"
             className="mb-4 rounded-[22px] border border-brand/30 bg-brand/10 px-4 py-3 text-sm font-semibold text-foreground"
           >
-            Has visto las 10 páginas gratuitas de la biblioteca. Regístrate
+            Has visto las 10 fichas gratuitas de la biblioteca. Regístrate
             gratis para seguir viendo ejercicios y clases.
           </p>
         )}

@@ -5,7 +5,7 @@ import {
   FREE_VIEWS_COOKIE,
   FREE_VIEWS_MAX_AGE,
   isBotUserAgent,
-  isLibraryPath,
+  isLibraryDetailPath,
   viewKey,
 } from "./lib/free-views";
 import { AUTH_COOKIE_OPTIONS } from "./lib/supabase/cookie-options";
@@ -281,14 +281,15 @@ export async function proxy(request: NextRequest) {
   const isPrivatePage = PRIVATE_PAGE_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`)
   );
-  // Biblioteca pública: máximo 10 páginas para visitantes sin cuenta.
+  // Biblioteca pública: máximo 10 fichas para visitantes sin cuenta. Las
+  // precargas de Next no llegan aquí: las aparta `config.matcher`, porque Next
+  // borra la cabecera next-router-prefetch antes de ejecutar este proxy.
   const isPrefetch =
-    request.headers.has("next-router-prefetch") ||
     /prefetch/i.test(request.headers.get("purpose") ?? "") ||
     /prefetch/i.test(request.headers.get("sec-purpose") ?? "");
   const gateLibrary =
     request.method === "GET" &&
-    isLibraryPath(pathname) &&
+    isLibraryDetailPath(pathname) &&
     !isPrefetch &&
     !isBotUserAgent(request.headers.get("user-agent"));
   const hasAuthCookie = request.cookies
@@ -343,7 +344,7 @@ export async function proxy(request: NextRequest) {
   if (gateLibrary && !user) {
     const result = countView(
       request.cookies.get(FREE_VIEWS_COOKIE)?.value,
-      viewKey(pathname, request.nextUrl.search)
+      viewKey(pathname)
     );
     if (!result.allowed) {
       const url = request.nextUrl.clone();
@@ -393,6 +394,13 @@ export const config = {
   matcher: [
     // Static PWA/SEO files must never hit the auth redirect: a service worker
     // script behind a redirect fails to register.
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|sw.js|manifest.webmanifest|apple-icon.png|icon-.*\\.png|opengraph-image|landing/).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|sw.js|manifest.webmanifest|apple-icon.png|icon-.*\\.png|opengraph-image|landing/|exercises/|classes/).*)",
+    // Fichas de la biblioteca: igual, pero sin las precargas de enlaces, que
+    // gastaban las visitas gratuitas sin que nadie abriera la ficha. Esta
+    // condición se evalúa antes de que Next borre la cabecera.
+    {
+      source: "/(exercises|classes)/(.*)",
+      missing: [{ type: "header", key: "next-router-prefetch" }],
+    },
   ],
 };
