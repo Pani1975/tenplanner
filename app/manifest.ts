@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TenPlanner",
     short_name: "TenPlanner",
     description:
-      "Planifica sesiones, gestiona alumnos y organiza tu biblioteca para deportes de raqueta.",
+      "Planifica clases de tenis, gestiona alumnos y organiza tu biblioteca de ejercicios.",
     start_url: "/dashboard",
     id: "/dashboard",
     display: "standalone",

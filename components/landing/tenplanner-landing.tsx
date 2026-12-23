@@ -238,7 +238,7 @@ function HeroSection({ content }: { content: LandingContent }) {
           </p>
           <div className="mt-10 flex flex-col gap-4 min-[440px]:flex-row min-[440px]:items-center">
             <div className="flex flex-wrap items-center gap-3">
-              <PrimaryButton href="/login">
+              <PrimaryButton href="/register">
                 {content.home_hero_cta_primary}
               </PrimaryButton>
             </div>
@@ -258,24 +258,9 @@ function HeroSection({ content }: { content: LandingContent }) {
             {t("tryTournaments")}
             <ArrowRight className="size-4" />
           </Link>
-          <div className="mt-14 flex items-center gap-3 text-sm text-[#66665d]">
-            <div className="flex -space-x-2">
-              {["M", "A", "L"].map((item, index) => (
-                <span
-                  key={item}
-                  className={cn(
-                    "grid size-7 place-items-center rounded-full text-xs font-bold text-white ring-2 ring-[#f4f4f1]",
-                    index === 0 && "bg-[#050505]",
-                    index === 1 && "bg-[#5f7000]",
-                    index === 2 && "bg-[#d6ff38] text-[#050505]"
-                  )}
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
+          <p className="mt-8 text-sm font-medium text-[#66665d]">
             {content.home_hero_proof}
-          </div>
+          </p>
         </div>
 
         <div className="relative min-h-[560px]">
@@ -511,7 +496,7 @@ function FinalCtaSection({ content }: { content: LandingContent }) {
           </div>
           <div className="md:text-center">
             <div className="flex flex-wrap items-center gap-3 md:justify-center">
-              <PrimaryButton href="/login">
+              <PrimaryButton href="/register">
                 {content.home_final_cta}
               </PrimaryButton>
             </div>
