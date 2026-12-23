@@ -3,6 +3,10 @@ import { eq } from "drizzle-orm";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import {
+  CHOOSE_ACCOUNT_PATH,
+  isAccountTypePending,
+} from "@/lib/auth/account-type-choice";
 import AppShell from "@/components/app/app-shell";
 import { getAppSettings, type SettingKey } from "@/lib/app-settings";
 import {
@@ -57,6 +61,8 @@ export default async function AppLayout({
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
+  // Entró con Google por primera vez y aún no ha elegido el tipo de cuenta.
+  if (isAccountTypePending(user.user_metadata)) redirect(CHOOSE_ACCOUNT_PATH);
 
   const [
     [row],

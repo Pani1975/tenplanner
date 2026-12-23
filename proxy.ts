@@ -56,6 +56,7 @@ const PRIVATE_PAGE_PREFIXES = [
   "/classes",
   "/club",
   "/dashboard",
+  "/elegir-cuenta",
   "/exercises",
   "/groups",
   "/mi-espacio",

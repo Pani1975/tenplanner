@@ -2,6 +2,7 @@ import type { User } from "@supabase/supabase-js";
 import type { createClient } from "@/lib/supabase/server";
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import { needsAccountTypeChoice } from "@/lib/auth/account-type-choice";
 import { createClubFromSignup } from "@/lib/club-signup";
 import { isFamilyAccountType } from "@/lib/family-account";
 import { resetToDefaultWorkMode } from "@/lib/work-mode";
@@ -32,9 +33,12 @@ export async function finishSignIn(
   user: User,
   requestedAccountType: string | null,
   // Jugador que confirmó en /register que tiene 18 años o más.
-  adultConfirmed = false
-): Promise<void> {
-  if (!user.email) return;
+  adultConfirmed = false,
+  // Página a la que vuelve: una invitación ya decide el tipo de cuenta.
+  next = "/dashboard"
+): Promise<{ chooseAccountType: boolean }> {
+  let chooseAccountType = false;
+  if (!user.email) return { chooseAccountType };
 
   try {
     const inserted = await db
@@ -67,6 +71,23 @@ export async function finishSignIn(
         },
       });
     }
+
+    // Alta con Google sin tipo de cuenta: se pregunta en /elegir-cuenta. La
+    // marca queda guardada por si cierra la página antes de elegir.
+    if (
+      needsAccountTypeChoice({
+        isNew: inserted.length > 0,
+        provider: user.app_metadata?.provider,
+        requestedType: requestedAccountType,
+        next,
+      })
+    ) {
+      const { error } = await supabase.auth.updateUser({
+        data: { account_type_pending: true },
+      });
+      if (error) throw error;
+      chooseAccountType = true;
+    }
   } catch (error) {
     console.error("Error syncing user profile after sign-in", {
       userId: user.id,
@@ -94,4 +115,6 @@ export async function finishSignIn(
       error,
     });
   }
+
+  return { chooseAccountType };
 }

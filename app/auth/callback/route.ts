@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { CHOOSE_ACCOUNT_PATH } from "@/lib/auth/account-type-choice";
 import { finishSignIn, safeNext } from "@/lib/auth/finish-sign-in";
 
 // Vuelta de Google y de los enlaces de correo antiguos (?code=…). Los enlaces
@@ -30,12 +31,17 @@ export async function GET(request: Request) {
         if (!user.email) {
           return NextResponse.redirect(`${origin}/login?error=missing_email`);
         }
-        await finishSignIn(
+        const { chooseAccountType } = await finishSignIn(
           supabase,
           user,
           requestedAccountType,
-          searchParams.get("adult") === "1"
+          searchParams.get("adult") === "1",
+          next
         );
+        if (chooseAccountType) {
+          const type = requestedAccountType === "club" ? "?type=club" : "";
+          return NextResponse.redirect(`${origin}${CHOOSE_ACCOUNT_PATH}${type}`);
+        }
       }
 
       return NextResponse.redirect(`${origin}${next}`);

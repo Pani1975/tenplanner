@@ -372,7 +372,7 @@
       "resent": "Correo reenviado.",
       "earlyAccess": "Gratis durante el acceso anticipado",
       "choiceTitle": "¿Cómo quieres usar Ten Planner?",
-      "choiceSubtitle": "Elige el tipo de cuenta. Podrás cambiarlo más adelante si hace falta.",
+      "choiceSubtitle": "Elige bien el tipo de cuenta: un club y un monitor usan cuentas distintas.",
       "asClub": "Como Club",
       "asClubText": "Diriges una escuela o academia y quieres invitar a tus monitores.",
       "asCoach": "Como Monitor",
@@ -415,6 +415,16 @@
       "ageNo": "No",
       "minorInfo": "Si tienes menos de 18 años, no puedes crear tu propia cuenta: pide a tu club que te dé de alta.",
       "minorToFamily": "Registrar como familia"
+    },
+    "chooseAccount": {
+      "kicker": "Último paso",
+      "clubTitle": "¿Cómo se llama tu club?",
+      "clubText": "Con el nombre basta para empezar. La dirección, el teléfono y el resto de datos los completas después en Mi club.",
+      "createClub": "Crear mi club",
+      "errSave": "No se ha podido guardar. Inténtalo de nuevo.",
+      "errIsCoach": "Esta cuenta ya es de monitor en un club. Para crear tu propio club, usa otra cuenta.",
+      "notYou": "¿Te has equivocado de cuenta?",
+      "signOut": "Cerrar sesión"
     }
   },
   "nav": {
