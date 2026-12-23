@@ -7,7 +7,6 @@ import {
   asc,
   desc,
   eq,
-  ilike,
   inArray,
   isNull,
   or,
@@ -15,6 +14,10 @@ import {
   type SQL,
 } from "drizzle-orm";
 import { getActiveWorkClubId, sharedWithClubCondition } from "@/lib/clubs";
+import {
+  classSearchCondition,
+  classSearchNameRank,
+} from "@/lib/classes/search";
 import { NIVEL_ORDER } from "@/lib/exercise-taxonomy";
 
 export type ClassNavParams = Record<string, string | string[] | undefined>;
@@ -71,7 +74,17 @@ const CLASS_NIVEL_RANK_SQL = sql`coalesce(
  * page's display query and the nav-ids query so pagination and Next/Previous
  * always reflect the same order the coach sees on screen.
  */
-export function classOrderBy(sort: ClassSort) {
+export function classOrderBy(sort: ClassSort, search = ""): SQL[] {
+  // Al buscar, primero las clases que tienen las palabras en el nombre.
+  const rank =
+    sort === "nivel" || sort === "alpha"
+      ? classSearchNameRank(search)
+      : undefined;
+  const order = baseClassOrder(sort);
+  return rank ? [rank, ...order] : order;
+}
+
+function baseClassOrder(sort: ClassSort): SQL[] {
   switch (sort) {
     case "nivel":
       return [sql`${CLASS_NIVEL_RANK_SQL} asc`, asc(classes.name)];
@@ -142,7 +155,8 @@ export async function getFilteredClassIds(
         : eq(classes.isLibrary, true)
     );
   }
-  if (q) conds.push(ilike(classes.name, `%${q}%`));
+  const search = q ? classSearchCondition(q) : undefined;
+  if (search) conds.push(search);
   if (nivel) {
     conds.push(
       or(
@@ -193,7 +207,7 @@ export async function getFilteredClassIds(
     .select({ id: classes.id })
     .from(classes)
     .where(and(...conds))
-    .orderBy(...classOrderBy(parseClassSort(params)))
+    .orderBy(...classOrderBy(parseClassSort(params), q))
     .limit(2000);
 
   return rows.map((r) => r.id);
@@ -225,7 +239,7 @@ export async function getClassNavIds(
 const getAnonymousClassIds = unstable_cache(
   async (key: string) =>
     getFilteredClassIds(navParamsFromKey(key), { userId: null }),
-  ["class-nav-anon-v1"],
+  ["class-nav-anon-v2"],
   { revalidate: 3600 }
 );
 

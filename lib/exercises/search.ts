@@ -100,8 +100,13 @@ export function parseExerciseSearch(term: string): string[][] {
 const ACCENTED = "áàäâãéèëêíìïîóòöôõúùüûñçÁÀÄÂÃÉÈËÊÍÌÏÎÓÒÖÔÕÚÙÜÛÑÇ";
 const PLAIN = "aaaaaeeeeiiiiooooouuuuncaaaaaeeeeiiiiooooouuuunc";
 
+/** Expresión SQL de texto en minúsculas y sin tildes. */
+export function withoutAccents(text: SQL): SQL {
+  return sql`translate(lower(${text}), ${ACCENTED}, ${PLAIN})`;
+}
+
 /** Texto del ejercicio en el que se busca, en minúsculas y sin tildes. */
-const exerciseSearchHaystack = sql`translate(lower(concat_ws(' ',
+const exerciseSearchHaystack = withoutAccents(sql`concat_ws(' ',
   ${exercises.name},
   ${exercises.description},
   ${exercises.objectives},
@@ -110,11 +115,15 @@ const exerciseSearchHaystack = sql`translate(lower(concat_ws(' ',
   ${exercises.category}::text,
   ${exercises.fases}::text,
   ${exercises.phase}::text
-)), ${ACCENTED}, ${PLAIN})`;
+)`);
 
-const nameHaystack = sql`translate(lower(${exercises.name}), ${ACCENTED}, ${PLAIN})`;
+const nameHaystack = withoutAccents(sql`${exercises.name}`);
 
-function matchesAll(haystack: SQL, groups: string[][]): SQL | undefined {
+/** Todas las palabras deben aparecer (basta una variante de cada una). */
+export function matchesAllWords(
+  haystack: SQL,
+  groups: string[][]
+): SQL | undefined {
   // Las variantes solo tienen letras, cifras y guiones: no hay comodines de
   // LIKE (% _ \) que escapar.
   return and(
@@ -132,7 +141,7 @@ function matchesAll(haystack: SQL, groups: string[][]): SQL | undefined {
 export function exerciseSearchNameRank(term: string): SQL | undefined {
   const groups = parseExerciseSearch(term);
   if (groups.length === 0) return undefined;
-  return sql`case when ${matchesAll(nameHaystack, groups)} then 0 else 1 end`;
+  return sql`case when ${matchesAllWords(nameHaystack, groups)} then 0 else 1 end`;
 }
 
 /**
@@ -142,5 +151,5 @@ export function exerciseSearchNameRank(term: string): SQL | undefined {
 export function exerciseSearchCondition(term: string): SQL | undefined {
   const groups = parseExerciseSearch(term);
   if (groups.length === 0) return undefined;
-  return matchesAll(exerciseSearchHaystack, groups);
+  return matchesAllWords(exerciseSearchHaystack, groups);
 }
