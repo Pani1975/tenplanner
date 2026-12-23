@@ -206,7 +206,7 @@ export default function RegisterPage() {
     // Una cuenta de familia/jugador lleva su tipo y su destino al callback
     // (el servidor arma la URL de vuelta).
     const { data } = await authAction<{ url: string }>("oauth", {
-      accountType: familyKind,
+      accountType: familyKind ?? (form.isClub ? "club" : "monitor"),
       adult: familyKind === "jugador" && !!form.confirmAdult,
       next: familyKind
         ? (nextPath ??
@@ -575,9 +575,8 @@ export default function RegisterPage() {
       {/* Jugador: el acceso (Google o email) solo aparece si es mayor de 18. */}
       {(!form.isPlayer || ageAnswer === "si") && (
       <>
-      {/* Club: el alta necesita el nombre del club, que Google no trae; solo
-          por correo (antes, con Google se creaba una cuenta de monitor). */}
-      {!form.isClub && (
+      {/* Club con Google: el nombre del club se pide al volver
+          (/elegir-cuenta). */}
       <div className="mt-6 space-y-4">
         <Button
           type="button"
@@ -612,7 +611,6 @@ export default function RegisterPage() {
           <Separator className="flex-1" />
         </div>
       </div>
-      )}
 
       <form onSubmit={onSubmit} className="mt-4 space-y-4">
         {form.isClub && (

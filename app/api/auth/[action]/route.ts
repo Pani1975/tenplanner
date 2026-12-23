@@ -22,7 +22,10 @@ const signInSchema = z.object({ email, password });
 const emailSchema = z.object({ email });
 const oauthSchema = z.object({
   next: z.string().max(500).optional().nullable(),
-  accountType: z.enum(["familia", "jugador"]).optional().nullable(),
+  accountType: z
+    .enum(["familia", "jugador", "monitor", "club"])
+    .optional()
+    .nullable(),
   adult: z.boolean().optional(),
 });
 const signUpSchema = z.object({

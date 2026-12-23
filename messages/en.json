@@ -372,7 +372,7 @@
       "resent": "Email resent.",
       "earlyAccess": "Free during early access",
       "choiceTitle": "How do you want to use Ten Planner?",
-      "choiceSubtitle": "Choose the account type. You can change it later if needed.",
+      "choiceSubtitle": "Choose carefully: clubs and coaches use separate accounts.",
       "asClub": "As a Club",
       "asClubText": "You run a school or academy and want to invite your coaches.",
       "asCoach": "As a Coach",
@@ -415,6 +415,16 @@
       "ageNo": "No",
       "minorInfo": "If you are under 18, you cannot create your own account: ask your club to sign you up.",
       "minorToFamily": "Sign up as a family"
+    },
+    "chooseAccount": {
+      "kicker": "Last step",
+      "clubTitle": "What is your club called?",
+      "clubText": "The name is enough to get started. You can add the address, phone and other details later in My club.",
+      "createClub": "Create my club",
+      "errSave": "Could not save. Please try again.",
+      "errIsCoach": "This account already coaches at a club. To create your own club, use another account.",
+      "notYou": "Wrong account?",
+      "signOut": "Log out"
     }
   },
   "nav": {

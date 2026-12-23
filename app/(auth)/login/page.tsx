@@ -118,7 +118,9 @@ function LoginForm() {
   }
 
   async function signInWithGoogle() {
-    const { data } = await authAction<{ url: string }>("oauth", {});
+    const { data } = await authAction<{ url: string }>("oauth", {
+      next: searchParams.get("next"),
+    });
     if (data?.url) window.location.href = data.url;
     else setServerError(t("errGeneric"));
   }
