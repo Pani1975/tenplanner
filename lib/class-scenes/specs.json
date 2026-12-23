@@ -1165,5 +1165,9 @@
   "85719f2e-cee6-57c6-b235-beaef89c8ba2": "cesta Sf>Db+,Vf>Sf,Rc>Df q=2 say=Aproximo,Volea,Remate | Aproximación, split step y volea | Y remate del globo: un punto para el equipo",
   "6f86f8d5-5930-5cb5-91c6-2a39b4236ad8": "cesta DF>Dc/DB>Dc/Mf>Dc q=2 hold=2_segundos | Se golpea en movimiento | Dos segundos en equilibrio: un punto",
   "d0f5f815-0c0f-551d-8624-71b005adcbdb": "puntos Df,Mc,Dc,Mc,Db,Dfx/Db,Mc,Df,Vc,Dbx t=2 f=mix swap=Rotación | Dobles: uno en el fondo y otro en la red | Tras cada punto, todos rotan un puesto",
-  "0e4068d5-ebf3-5a20-9e84-9d5e28a81173": "cesta Db>Dbt/DB>Dft/Mb>Dct z=Db,Df,Dc say=Cruzado,Paralelo,Profundo | Tres posiciones, como en un carrusel | En cada una, revés liftado a su zona"
+  "0e4068d5-ebf3-5a20-9e84-9d5e28a81173": "cesta Db>Dbt/DB>Dft/Mb>Dct z=Db,Df,Dc say=Cruzado,Paralelo,Profundo | Tres posiciones, como en un carrusel | En cada una, revés liftado a su zona",
+  "5ade0747-2757-4a8d-b750-7246e4406fa7": "conos say=Derecha,Revés | Uno golpea de derecha y el otro de revés | Tras el golpe, se vuelve por detrás del cono",
+  "da3f2fb6-1319-4ce6-8b09-b8901eeb1418": "cesta Df>Df/Db>Db cy=0.95 z=Df,Db say=Iguales,Ventaja | El alumno resta en cruzado a la zona marcada | Cinco restos por lado: se cuentan los que entran",
+  "8e4cea28-1b82-4ea1-a52b-982594e7de7f": "circuito Zigzag:side Bosu:one Escalera:run Minivallas:jump | Zigzag, bosu, escalera y minivallas | Se repite el circuito sin parar",
+  "7d3c1f0a-5b2e-4c86-9a41-2f6e8d10b7c5": "circuito Sprint_10_m:run Agilidad:side Balón_medicinal:rot Anoto_marcas:hold | Sprint, agilidad y lanzamiento de balón | Cada uno anota sus marcas en el diario"
 }

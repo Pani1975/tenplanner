@@ -252,6 +252,80 @@ const feed: Template = ({ args, o, n, lv }) => {
   return st;
 };
 
+/**
+ * Cesta por parejas: uno golpea de derecha y el otro de revés; tras cada
+ * golpe rodean por detrás su cono y vuelven al centro.
+ */
+const coneLoop: Template = ({ o, n, lv }) => {
+  const st = new Stage(lv);
+  const L = st.L;
+  const y = 50 + L * 0.86;
+  const xs = [62, 38];
+  const waitAt = (k: number): Pt => [k % 2 ? 6 : 94, y + 6 - (k >> 1) * 11];
+  const all = range(n).map((i) =>
+    st.add(
+      "alumno",
+      i < 2 ? [xs[i], y] : waitAt(i - 2),
+      "N",
+      i < 2 ? "listo" : "sombra"
+    )
+  );
+  const coachPos: Pt = [50, 50 - L * 0.34];
+  const coach = st.add("monitor", coachPos, "F");
+  st.el({ t: "basket", at: [coachPos[0] + 11, coachPos[1]] });
+  for (const x of xs) st.el({ t: "cone", at: [x, y + 9] });
+  const say = words(o.say);
+  const turns = n > 3 ? 2 : 1;
+  let line = [...all];
+  range(turns).forEach((t) => {
+    st.round();
+    const pair = line.slice(0, 2);
+    range(4).forEach((k) => {
+      const who = pair[k % 2];
+      const home: Pt = [xs[k % 2], y];
+      const feedShot = parseShot(k % 2 ? "Mb" : "Mf");
+      const hit = parseShot(k % 2 ? "Db" : "Df");
+      const fl = st.flight(coachPos, feedShot, "N");
+      st.step({
+        moves: st.go(who, st.stance(fl.contact, "N", feedShot)),
+        balls: [fl.ball],
+        swings: [coach],
+        dur: fl.dur,
+      });
+      const out = st.flight(fl.contact, hit, "F");
+      const side = k % 2 ? -1 : 1;
+      st.step({
+        moves: st.go(who, home, [
+          [home[0] + side * 9, y + 5],
+          [home[0] + side * 4, y + 15],
+          [home[0] - side * 5, y + 12],
+        ]),
+        balls: [out.ball],
+        swings: [who],
+        dur: Math.max(1.5, out.dur),
+        notes: say.length
+          ? [{ at: [home[0], y - 14], text: say[k % say.length] }]
+          : undefined,
+      });
+    });
+    if (turns > 1) {
+      // Entra la siguiente pareja y la que golpeaba pasa a esperar.
+      line = [...line.slice(2), ...pair];
+      st.step({
+        moves: line.flatMap((id, i) => {
+          const to: Pt = i < 2 ? [xs[i], y] : waitAt(i - 2);
+          st.actors[id].ambient = i < 2 ? "listo" : "sombra";
+          st.actors[id].home = to;
+          return st.go(id, to);
+        }),
+        dur: 1.2,
+        notes: t ? undefined : [{ at: [50, 50], text: "Cambio" }],
+      });
+    }
+  });
+  return st;
+};
+
 // ------------------------------------------------------------- Saque
 
 const deuceX = (x: number) => x > 50;
@@ -2423,6 +2497,7 @@ export const TEMPLATES: Record<string, Template> = {
   duo,
   pilla: tag,
   cadena: chain,
+  conos: coneLoop,
   cartero: postman,
   balon: throws,
   recoge: pick,
