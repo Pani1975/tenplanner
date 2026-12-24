@@ -29,6 +29,8 @@ vi.mock("@/db", () => ({
   },
 }));
 
+const SESSION_ID = "11111111-1111-4111-8111-111111111111";
+
 describe("PATCH /api/sessions/:id/execution", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -42,7 +44,7 @@ describe("PATCH /api/sessions/:id/execution", () => {
     const { PATCH } = await import("@/app/api/sessions/[id]/execution/route");
 
     const res = await PATCH(
-      new Request("http://localhost/api/sessions/session-1/execution", {
+      new Request(`http://localhost/api/sessions/${SESSION_ID}/execution`, {
         method: "PATCH",
         body: JSON.stringify({
           exercises: [
@@ -54,7 +56,7 @@ describe("PATCH /api/sessions/:id/execution", () => {
           ],
         }),
       }),
-      { params: Promise.resolve({ id: "session-1" }) }
+      { params: Promise.resolve({ id: SESSION_ID }) }
     );
 
     expect(res.status).toBe(400);
@@ -63,5 +65,20 @@ describe("PATCH /api/sessions/:id/execution", () => {
       "33333333-3333-4333-8333-333333333333",
     ]);
     expect(transaction).not.toHaveBeenCalled();
+  });
+
+  it("answers 404 without touching the database when the id is not a UUID", async () => {
+    const { PATCH } = await import("@/app/api/sessions/[id]/execution/route");
+
+    const res = await PATCH(
+      new Request("http://localhost/api/sessions/session-1/execution", {
+        method: "PATCH",
+        body: JSON.stringify({ exercises: [] }),
+      }),
+      { params: Promise.resolve({ id: "session-1" }) }
+    );
+
+    expect(res.status).toBe(404);
+    expect(selectWhereCall).toBe(0);
   });
 });

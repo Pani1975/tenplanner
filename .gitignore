@@ -44,4 +44,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-.claude
+# Claude Code: se comparten agentes y skills; el resto es de cada equipo
+.claude/*
+!.claude/agents/
+!.claude/skills/
