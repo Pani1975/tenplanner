@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "node .claude/skills/verify/scripts/verify.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx db/migrate.ts",
     "db:push": "drizzle-kit push",
@@ -63,6 +64,8 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
     "@tailwindcss/postcss": "^4",
     "@types/leaflet": "^1.9.12",
     "@types/node": "^20",
@@ -75,6 +78,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
     "eslint-config-prettier": "^10.1.8",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.8.2",
     "shadcn": "^4.2.0",
     "tailwindcss": "^4",

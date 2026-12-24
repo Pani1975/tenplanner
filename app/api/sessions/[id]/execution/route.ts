@@ -97,6 +97,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const completedAt = new Date();
+  // Fuera de la transacción: consulta con otra conexión, y pedirla con una
+  // transacción abierta puede bloquear la web si no quedan conexiones libres.
+  const canEdit = await editableSessionCondition(user.id);
 
   await db.transaction(async (tx) => {
     for (const item of parsed.data.exercises) {
@@ -121,12 +124,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       await tx
         .update(sessions)
         .set({ status: "completed" })
-        .where(
-          and(
-            eq(sessions.id, sessionId),
-            await editableSessionCondition(user.id)
-          )
-        );
+        .where(and(eq(sessions.id, sessionId), canEdit));
     }
   });
 

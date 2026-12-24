@@ -743,13 +743,13 @@ export async function PUT(request: Request, context: RouteContext) {
     }
 
     const orphanAudioPaths: string[] = [];
+    // Fuera de la transacción: consulta con otra conexión (ver execution/route).
+    const canEdit = await editableSessionCondition(user.id);
     const updatedSession = await db.transaction(async (tx) => {
       const [session] = await tx
         .update(sessions)
         .set(updateValues)
-        .where(
-          and(eq(sessions.id, id), await editableSessionCondition(user.id))
-        )
+        .where(and(eq(sessions.id, id), canEdit))
         .returning();
 
       if (replacesPlan) {
