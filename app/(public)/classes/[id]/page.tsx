@@ -15,7 +15,10 @@ import {
   Hash,
   GraduationCap,
   Dumbbell,
+  Video,
+  ExternalLink,
 } from "lucide-react";
+import { getYouTubeEmbedUrl } from "@/lib/video-embed";
 import { AddClassMenuButton } from "@/components/app/add-class-menu-button";
 import { AddToPendingSessionButton } from "@/components/app/pending-session-target";
 import { PendingTargetBanner } from "@/components/app/pending-session-target";
@@ -200,6 +203,7 @@ export default async function ClassDetailPage({
     .where(eq(classes.id, id))
     .limit(1);
   if (!cls) notFound();
+  const classVideoEmbedUrl = getYouTubeEmbedUrl(cls.videoUrl);
 
   const isOwner = !!user && cls.createdBy === user.id;
   const activeWorkClubId = user ? await getActiveWorkClubId(user.id) : null;
@@ -728,6 +732,41 @@ export default async function ClassDetailPage({
           </div>
         )}
       </div>
+
+      {/* Vídeo de la clase */}
+      {cls.videoUrl && (
+        <div className="rounded-lg border border-[#050505]/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.04]">
+          <div className="flex items-center gap-2 mb-3">
+            <Video className="size-4 text-brand" />
+            <h2 className="font-heading text-base text-foreground">
+              Vídeo de la clase
+            </h2>
+          </div>
+          {classVideoEmbedUrl && (
+            <div className="relative mb-3 aspect-video w-full overflow-hidden rounded-lg border border-border bg-black">
+              <iframe
+                src={classVideoEmbedUrl}
+                title={`Vídeo: ${cls.name}`}
+                className="absolute inset-0 size-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          )}
+          <a
+            href={cls.videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand/80"
+          >
+            <Video className="size-4" />
+            {classVideoEmbedUrl ? "Ver en YouTube" : "Ver vídeo"}
+            <ExternalLink className="size-3" />
+          </a>
+        </div>
+      )}
 
       {/* Resumen de bloques */}
       {blocks.length > 0 && (
